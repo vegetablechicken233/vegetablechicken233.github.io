@@ -404,7 +404,7 @@ export function MethodologySection({
                 </button>
               </div>
 
-              <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_250px]">
+              <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_272px]">
                 <div className="min-w-0 px-6 py-6 sm:px-8 sm:py-7">
                   <MarkdownRenderer content={activeArticle.body} />
                 </div>
@@ -432,7 +432,7 @@ export function MethodologySection({
                         <div className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
                           {copy.methodology.sourceLabel}
                         </div>
-                        <div className="mt-1.5 flex items-start gap-1.5 break-all font-mono text-[10.5px] leading-relaxed text-foreground/80">
+                        <div className="mt-1.5 flex items-start gap-1.5 break-all font-mono text-[10px] leading-relaxed text-foreground/80">
                           <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--signal)]" />
                           <span>{activeArticle.sourcePath}</span>
                         </div>

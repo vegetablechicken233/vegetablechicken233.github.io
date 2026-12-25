@@ -16,15 +16,15 @@ function HomeShell() {
   const [commandOpen, setCommandOpen] = useState(false)
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null)
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null)
-  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [copiedSiteUrl, setCopiedSiteUrl] = useState(false)
 
   const articles = useMemo(() => getMethodologyArticles(locale), [locale])
   const projects = useMemo(() => getProjects(locale), [locale])
 
-  const handleCopyEmail = useCallback(() => {
-    navigator.clipboard?.writeText(SITE_PROFILE.email).catch(() => {})
-    setCopiedEmail(true)
-    window.setTimeout(() => setCopiedEmail(false), 2200)
+  const handleCopySiteUrl = useCallback(() => {
+    navigator.clipboard?.writeText(SITE_PROFILE.siteUrl).catch(() => {})
+    setCopiedSiteUrl(true)
+    window.setTimeout(() => setCopiedSiteUrl(false), 2200)
   }, [])
 
   return (
@@ -53,8 +53,8 @@ function HomeShell() {
         </main>
 
         <ContactFooter
-          copied={copiedEmail}
-          onCopyEmail={handleCopyEmail}
+          copied={copiedSiteUrl}
+          onCopySiteUrl={handleCopySiteUrl}
           onOpenCommand={() => setCommandOpen(true)}
         />
 
@@ -65,7 +65,7 @@ function HomeShell() {
           projects={projects}
           onSelectArticle={setActiveArticleSlug}
           onSelectProject={setActiveProjectSlug}
-          onCopyEmail={handleCopyEmail}
+          onCopySiteUrl={handleCopySiteUrl}
         />
       </div>
     </MotionConfig>

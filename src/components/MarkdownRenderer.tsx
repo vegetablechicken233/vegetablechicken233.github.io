@@ -44,6 +44,11 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
               </h3>
             )
           },
+          table: ({ children, ...props }) => (
+            <div className="md-table-wrap">
+              <table {...props}>{children}</table>
+            </div>
+          ),
           a: ({ href, children, ...props }) => (
             <a
               href={href}

@@ -1,15 +1,15 @@
-import { ArrowUp, Check, Command, Copy, Github, Mail, MapPin } from 'lucide-react'
+import { ArrowUp, Check, Command, Copy, Github, Globe, Terminal } from 'lucide-react'
 import { SITE_PROFILE } from '@content/profile'
 import { useAppPreferences } from '@/context/AppPreferencesContext'
 import { getCopy } from '@/lib/i18n'
 
 interface ContactFooterProps {
   copied: boolean
-  onCopyEmail: () => void
+  onCopySiteUrl: () => void
   onOpenCommand: () => void
 }
 
-export function ContactFooter({ copied, onCopyEmail, onOpenCommand }: ContactFooterProps) {
+export function ContactFooter({ copied, onCopySiteUrl, onOpenCommand }: ContactFooterProps) {
   const { locale } = useAppPreferences()
   const copy = getCopy(locale)
 
@@ -34,44 +34,45 @@ export function ContactFooter({ copied, onCopyEmail, onOpenCommand }: ContactFoo
 
               <div className="mt-5 flex flex-wrap items-center gap-5 font-mono text-[12px] text-[#9A9CA6]">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#DF6E4B]" />
+                  <Terminal className="h-3.5 w-3.5 text-[#DF6E4B]" />
                   {SITE_PROFILE.location[locale]}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#3CA886]" />
-                  {SITE_PROFILE.email}
+                  <Globe className="h-3.5 w-3.5 text-[#3CA886]" />
+                  {SITE_PROFILE.siteUrl.replace(/^https?:\/\//, '')}
                 </span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pl-2 lg:pl-0">
-              <button
-                type="button"
-                onClick={onCopyEmail}
-                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[7px] border border-[#D8D5CC] bg-[#FCFBF8] px-5 text-[13.5px] font-semibold text-[#18191C] shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all hover:bg-white active:translate-y-0.5"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#CC4E2A]" />
-                {copied ? <Check className="h-4 w-4 text-[#2B8A6E]" /> : <Copy className="h-4 w-4" />}
-                <span>
-                  {copied
-                    ? SITE_PROFILE.contact.copiedNotice[locale]
-                    : SITE_PROFILE.contact.copyEmailCta[locale]}
-                </span>
-              </button>
-
               <a
                 href={SITE_PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex h-11 items-center gap-2 rounded-[7px] border border-white/18 bg-white/8 px-5 text-[13.5px] font-semibold text-[#ECEAE4] transition-colors hover:bg-white/14"
+                className="inline-flex h-11 items-center gap-2 rounded-[7px] border border-[#D8D5CC] bg-[#FCFBF8] px-5 text-[13.5px] font-semibold text-[#18191C] shadow-[0_2px_0_0_rgba(0,0,0,0.4)] transition-all hover:bg-white active:translate-y-0.5"
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#CC4E2A]" />
                 <Github className="h-4 w-4" />
                 <span>{SITE_PROFILE.contact.githubCta[locale]}</span>
               </a>
 
               <button
                 type="button"
+                onClick={onCopySiteUrl}
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[7px] border border-white/18 bg-white/8 px-5 text-[13.5px] font-semibold text-[#ECEAE4] transition-colors hover:bg-white/14"
+              >
+                {copied ? <Check className="h-4 w-4 text-[#3CA886]" /> : <Copy className="h-4 w-4" />}
+                <span>
+                  {copied
+                    ? SITE_PROFILE.contact.copiedNotice[locale]
+                    : SITE_PROFILE.contact.copySiteCta[locale]}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onOpenCommand}
+                aria-label="Open command palette"
                 className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[7px] border border-white/15 bg-transparent px-4 font-mono text-[12px] text-[#C5C7D0] transition-colors hover:bg-white/10 hover:text-white"
               >
                 <Command className="h-3.5 w-3.5" />

@@ -177,7 +177,7 @@ export function HeroSection({ onOpenCommand }: HeroSectionProps) {
             <div className="hardware-bezel overflow-hidden rounded-xl border border-border-strong bg-card">
               {/* Card Header + Spring Segmented Comparison Switch */}
               <div className="border-b border-border bg-[var(--surface-panel)]/70 p-4 sm:px-5 sm:py-4">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-col items-start justify-between gap-1.5 sm:flex-row sm:items-center sm:gap-2">
                   <h2 className="text-[14px] font-semibold tracking-tight text-foreground">
                     {SITE_PROFILE.hero.comparison.title[locale]}
                   </h2>
@@ -218,7 +218,7 @@ export function HeroSection({ onOpenCommand }: HeroSectionProps) {
                         aria-selected={selected}
                         onClick={() => setModeId(m.id)}
                         className={cn(
-                          'relative cursor-pointer rounded-[6px] px-3 py-2 text-center text-[12.5px] font-semibold transition-colors',
+                          'relative cursor-pointer rounded-[6px] px-2 py-2 text-center text-[11.5px] font-semibold transition-colors sm:px-3 sm:text-[12.5px]',
                           selected
                             ? 'text-[#FCFBF8] dark:text-[#141519]'
                             : 'text-muted-foreground hover:text-foreground'

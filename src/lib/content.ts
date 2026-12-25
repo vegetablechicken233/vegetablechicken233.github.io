@@ -8,13 +8,18 @@ import {
 } from '@/lib/frontmatter'
 
 export type MethodologyCategory = 'all' | 'harness' | 'orchestration' | 'evaluation'
-export type ProjectCategory = 'all' | 'ai-agent' | 'engineering-tools' | 'open-source'
-export type ProjectPreviewType = 'pipeline' | 'code' | 'terminal' | 'eval'
+export type ProjectCategory = 'all' | 'runtime' | 'flywheel' | 'context'
+export type ProjectPreviewType = 'runtime' | 'flywheel' | 'compaction'
 
 export interface MarkdownHeading {
   id: string
   text: string
   level: 2 | 3
+}
+
+export interface ProjectExternalLink {
+  label: string
+  url: string
 }
 
 export interface MethodologyArticle {
@@ -46,6 +51,7 @@ export interface ProjectItem {
   techStack: string[]
   repoUrl: string
   demoUrl: string
+  externalLinks: ProjectExternalLink[]
   coverImage: string
   previewType: ProjectPreviewType
   status: string
@@ -104,24 +110,35 @@ function normalizeMethodologyCategory(raw: string): Exclude<MethodologyCategory,
 }
 
 function normalizeProjectCategory(raw: string): Exclude<ProjectCategory, 'all'> {
-  if (raw === 'ai-agent' || raw === 'engineering-tools' || raw === 'open-source') {
+  if (raw === 'runtime' || raw === 'flywheel' || raw === 'context') {
     return raw
   }
-  return 'ai-agent'
+  return 'runtime'
 }
 
 function normalizePreviewType(
   raw: string,
-  category: Exclude<ProjectCategory, 'all'>,
-  slug: string
+  category: Exclude<ProjectCategory, 'all'>
 ): ProjectPreviewType {
-  if (raw === 'pipeline' || raw === 'code' || raw === 'terminal' || raw === 'eval') {
+  if (raw === 'runtime' || raw === 'flywheel' || raw === 'compaction') {
     return raw
   }
-  if (slug.includes('eval')) return 'eval'
-  if (category === 'open-source') return 'code'
-  if (category === 'engineering-tools') return 'terminal'
-  return 'pipeline'
+  if (category === 'flywheel') return 'flywheel'
+  if (category === 'context') return 'compaction'
+  return 'runtime'
+}
+
+function parseExternalLinks(raw: unknown): ProjectExternalLink[] {
+  return asStringArray(raw)
+    .map((entry) => {
+      const separatorIdx = entry.indexOf('|')
+      if (separatorIdx === -1) return null
+      const label = entry.slice(0, separatorIdx).trim()
+      const url = entry.slice(separatorIdx + 1).trim()
+      if (!label || !url) return null
+      return { label, url }
+    })
+    .filter((item): item is ProjectExternalLink => item !== null)
 }
 
 const rawMethodologyModules = import.meta.glob('../../content/methodology/*.md', {
@@ -153,9 +170,9 @@ function buildMethodologyStore(): Map<string, Partial<Record<Locale, Methodology
       summary: asString(data.summary, body.slice(0, 140)),
       category: normalizeMethodologyCategory(asString(data.category, 'harness')),
       tags: asStringArray(data.tags),
-      readingTime: asString(data.readingTime, '5 min'),
+      readingTime: asString(data.readingTime, '10 min'),
       featured: asBoolean(data.featured, false),
-      updatedAt: asString(data.updatedAt, '2026-12-24'),
+      updatedAt: asString(data.updatedAt, '2026-12-25'),
       body,
       headings: extractHeadings(body),
       sourcePath: path.replace(/^\.\.\/\.\.\//, ''),
@@ -177,7 +194,7 @@ function buildProjectStore(): Map<string, Partial<Record<Locale, ProjectItem>>> 
     const { data, body } = parseFrontmatter(raw)
     const slug = asString(data.slug, baseSlug)
 
-    const category = normalizeProjectCategory(asString(data.category, 'ai-agent'))
+    const category = normalizeProjectCategory(asString(data.category, 'runtime'))
 
     const project: ProjectItem = {
       slug,
@@ -187,13 +204,14 @@ function buildProjectStore(): Map<string, Partial<Record<Locale, ProjectItem>>> 
       tagline: asString(data.tagline, ''),
       category,
       featured: asBoolean(data.featured, false),
-      highlightMetric: asString(data.highlightMetric, 'Production Ready'),
+      highlightMetric: asString(data.highlightMetric, 'Production Architecture'),
       techStack: asStringArray(data.techStack),
       repoUrl: asString(data.repoUrl, ''),
       demoUrl: asString(data.demoUrl, ''),
+      externalLinks: parseExternalLinks(data.externalLinks),
       coverImage: asString(data.coverImage, ''),
-      previewType: normalizePreviewType(asString(data.previewType, ''), category, slug),
-      status: asString(data.status, 'Active'),
+      previewType: normalizePreviewType(asString(data.previewType, ''), category),
+      status: asString(data.status, 'Production'),
       body,
       headings: extractHeadings(body),
       sourcePath: path.replace(/^\.\.\/\.\.\//, ''),

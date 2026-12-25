@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   ArrowUpRight,
+  BookOpen,
   ExternalLink,
   FileCode2,
   Github,
@@ -28,12 +29,7 @@ interface ProjectsSectionProps {
   onOpenProject: (slug: string | null) => void
 }
 
-const PROJECT_CATEGORIES: ProjectCategory[] = [
-  'all',
-  'ai-agent',
-  'engineering-tools',
-  'open-source',
-]
+const PROJECT_CATEGORIES: ProjectCategory[] = ['all', 'runtime', 'flywheel', 'context']
 
 export function ProjectsSection({
   projects,
@@ -68,6 +64,26 @@ export function ProjectsSection({
     [projects, activeProjectSlug]
   )
 
+  const renderProjectTitle = (title: string, isActiveRow?: boolean) => {
+    const parenIdx = title.indexOf('（')
+    if (parenIdx === -1) return title
+    const main = title.slice(0, parenIdx)
+    const sub = title.slice(parenIdx)
+    return (
+      <>
+        <span>{main}</span>
+        <span
+          className={cn(
+            'block text-[13.5px] font-medium tracking-normal sm:text-[14px]',
+            isActiveRow ? 'text-[#C5C7D0]' : 'text-muted-foreground'
+          )}
+        >
+          {sub}
+        </span>
+      </>
+    )
+  }
+
   return (
     <section id="projects" className="relative scroll-mt-16 border-b border-border py-16 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
@@ -94,7 +110,27 @@ export function ProjectsSection({
             >
               {PROJECT_CATEGORIES.map((cat) => {
                 const isSelected = category === cat
-                return (
+                const renderProjectTitle = (title: string, isActiveRow?: boolean) => {
+    const parenIdx = title.indexOf('（')
+    if (parenIdx === -1) return title
+    const main = title.slice(0, parenIdx)
+    const sub = title.slice(parenIdx)
+    return (
+      <>
+        <span>{main}</span>
+        <span
+          className={cn(
+            'block text-[13.5px] font-medium tracking-normal sm:text-[14px]',
+            isActiveRow ? 'text-[#C5C7D0]' : 'text-muted-foreground'
+          )}
+        >
+          {sub}
+        </span>
+      </>
+    )
+  }
+
+  return (
                   <button
                     key={cat}
                     type="button"
@@ -129,7 +165,27 @@ export function ProjectsSection({
             >
               {(['list', 'cards'] as const).map((mode) => {
                 const active = viewMode === mode
-                return (
+                const renderProjectTitle = (title: string, isActiveRow?: boolean) => {
+    const parenIdx = title.indexOf('（')
+    if (parenIdx === -1) return title
+    const main = title.slice(0, parenIdx)
+    const sub = title.slice(parenIdx)
+    return (
+      <>
+        <span>{main}</span>
+        <span
+          className={cn(
+            'block text-[13.5px] font-medium tracking-normal sm:text-[14px]',
+            isActiveRow ? 'text-[#C5C7D0]' : 'text-muted-foreground'
+          )}
+        >
+          {sub}
+        </span>
+      </>
+    )
+  }
+
+  return (
                   <button
                     key={mode}
                     type="button"
@@ -171,7 +227,27 @@ export function ProjectsSection({
               {filteredProjects.map((project, idx) => {
                 const isActive = previewProject?.slug === project.slug
                 const rowNumber = String(project.order || idx + 1).padStart(2, '0')
-                return (
+                const renderProjectTitle = (title: string, isActiveRow?: boolean) => {
+    const parenIdx = title.indexOf('（')
+    if (parenIdx === -1) return title
+    const main = title.slice(0, parenIdx)
+    const sub = title.slice(parenIdx)
+    return (
+      <>
+        <span>{main}</span>
+        <span
+          className={cn(
+            'block text-[13.5px] font-medium tracking-normal sm:text-[14px]',
+            isActiveRow ? 'text-[#C5C7D0]' : 'text-muted-foreground'
+          )}
+        >
+          {sub}
+        </span>
+      </>
+    )
+  }
+
+  return (
                   <button
                     key={project.slug}
                     type="button"
@@ -199,28 +275,16 @@ export function ProjectsSection({
                         <div className="flex flex-wrap items-center gap-2">
                           <h3
                             className={cn(
-                              'text-[18px] font-bold tracking-tight sm:text-[20px]',
+                              'text-[16.5px] leading-snug font-bold tracking-tight sm:text-[17.5px]',
                               isActive ? 'text-[#F5F4F0]' : 'text-foreground'
                             )}
                           >
-                            {project.title}
+                            {renderProjectTitle(project.title, isActive)}
                           </h3>
-                          {project.featured && (
-                            <span
-                              className={cn(
-                                'rounded-[4px] border px-1.5 py-0.5 font-mono text-[9.5px] font-semibold',
-                                isActive
-                                  ? 'border-[#DF6E4B]/40 bg-[#DF6E4B]/15 text-[#E88B6D]'
-                                  : 'border-[var(--signal)]/30 bg-[var(--signal-soft)] text-[var(--signal)]'
-                              )}
-                            >
-                              {copy.projects.featuredBadge}
-                            </span>
-                          )}
                         </div>
                         <p
                           className={cn(
-                            'mt-1 text-[13.5px] leading-snug',
+                            'mt-1.5 text-[13px] leading-relaxed',
                             isActive ? 'text-[#A9ACB6]' : 'text-muted-foreground'
                           )}
                         >
@@ -268,10 +332,10 @@ export function ProjectsSection({
                       transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div className="mb-3 flex items-center justify-between gap-2 text-[12px]">
-                        <span className="font-mono text-[11px] font-semibold text-foreground">
-                          {previewProject.title} · {copy.projects.categories[previewProject.category]}
+                        <span className="truncate font-mono text-[11px] font-semibold text-foreground">
+                          {copy.projects.categories[previewProject.category]} · {previewProject.highlightMetric}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
                           <span className="h-1.5 w-1.5 rounded-full bg-[var(--led-green)]" />
                           {previewProject.status}
                         </span>
@@ -303,7 +367,7 @@ export function ProjectsSection({
                           <button
                             type="button"
                             onClick={() => onOpenProject(previewProject.slug)}
-                            className="keycap-primary inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[6px] px-4 text-[12.5px] font-semibold"
+                            className="keycap-primary inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] px-4 text-[12.5px] font-semibold"
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
                             <span>{copy.projects.viewDetails}</span>
@@ -318,8 +382,8 @@ export function ProjectsSection({
             </div>
           </div>
         ) : (
-          /* VIEW 2: Clean 2-Column Software Showcase Cards */
-          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2">
+          /* VIEW 2: Clean 3-Column Software Showcase Cards */
+          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project, idx) => (
               <motion.button
                 key={project.slug}
@@ -329,7 +393,7 @@ export function ProjectsSection({
                 className="hardware-bezel group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-border-strong bg-card p-5 text-left transition-all hover:-translate-y-1 hover:border-foreground/30"
               >
                 <div className="w-full">
-                  <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
+                  <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[11px]">
                     <span className="font-semibold text-[var(--signal)]">
                       0{project.order || idx + 1} · {copy.projects.categories[project.category]}
                     </span>
@@ -340,17 +404,17 @@ export function ProjectsSection({
 
                   <ProjectPreview project={project} locale={locale} compact />
 
-                  <h3 className="mt-4 text-[20px] font-bold tracking-tight text-foreground transition-colors group-hover:text-[var(--signal)]">
-                    {project.title}
+                  <h3 className="mt-4 text-[17px] leading-snug font-bold tracking-tight text-foreground transition-colors group-hover:text-[var(--signal)]">
+                    {renderProjectTitle(project.title)}
                   </h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
                     {project.tagline}
                   </p>
                 </div>
 
                 <div className="mt-5 flex w-full items-center justify-between border-t border-border pt-3.5">
                   <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.slice(0, 3).map((tech) => (
+                    {project.techStack.slice(0, 2).map((tech) => (
                       <span
                         key={tech}
                         className="rounded-[4px] border border-border bg-[var(--surface-recessed)] px-2 py-0.5 font-mono text-[10.5px] text-muted-foreground"
@@ -359,7 +423,7 @@ export function ProjectsSection({
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--signal)]">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-[var(--signal)]">
                     {copy.projects.viewDetails}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
@@ -370,7 +434,7 @@ export function ProjectsSection({
         )}
       </div>
 
-      {/* Project Case Study Slide-Over Drawer */}
+      {/* Project Architecture Monograph Slide-Over Drawer */}
       <Sheet
         open={Boolean(activeProject)}
         onOpenChange={(open) => {
@@ -379,7 +443,7 @@ export function ProjectsSection({
       >
         <SheetContent
           side="right"
-          className="w-full gap-0 border-l border-border-strong bg-card p-0 sm:max-w-2xl"
+          className="w-full gap-0 border-l border-border-strong bg-card p-0 sm:max-w-3xl"
         >
           {activeProject && (
             <div className="flex h-full flex-col overflow-hidden">
@@ -394,7 +458,7 @@ export function ProjectsSection({
                   </span>
                   <span className="text-muted-foreground">· {activeProject.status}</span>
                 </div>
-                <SheetTitle className="mt-2 text-[24px] font-bold tracking-tight text-foreground">
+                <SheetTitle className="mt-2 text-[22px] leading-snug font-bold tracking-tight text-foreground sm:text-[24px]">
                   {activeProject.title}
                 </SheetTitle>
                 <SheetDescription className="text-[14px] text-muted-foreground">
@@ -402,35 +466,74 @@ export function ProjectsSection({
                 </SheetDescription>
               </SheetHeader>
 
-              <div className="flex-1 overflow-y-auto px-6 py-6">
+              <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-7">
                 <ProjectPreview project={activeProject} locale={locale} />
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  {activeProject.repoUrl && (
-                    <a
-                      href={activeProject.repoUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="keycap-primary inline-flex h-10 items-center gap-2 rounded-[6px] px-4 text-[13px] font-semibold"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
-                      <Github className="h-4 w-4" />
-                      <span>{copy.projects.openRepo}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                  {activeProject.demoUrl && (
-                    <a
-                      href={activeProject.demoUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="keycap-secondary inline-flex h-10 items-center gap-2 rounded-[6px] px-4 text-[13px] font-semibold"
-                    >
-                      <ExternalLink className="h-4 w-4 text-[var(--signal)]" />
-                      <span>{copy.projects.openDemo}</span>
-                    </a>
-                  )}
-                </div>
+                {/* External Links: Published Essays / Repo / Demo */}
+                {(activeProject.externalLinks.length > 0 ||
+                  activeProject.repoUrl ||
+                  activeProject.demoUrl) && (
+                  <div className="mt-5 rounded-[8px] border border-border bg-[var(--surface-recessed)]/85 p-4">
+                    {activeProject.externalLinks.length > 0 && (
+                      <div>
+                        <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-[var(--signal)] uppercase">
+                          <BookOpen className="h-3.5 w-3.5" />
+                          <span>{copy.projects.publishedEssaysTitle}</span>
+                        </div>
+                        <div className="mt-2.5 flex flex-col gap-2">
+                          {activeProject.externalLinks.map((link) => (
+                            <a
+                              key={link.url}
+                              href={link.url}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="group flex items-center justify-between gap-3 rounded-[6px] border border-border bg-card px-3.5 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-[var(--signal)]/60 hover:bg-secondary/60"
+                            >
+                              <span className="truncate group-hover:text-[var(--signal)]">
+                                {link.label}
+                              </span>
+                              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-[var(--signal)]" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {(activeProject.repoUrl || activeProject.demoUrl) && (
+                      <div
+                        className={cn(
+                          'flex flex-wrap items-center gap-3',
+                          activeProject.externalLinks.length > 0 && 'mt-3 pt-3 border-t border-border'
+                        )}
+                      >
+                        {activeProject.repoUrl && (
+                          <a
+                            href={activeProject.repoUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="keycap-primary inline-flex h-9 items-center gap-2 rounded-[6px] px-4 text-[12.5px] font-semibold"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
+                            <Github className="h-3.5 w-3.5" />
+                            <span>{copy.projects.openRepo}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                        {activeProject.demoUrl && (
+                          <a
+                            href={activeProject.demoUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="keycap-secondary inline-flex h-9 items-center gap-2 rounded-[6px] px-4 text-[12.5px] font-semibold"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5 text-[var(--signal)]" />
+                            <span>{copy.projects.openDemo}</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className="mt-5 rounded-[8px] border border-border bg-[var(--surface-panel)]/70 p-4">
                   <div className="font-mono text-[10.5px] font-semibold tracking-wider text-muted-foreground uppercase">

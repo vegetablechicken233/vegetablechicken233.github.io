@@ -6,8 +6,8 @@ import {
   Cpu,
   ExternalLink,
   FolderKanban,
+  Globe,
   Languages,
-  Mail,
   Moon,
   Sun,
 } from 'lucide-react'
@@ -33,7 +33,7 @@ interface CommandMenuProps {
   projects: ProjectItem[]
   onSelectArticle: (slug: string) => void
   onSelectProject: (slug: string) => void
-  onCopyEmail: () => void
+  onCopySiteUrl: () => void
 }
 
 export function CommandMenu({
@@ -43,7 +43,7 @@ export function CommandMenu({
   projects,
   onSelectArticle,
   onSelectProject,
-  onCopyEmail,
+  onCopySiteUrl,
 }: CommandMenuProps) {
   const { locale, toggleLocale, theme, toggleTheme } = useAppPreferences()
   const copy = getCopy(locale)
@@ -98,18 +98,18 @@ export function CommandMenu({
             <span>02 · {copy.nav.methodology}</span>
             <CommandShortcut>#methodology</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => jumpTo('projects')} value="projects index portfolio 项目">
+          <CommandItem onSelect={() => jumpTo('projects')} value="projects systems 核心项目 架构">
             <FolderKanban className="text-[var(--signal)]" />
             <span>03 · {copy.nav.projects}</span>
             <CommandShortcut>#projects</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => jumpTo('capabilities')} value="capabilities spec 规格 能力">
+          <CommandItem onSelect={() => jumpTo('capabilities')} value="capabilities 工程能力 闭环">
             <Cpu className="text-[var(--signal)]" />
             <span>04 · {copy.nav.capabilities}</span>
             <CommandShortcut>#capabilities</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => jumpTo('contact')} value="contact email 联系">
-            <Mail className="text-[var(--led-green)]" />
+          <CommandItem onSelect={() => jumpTo('contact')} value="contact github 交流">
+            <Globe className="text-[var(--led-green)]" />
             <span>05 · {copy.nav.contact}</span>
             <CommandShortcut>#contact</CommandShortcut>
           </CommandItem>
@@ -128,7 +128,7 @@ export function CommandMenu({
               }}
             >
               <span className="font-mono text-[10px] font-bold text-[var(--signal)]">
-                D0{idx + 1}
+                M0{idx + 1}
               </span>
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{article.title}</span>
@@ -152,7 +152,7 @@ export function CommandMenu({
               }}
             >
               <span className="font-mono text-[10px] font-bold text-[var(--signal)]">
-                0{idx + 1}
+                P0{idx + 1}
               </span>
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{project.title}</span>
@@ -195,15 +195,15 @@ export function CommandMenu({
           </CommandItem>
 
           <CommandItem
-            value="copy email mail 邮箱 复制"
+            value="copy site url link 主页 链接 复制"
             onSelect={() => {
-              onCopyEmail()
+              onCopySiteUrl()
               onOpenChange(false)
             }}
           >
             <Copy className="text-[var(--led-green)]" />
-            <span>{copy.command.actions.copyEmail}</span>
-            <CommandShortcut>{SITE_PROFILE.email}</CommandShortcut>
+            <span>{copy.command.actions.copySiteUrl}</span>
+            <CommandShortcut>vegetablechicken233.github.io</CommandShortcut>
           </CommandItem>
 
           <CommandItem

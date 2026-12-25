@@ -360,6 +360,50 @@
   font-size: inherit;
 }
 
+.md-prose hr {
+  margin: 1.75rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.md-prose .md-table-wrap {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.md-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.md-prose thead {
+  background: var(--surface-panel);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.md-prose th {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.md-prose td {
+  padding: 0.6rem 0.85rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  vertical-align: top;
+}
+
+.dark .md-prose td {
+  color: #B9BBC4;
+}
+
 /* Highlight.js refined matte industrial palette */
 .hljs-keyword,
 .hljs-selector-tag,

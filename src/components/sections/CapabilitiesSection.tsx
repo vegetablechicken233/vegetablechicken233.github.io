@@ -58,19 +58,38 @@ export function CapabilitiesSection({
           </p>
         </div>
 
-        {/* Top Strip: 4 Editorial Quantified Metrics */}
+        {/* Top Strip: 4 Restrained Architectural Fact Metrics */}
         <div className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border-strong bg-border lg:grid-cols-4">
           {(SITE_PROFILE.metrics as ProofMetric[]).map((metric, idx) => (
             <div key={metric.id} className="bg-card p-4 sm:p-5">
-              <div className="flex items-baseline gap-0.5 font-mono text-[28px] font-bold tracking-tight text-foreground sm:text-[32px]">
-                {metric.prefix && <span>{metric.prefix}</span>}
-                <NumberTicker
-                  value={metric.value}
-                  decimalPlaces={metric.decimalPlaces ?? 0}
-                  delay={idx * 0.05}
-                  className="text-foreground dark:text-foreground"
-                />
-                <span className="text-[var(--signal)]">{metric.suffix}</span>
+              <div className="flex flex-wrap items-baseline font-mono text-[24px] font-bold tracking-tight text-foreground sm:text-[30px]">
+                <span className="inline-flex items-baseline">
+                  {metric.prefix && (
+                    <span>
+                      {metric.prefix.includes('→') ? (
+                        <>
+                          {metric.prefix.split('→')[0].trim()}
+                          <span className="mx-1.5 text-[var(--signal)]">→</span>
+                          {metric.prefix.split('→')[1].trim()}
+                        </>
+                      ) : (
+                        metric.prefix
+                      )}
+                    </span>
+                  )}
+                  <NumberTicker
+                    value={metric.value}
+                    decimalPlaces={metric.decimalPlaces ?? 0}
+                    delay={idx * 0.05}
+                    className="tracking-tight text-foreground dark:text-foreground"
+                  />
+                  {metric.suffix && <span className="text-[var(--signal)]">{metric.suffix}</span>}
+                </span>
+                {metric.unit && (
+                  <span className="ml-1.5 font-sans text-[12.5px] font-semibold tracking-normal text-[var(--signal)] sm:text-[13.5px]">
+                    {metric.unit[locale]}
+                  </span>
+                )}
               </div>
               <div className="mt-1.5 text-[14px] font-semibold text-foreground">
                 {metric.label[locale]}
@@ -190,7 +209,7 @@ export function CapabilitiesSection({
                         </ul>
                       </div>
 
-                      {/* Direct Evidence Links: Methodology Essays & Projects */}
+                      {/* Direct Evidence Links: Methodology Essays & Core Systems */}
                       <div className="grid grid-cols-1 gap-4 border-t border-border pt-5 sm:grid-cols-2">
                         <div>
                           <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-muted-foreground uppercase">
