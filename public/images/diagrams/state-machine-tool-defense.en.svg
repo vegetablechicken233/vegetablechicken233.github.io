@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-label="Deterministic Agent Tool Boundary and 5-Layer Defense">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #111113; }
+      .subtitle { font-size: 12px; fill: #62626D; }
+      .sec-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; }
+      .box-title { font-size: 13px; font-weight: 600; fill: #111113; }
+      .box-sub { font-size: 11px; fill: #52525B; }
+      .code { font-size: 10.5px; font-weight: 500; }
+      .pill-text { font-size: 10px; font-weight: 600; }
+    </style>
+    <pattern id="dot-grid-en2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#E4E4EA" />
+    </pattern>
+    <marker id="arrow-s-en2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-t-en2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D14D28" />
+    </marker>
+    <marker id="arrow-e-en2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E5A" />
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1119" height="629" rx="16" fill="#FFFFFF" stroke="#E4E4EA" />
+  <rect x="16" y="16" width="1088" height="598" rx="12" fill="url(#dot-grid-en2)" opacity="0.55" />
+
+  <!-- Header -->
+  <rect x="28" y="26" width="1064" height="58" rx="10" fill="#FAFAFC" stroke="#E6E6EC" />
+  <rect x="42" y="42" width="4" height="26" rx="2" fill="#D14D28" />
+  <text x="58" y="52" class="font-sans title">Deterministic Agent Tool Boundary &amp; 5-Layer Defense</text>
+  <text x="58" y="71" class="font-sans subtitle">Unforgeable Reactive Identity · { op, args } Normalization · 3D Policy f(role, op, status) · Readable Views &amp; Dual-Track Eval</text>
+  <rect x="920" y="41" width="156" height="28" rx="6" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="998" y="59" text-anchor="middle" class="font-mono pill-text" fill="#146C43">DEFENSE IN DEPTH</text>
+
+  <!-- TOP BAND -->
+  <rect x="28" y="102" width="1064" height="202" rx="12" fill="#F8F8FA" stroke="#DFE0E7" />
+  <text x="46" y="125" class="font-mono sec-label" fill="#62626D">FIVE-LAYER TOOL DEFENSE PIPELINE · EVEN IF PROMPTS FAIL, LAYERS L2–L5 BLOCK UNAUTHORIZED WRITES</text>
+
+  <!-- L1 -->
+  <rect x="44" y="142" width="186" height="144" rx="9" fill="#FFFFFF" stroke="#D5D7E0" />
+  <rect x="56" y="153" width="76" height="19" rx="4" fill="#F4F4F6" stroke="#D4D4DC" />
+  <text x="94" y="166" text-anchor="middle" class="font-mono pill-text" fill="#4B4B55">L1 · GUIDANCE</text>
+  <text x="56" y="191" class="font-sans box-title">Prompt &amp; Lazy Skill</text>
+  <text x="56" y="212" class="font-sans box-sub">Load op specs on demand</text>
+  <text x="56" y="230" class="font-sans box-sub">Keep system prompt lean</text>
+  <rect x="56" y="250" width="162" height="22" rx="5" fill="#FAFAFC" stroke="#E4E4EA" />
+  <text x="137" y="265" text-anchor="middle" class="font-mono code" fill="#62626D">Soft boundary only</text>
+
+  <line x1="230" y1="214" x2="250" y2="214" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-s-en2)" />
+
+  <!-- L2 -->
+  <rect x="254" y="142" width="186" height="144" rx="9" fill="#FFFFFF" stroke="#B9CFE0" />
+  <rect x="266" y="153" width="78" height="19" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="305" y="166" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">L2 · IDENTITY</text>
+  <text x="266" y="191" class="font-sans box-title">Identity + Schema</text>
+  <text x="266" y="212" class="font-sans box-sub">Reactive ToolContext pass</text>
+  <text x="266" y="230" class="font-sans box-sub">Zero ThreadLocal leakage</text>
+  <rect x="266" y="250" width="162" height="22" rx="5" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="347" y="265" text-anchor="middle" class="font-mono code" fill="#2B5B84">Unforgeable Identity</text>
+
+  <line x1="440" y1="214" x2="460" y2="214" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-s-en2)" />
+
+  <!-- L3 -->
+  <rect x="464" y="142" width="188" height="144" rx="9" fill="#FFFFFF" stroke="#E8CB96" />
+  <rect x="476" y="153" width="84" height="19" rx="4" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="518" y="166" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">L3 · NORMALIZE</text>
+  <text x="476" y="191" class="font-sans box-title">{ op, args } Facade</text>
+  <text x="476" y="212" class="font-sans box-sub">Single gateway facade</text>
+  <text x="476" y="230" class="font-sans box-sub">Case &amp; type normalization</text>
+  <rect x="476" y="250" width="164" height="22" rx="5" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="558" y="265" text-anchor="middle" class="font-mono code" fill="#9A4D0C">Default-deny unknown op</text>
+
+  <line x1="652" y1="214" x2="672" y2="214" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-t-en2)" />
+
+  <!-- L4 -->
+  <rect x="676" y="142" width="188" height="144" rx="9" fill="#FFFFFF" stroke="#E8B3A2" />
+  <rect x="688" y="153" width="86" height="19" rx="4" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="731" y="166" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">L4 · INVARIANT</text>
+  <text x="688" y="191" class="font-sans box-title">Derived State Machine</text>
+  <text x="688" y="212" class="font-sans box-sub">Pure phase from facts</text>
+  <text x="688" y="230" class="font-sans box-sub">Eliminates status drift</text>
+  <rect x="688" y="250" width="164" height="22" rx="5" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="770" y="265" text-anchor="middle" class="font-mono code" fill="#B8401E">NEW→READY→REVIEW→DONE</text>
+
+  <line x1="864" y1="214" x2="884" y2="214" stroke="#1E8E5A" stroke-width="1.6" marker-end="url(#arrow-e-en2)" />
+
+  <!-- L5 -->
+  <rect x="888" y="142" width="188" height="144" rx="9" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.4" />
+  <rect x="900" y="153" width="80" height="19" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="940" y="166" text-anchor="middle" class="font-mono pill-text" fill="#146C43">L5 · POLICY</text>
+  <text x="900" y="191" class="font-sans box-title">3D Dynamic Matrix</text>
+  <text x="900" y="212" class="font-mono code" fill="#146C43">f(role, op, status)</text>
+  <text x="900" y="230" class="font-sans box-sub">READ / WRITE / SYSTEM_ONLY</text>
+  <rect x="900" y="250" width="164" height="22" rx="5" fill="#FDF2F4" stroke="#EAB5BF" />
+  <text x="982" y="265" text-anchor="middle" class="font-mono code" fill="#B4233C">SYSTEM_ONLY blocked</text>
+
+  <!-- Down Connectors -->
+  <line x1="280" y1="304" x2="280" y2="332" stroke="#1E8E5A" stroke-width="1.5" marker-end="url(#arrow-e-en2)" />
+  <line x1="836" y1="304" x2="836" y2="332" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-t-en2)" />
+
+  <!-- BOTTOM LEFT: Self-Explaining Readable Return -->
+  <rect x="28" y="336" width="518" height="266" rx="12" fill="#F4FAF7" stroke="#B5DFCA" />
+  <text x="46" y="360" class="font-mono sec-label" fill="#146C43">OUTPUT FEEDBACK · SELF-EXPLAINING READABLE RESPONSES</text>
+  <text x="46" y="382" class="font-sans box-title">Attach rules directly to live tool data (Guardrails + Signposts)</text>
+
+  <rect x="44" y="396" width="486" height="54" rx="8" fill="#FFFFFF" stroke="#CCE8DA" />
+  <text x="58" y="417" class="font-mono pill-text" fill="#2B5B84">01 · EXPLICIT QUERY SCOPE</text>
+  <text x="58" y="437" class="font-sans box-sub">States time window, active batch, unconfirmed items vs archived records</text>
+
+  <rect x="44" y="460" width="486" height="54" rx="8" fill="#FFFFFF" stroke="#CCE8DA" />
+  <text x="58" y="481" class="font-mono pill-text" fill="#146C43">02 · ALLOWED NEXT ACTIONS (SIGNPOSTS)</text>
+  <text x="58" y="501" class="font-sans box-sub">Lists legal ops for current phase — always read whenever the tool is called</text>
+
+  <rect x="44" y="524" width="486" height="62" rx="8" fill="#FFFFFF" stroke="#EAB5BF" />
+  <text x="58" y="545" class="font-mono pill-text" fill="#B4233C">03 · ACTIONABLE DENIAL ERRORS</text>
+  <text x="58" y="564" class="font-sans box-sub">When L3–L5 rejects a call, returns structured reason + exact remediation</text>
+  <text x="58" y="580" class="font-sans box-sub">so the agent converges cleanly in one turn instead of blind retries.</text>
+
+  <!-- BOTTOM RIGHT: Dual-Track Eval -->
+  <rect x="566" y="336" width="526" height="266" rx="12" fill="#FDF9F7" stroke="#E8B3A2" />
+  <text x="584" y="360" class="font-mono sec-label" fill="#B8401E">OFFLINE EVAL · DUAL-TRACK LLM PREDICATES + CODE CLOSURE</text>
+  <text x="584" y="382" class="font-sans box-title">LLM judges fixed semantic predicates; pure code decides pass &amp; score</text>
+
+  <rect x="582" y="396" width="494" height="40" rx="8" fill="#FFFFFF" stroke="#E8CB96" />
+  <text x="596" y="421" class="font-sans" font-size="10.5" fill="#52525B"><tspan font-weight="600" fill="#9A4D0C">Pre-Check:</tspan> Empty-skeleton regex short-circuit (0 LLM) + untrusted-doc guard</text>
+
+  <rect x="582" y="446" width="238" height="72" rx="8" fill="#FFFFFF" stroke="#A7DBC1" />
+  <rect x="594" y="456" width="112" height="18" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="650" y="469" text-anchor="middle" class="font-mono pill-text" fill="#146C43">TRACK A · PASS GATE</text>
+  <text x="594" y="491" class="font-sans box-sub">Minimum bar predicates locked</text>
+  <text x="594" y="508" class="font-sans box-sub">Isolated from scoring rubric edits</text>
+
+  <rect x="838" y="446" width="238" height="72" rx="8" fill="#FFFFFF" stroke="#B9CFE0" />
+  <rect x="850" y="456" width="108" height="18" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="904" y="469" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">TRACK B · SCORING</text>
+  <text x="850" y="491" class="font-sans box-sub">100-pt fine-grained predicates</text>
+  <text x="850" y="508" class="font-sans box-sub">Passing with low score is valid</text>
+
+  <rect x="582" y="528" width="494" height="58" rx="8" fill="#111113" />
+  <text x="598" y="551" class="font-sans" font-size="12.5" font-weight="600" fill="#FFFFFF">Pure Domain Code: Implication Closure + 9-Dim Score Aggregation</text>
+  <text x="598" y="572" class="font-mono code" fill="#D4D4DC">SHA-256(doc + identity + prompt + modelCfg) drives targeted hot re-eval</text>
+</svg>

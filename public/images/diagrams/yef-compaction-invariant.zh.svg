@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610" role="img" aria-label="YEF 单边界压缩替换不变式与防撕裂读安全界图解">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #111113; }
+      .subtitle { font-size: 12px; fill: #62626D; }
+      .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+      .box-title { font-size: 13.5px; font-weight: 600; fill: #111113; }
+      .box-sub { font-size: 11.5px; fill: #52525B; }
+      .code { font-size: 11px; font-weight: 500; }
+      .pill-text { font-size: 10.5px; font-weight: 600; }
+      .msg-node { font-size: 13px; font-weight: 700; }
+    </style>
+    <pattern id="dot-grid-3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#E4E4EA" />
+    </pattern>
+    <marker id="arrow-t3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D14D28" />
+    </marker>
+    <marker id="arrow-e3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E5A" />
+    </marker>
+  </defs>
+
+  <!-- Gallery Frame -->
+  <rect x="0.5" y="0.5" width="1119" height="609" rx="16" fill="#FFFFFF" stroke="#E4E4EA" />
+  <rect x="16" y="16" width="1088" height="578" rx="12" fill="url(#dot-grid-3)" opacity="0.55" />
+
+  <!-- Header -->
+  <rect x="28" y="26" width="1064" height="58" rx="10" fill="#FAFAFC" stroke="#E6E6EC" />
+  <rect x="42" y="42" width="4" height="26" rx="2" fill="#D14D28" />
+  <text x="58" y="52" class="font-sans title">YEF 单边界压缩替换不变式（HC0）与防撕裂读安全界</text>
+  <text x="58" y="71" class="font-sans subtitle">单一单调位置 compressedUntilPosition 驱动替换与过滤 · 叙事摘要 + 三类规则旁路 · 无锁 CRDT Join 与防 Torn-Read 裁剪</text>
+  <rect x="932" y="41" width="144" height="28" rx="6" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="1004" y="59" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">INVARIANT HC0</text>
+
+  <!-- TRACK 1: Original Message Sequence (y=102, h=110) -->
+  <rect x="28" y="102" width="1064" height="110" rx="12" fill="#F8F8FA" stroke="#DFE0E7" />
+  <text x="46" y="125" class="font-mono sec-label" fill="#62626D">01 · 原始会话事件序列（APPEND-ONLY EVENT LOG）</text>
+
+  <!-- Pinned Head -->
+  <rect x="46" y="140" width="144" height="52" rx="8" fill="#111113" />
+  <text x="118" y="163" text-anchor="middle" class="font-mono code" fill="#FFFFFF">Pinned Head</text>
+  <text x="118" y="180" text-anchor="middle" class="font-sans" font-size="10.5" fill="#A1A1AA">系统约束 / 任务目标</text>
+
+  <!-- Compressed Zone Highlight -->
+  <rect x="206" y="136" width="450" height="60" rx="9" fill="#FDF4F1" stroke="#E8B3A2" stroke-dasharray="4 3" />
+  <!-- A B C D blocks -->
+  <rect x="218" y="144" width="96" height="44" rx="7" fill="#FFFFFF" stroke="#D8B0A3" />
+  <text x="266" y="171" text-anchor="middle" class="font-mono msg-node" fill="#B8401E">A</text>
+
+  <rect x="328" y="144" width="96" height="44" rx="7" fill="#FFFFFF" stroke="#D8B0A3" />
+  <text x="376" y="171" text-anchor="middle" class="font-mono msg-node" fill="#B8401E">B</text>
+
+  <rect x="438" y="144" width="96" height="44" rx="7" fill="#FFFFFF" stroke="#D8B0A3" />
+  <text x="486" y="171" text-anchor="middle" class="font-mono msg-node" fill="#B8401E">C</text>
+
+  <rect x="548" y="144" width="96" height="44" rx="7" fill="#FFFFFF" stroke="#D8B0A3" />
+  <text x="596" y="171" text-anchor="middle" class="font-mono msg-node" fill="#B8401E">D</text>
+
+  <!-- E F blocks -->
+  <rect x="688" y="144" width="112" height="44" rx="7" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="744" y="171" text-anchor="middle" class="font-mono msg-node" fill="#146C43">E</text>
+
+  <rect x="814" y="144" width="112" height="44" rx="7" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="870" y="171" text-anchor="middle" class="font-mono msg-node" fill="#146C43">F</text>
+
+  <!-- Current User -->
+  <rect x="942" y="140" width="132" height="52" rx="8" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="1008" y="163" text-anchor="middle" class="font-mono code" fill="#2B5B84">Current User</text>
+  <text x="1008" y="180" text-anchor="middle" class="font-sans" font-size="10.5" fill="#52525B">当前轮次输入</text>
+
+  <!-- VERTICAL SINGLE BOUNDARY LINE (x=672) spanning Track 1 -> Middle -> Track 2 -->
+  <line x1="672" y1="126" x2="672" y2="482" stroke="#D14D28" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="568" y="218" width="208" height="24" rx="12" fill="#D14D28" />
+  <text x="672" y="234" text-anchor="middle" class="font-mono pill-text" fill="#FFFFFF">compressedUntilPosition</text>
+
+  <!-- MIDDLE TRANSFORMATION ZONE (y=252, h=118) -->
+  <!-- Left: Dual-track Compaction Y -->
+  <line x1="431" y1="196" x2="431" y2="250" stroke="#D14D28" stroke-width="1.6" marker-end="url(#arrow-t3)" />
+
+  <rect x="46" y="254" width="606" height="112" rx="11" fill="#FFFFFF" stroke="#D14D28" stroke-width="1.3" />
+  <text x="62" y="276" class="font-mono sec-label" fill="#B8401E">双轨结构化摘要 Y（叙事摘要 + 不经 LLM 的确定性规则旁路）</text>
+
+  <!-- Narrative Summary -->
+  <rect x="62" y="288" width="248" height="66" rx="8" fill="#FDF9F7" stroke="#E8B3A2" />
+  <text x="74" y="308" class="font-sans box-title">增量双层叙事摘要</text>
+  <text x="74" y="326" class="font-mono code" fill="#B8401E">CROSS_TURN + IN_TURN</text>
+  <text x="74" y="344" class="font-sans box-sub">前序摘要上增量合并，抑制逐代失真</text>
+
+  <!-- Rule Bypass Extractors -->
+  <rect x="322" y="288" width="316" height="66" rx="8" fill="#F4FAF7" stroke="#A7DBC1" />
+  <text x="334" y="308" class="font-sans box-title">3 类规则旁路提取（空源即省略）</text>
+  <text x="334" y="326" class="font-sans box-sub">① 近期工具失败栈  ② 已读/已改文件清单</text>
+  <text x="334" y="344" class="font-sans box-sub">③ 工作区硬约束（纯代码扫描，零润色丢失）</text>
+
+  <!-- Right of boundary: CRDT Join + Retained Tail Note -->
+  <rect x="692" y="254" width="384" height="112" rx="11" fill="#FFFFFF" stroke="#B9CFE0" />
+  <text x="708" y="276" class="font-mono sec-label" fill="#2B5B84">多实例无锁仲裁 · CRDT 单调 JOIN</text>
+  <rect x="708" y="288" width="352" height="32" rx="6" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="884" y="308" text-anchor="middle" class="font-mono code" fill="#2B5B84">join(a, b) = argmax(compressedUntilPosition)</text>
+  <text x="708" y="338" class="font-sans box-sub">满足交换律 / 结合律 / 幂等律：乱序回包与 SYNC 抢跑</text>
+  <text x="708" y="355" class="font-sans box-sub">自动收敛到覆盖最广视图，边界永不回退。</text>
+
+  <!-- Down arrows to Track 2 -->
+  <line x1="431" y1="366" x2="431" y2="394" stroke="#D14D28" stroke-width="1.6" marker-end="url(#arrow-t3)" />
+
+  <!-- TRACK 2: Assembled Window (y=398, h=106) -->
+  <rect x="28" y="398" width="1064" height="106" rx="12" fill="#F4FAF7" stroke="#B5DFCA" />
+  <text x="46" y="420" class="font-mono sec-label" fill="#146C43">02 · 最终装配提交给模型的上下文窗口（Y · E · F）</text>
+
+  <!-- 4 invariant pills top right of Track 2 -->
+  <rect x="652" y="406" width="96" height="20" rx="5" fill="#FFFFFF" stroke="#A7DBC1" />
+  <text x="700" y="419" text-anchor="middle" class="font-mono pill-text" fill="#146C43">不重复 NO DUP</text>
+  <rect x="756" y="406" width="96" height="20" rx="5" fill="#FFFFFF" stroke="#A7DBC1" />
+  <text x="804" y="419" text-anchor="middle" class="font-mono pill-text" fill="#146C43">无缺口 NO GAP</text>
+  <rect x="860" y="406" width="94" height="20" rx="5" fill="#FFFFFF" stroke="#A7DBC1" />
+  <text x="907" y="419" text-anchor="middle" class="font-mono pill-text" fill="#146C43">保序 ORDERED</text>
+  <rect x="962" y="406" width="112" height="20" rx="5" fill="#FFFFFF" stroke="#E8B3A2" />
+  <text x="1018" y="419" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">原子呈现 ATOMIC</text>
+
+  <!-- Assembled blocks -->
+  <rect x="46" y="436" width="144" height="52" rx="8" fill="#111113" />
+  <text x="118" y="466" text-anchor="middle" class="font-mono code" fill="#FFFFFF">Pinned Head</text>
+
+  <rect x="206" y="436" width="450" height="52" rx="8" fill="#D14D28" />
+  <text x="431" y="459" text-anchor="middle" class="font-sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Y  (Cross/In-Turn 叙事摘要 + 3 类规则旁路)</text>
+  <text x="431" y="477" text-anchor="middle" class="font-mono code" fill="#FDE6DF">精确原位替换 A B C D · 不可用时回退原始视图</text>
+
+  <rect x="688" y="440" width="90" height="44" rx="7" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.3" />
+  <text x="733" y="467" text-anchor="middle" class="font-mono msg-node" fill="#146C43">E</text>
+
+  <rect x="790" y="440" width="90" height="44" rx="7" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.3" />
+  <text x="835" y="467" text-anchor="middle" class="font-mono msg-node" fill="#146C43">F</text>
+
+  <rect x="892" y="436" width="182" height="52" rx="8" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.2" />
+  <text x="983" y="459" text-anchor="middle" class="font-mono code" fill="#2B5B84">User + Sanitizer</text>
+  <text x="983" y="477" text-anchor="middle" class="font-sans" font-size="10.5" fill="#52525B">出口双向工具配对兜底</text>
+
+  <!-- BOTTOM BAR: Anti-Torn-Read Pruning Guard (y=518, h=66) -->
+  <rect x="28" y="518" width="1064" height="66" rx="11" fill="#FDF8EE" stroke="#E8CB96" stroke-width="1.3" />
+  <rect x="44" y="532" width="160" height="38" rx="7" fill="#FFFFFF" stroke="#E8CB96" />
+  <text x="124" y="549" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">防撕裂读安全界</text>
+  <text x="124" y="564" text-anchor="middle" class="font-mono" font-size="10" fill="#62626D">ANTI-TORN-READ</text>
+
+  <rect x="220" y="534" width="444" height="34" rx="7" fill="#111113" />
+  <text x="442" y="555" text-anchor="middle" class="font-mono code" fill="#F1BC63">effectivePruning = min(pruningPosition, summaryCutoff)</text>
+
+  <text x="682" y="547" class="font-sans box-title" font-size="12.5">仅允许物理回收安全界左侧的已覆盖原文</text>
+  <text x="682" y="566" class="font-sans box-sub">彻底杜绝「原文已被物理删掉、对应摘要尚未可见」的消息黑洞。</text>
+</svg>

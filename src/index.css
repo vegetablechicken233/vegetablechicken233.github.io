@@ -64,6 +64,37 @@
   --dot-color: rgba(17, 17, 19, 0.09);
   --card-shadow: 0 1px 2px rgba(9, 9, 11, 0.03), 0 10px 28px -18px rgba(9, 9, 11, 0.12);
   --card-shadow-hover: 0 2px 6px rgba(9, 9, 11, 0.05), 0 18px 36px -16px rgba(9, 9, 11, 0.16);
+
+  /* 5 Unified Low-Saturation Semantic Tone Tokens (Light) */
+  --tone-neutral-fg: #4B4B55;
+  --tone-neutral-accent: #71717A;
+  --tone-neutral-bg: rgba(113, 113, 122, 0.07);
+  --tone-neutral-border: rgba(113, 113, 122, 0.22);
+  --tone-neutral-border-strong: rgba(113, 113, 122, 0.42);
+
+  --tone-signal-fg: #B8401E;
+  --tone-signal-accent: #D14D28;
+  --tone-signal-bg: rgba(209, 77, 40, 0.07);
+  --tone-signal-border: rgba(209, 77, 40, 0.26);
+  --tone-signal-border-strong: rgba(209, 77, 40, 0.48);
+
+  --tone-emerald-fg: #146C43;
+  --tone-emerald-accent: #1E8E5A;
+  --tone-emerald-bg: rgba(30, 142, 90, 0.075);
+  --tone-emerald-border: rgba(30, 142, 90, 0.25);
+  --tone-emerald-border-strong: rgba(30, 142, 90, 0.48);
+
+  --tone-amber-fg: #9A4D0C;
+  --tone-amber-accent: #C97A16;
+  --tone-amber-bg: rgba(201, 122, 22, 0.08);
+  --tone-amber-border: rgba(201, 122, 22, 0.28);
+  --tone-amber-border-strong: rgba(201, 122, 22, 0.5);
+
+  --tone-rose-fg: #B4233C;
+  --tone-rose-accent: #D63A55;
+  --tone-rose-bg: rgba(214, 58, 85, 0.075);
+  --tone-rose-border: rgba(214, 58, 85, 0.26);
+  --tone-rose-border-strong: rgba(214, 58, 85, 0.48);
 }
 
 /* ============================================================================
@@ -98,6 +129,37 @@
   --dot-color: rgba(255, 255, 255, 0.09);
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -22px rgba(0, 0, 0, 0.85);
   --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 44px -20px rgba(0, 0, 0, 0.95);
+
+  /* 5 Unified Low-Saturation Semantic Tone Tokens (Dark) */
+  --tone-neutral-fg: #C4C4CF;
+  --tone-neutral-accent: #8F8F9C;
+  --tone-neutral-bg: rgba(255, 255, 255, 0.055);
+  --tone-neutral-border: rgba(255, 255, 255, 0.14);
+  --tone-neutral-border-strong: rgba(255, 255, 255, 0.28);
+
+  --tone-signal-fg: #F08D6E;
+  --tone-signal-accent: #E26541;
+  --tone-signal-bg: rgba(226, 101, 65, 0.1);
+  --tone-signal-border: rgba(226, 101, 65, 0.32);
+  --tone-signal-border-strong: rgba(226, 101, 65, 0.56);
+
+  --tone-emerald-fg: #5ED39B;
+  --tone-emerald-accent: #2EA970;
+  --tone-emerald-bg: rgba(46, 169, 112, 0.095);
+  --tone-emerald-border: rgba(46, 169, 112, 0.3);
+  --tone-emerald-border-strong: rgba(46, 169, 112, 0.54);
+
+  --tone-amber-fg: #F1BC63;
+  --tone-amber-accent: #DA9A2E;
+  --tone-amber-bg: rgba(218, 154, 46, 0.1);
+  --tone-amber-border: rgba(218, 154, 46, 0.32);
+  --tone-amber-border-strong: rgba(218, 154, 46, 0.55);
+
+  --tone-rose-fg: #F48396;
+  --tone-rose-accent: #E1546C;
+  --tone-rose-bg: rgba(225, 84, 108, 0.1);
+  --tone-rose-border: rgba(225, 84, 108, 0.32);
+  --tone-rose-border-strong: rgba(225, 84, 108, 0.55);
 }
 
 @layer base {
@@ -399,6 +461,11 @@ html[lang="en"] .md-prose {
   vertical-align: top;
 }
 
+.md-prose table code {
+  white-space: nowrap;
+  word-break: normal;
+}
+
 /* Highlight.js refined dark syntax palette */
 .hljs-keyword,
 .hljs-selector-tag,
@@ -459,4 +526,77 @@ html[lang="en"] .md-prose {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ============================================================================
+ * Rich Editorial Components: Nested Prose & Mermaid Refinements
+ * ========================================================================== */
+.md-prose-compact {
+  font-size: 0.925rem;
+  line-height: 1.72;
+}
+
+.md-prose-compact > *:first-child {
+  margin-top: 0;
+}
+
+.md-prose-compact > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose-compact p {
+  margin-bottom: 0.72rem;
+}
+
+.md-prose-compact p:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose-compact ul,
+.md-prose-compact ol {
+  margin: 0.55rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.md-prose-compact ul:last-child,
+.md-prose-compact ol:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose-compact li {
+  margin-bottom: 0.34rem;
+}
+
+.md-prose-compact .md-code-block {
+  margin: 0.85rem 0;
+}
+
+.md-prose-compact .md-code-block:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose-compact .md-table-wrap {
+  margin: 0.85rem 0;
+}
+
+.md-prose-compact .md-table-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose-compact .md-figure {
+  margin: 0.75rem 0 0.45rem;
+}
+
+.md-prose-inline p {
+  display: inline;
+  margin: 0;
+}
+
+/* Mermaid SVG crisp responsive sizing */
+.mermaid-svg-host svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-sans) !important;
 }

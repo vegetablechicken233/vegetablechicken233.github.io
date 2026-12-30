@@ -5,6 +5,7 @@ import {
   asStringArray,
   parseFrontmatter,
 } from '@/lib/frontmatter'
+import { stripInlineBadgeSyntax } from '@/lib/rich-markdown'
 
 export type PostCategory = 'all' | 'systems' | 'methodology' | 'notes'
 export type ConcretePostCategory = Exclude<PostCategory, 'all'>
@@ -89,7 +90,7 @@ function extractHeadings(markdownBody: string): MarkdownHeading[] {
     const match = line.match(/^(#{2,3})\s+(.+)$/)
     if (match) {
       const level = match[1].length as 2 | 3
-      const text = match[2].trim()
+      const text = stripInlineBadgeSyntax(match[2].trim())
       headings.push({
         id: slugifyHeading(text),
         text,

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-label="Dynamic Workflow Durable Runtime 全景闭环架构图">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #111113; }
+      .subtitle { font-size: 12px; fill: #62626D; }
+      .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+      .box-title { font-size: 13.5px; font-weight: 600; fill: #111113; }
+      .box-sub { font-size: 11.5px; fill: #52525B; }
+      .code { font-size: 11px; font-weight: 500; }
+      .pill-text { font-size: 10.5px; font-weight: 600; }
+    </style>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#E4E4EA" />
+    </pattern>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-signal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D14D28" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E5A" />
+    </marker>
+  </defs>
+
+  <!-- Gallery Frame -->
+  <rect x="0.5" y="0.5" width="1119" height="629" rx="16" fill="#FFFFFF" stroke="#E4E4EA" />
+  <rect x="16" y="16" width="1088" height="598" rx="12" fill="url(#dot-grid)" opacity="0.55" />
+
+  <!-- Header -->
+  <rect x="28" y="26" width="1064" height="58" rx="10" fill="#FAFAFC" stroke="#E6E6EC" />
+  <rect x="42" y="42" width="4" height="26" rx="2" fill="#D14D28" />
+  <text x="58" y="52" class="font-sans title">Dynamic Workflow Durable Runtime 全景闭环</text>
+  <text x="58" y="71" class="font-sans subtitle">统一命令排队 · 纯函数原子差分 · 状态内嵌 Outbox · 半电平交付节点 · 任务域账本与拟真回放</text>
+  <rect x="928" y="41" width="148" height="28" rx="6" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="1002" y="59" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">SINGLE-WRITER CORE</text>
+
+  <!-- COLUMN 1: Triggers (x=28, w=230) -->
+  <rect x="28" y="102" width="234" height="340" rx="12" fill="#F8F8FA" stroke="#DFE0E7" />
+  <text x="44" y="125" class="font-mono sec-label" fill="#62626D">01 · 外部触发与统一命令入口</text>
+
+  <rect x="42" y="142" width="206" height="78" rx="9" fill="#FFFFFF" stroke="#D5D7E0" />
+  <rect x="54" y="154" width="66" height="19" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="87" y="167" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">WEBHOOK</text>
+  <text x="54" y="191" class="font-sans box-title">外部平台事件与回包</text>
+  <text x="54" y="209" class="font-sans box-sub">构建进展 / 放量状态 / 人工暂停</text>
+
+  <rect x="42" y="234" width="206" height="78" rx="9" fill="#FFFFFF" stroke="#E8B3A2" />
+  <rect x="54" y="246" width="84" height="19" rx="4" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="96" y="259" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">HUMAN / AGENT</text>
+  <text x="54" y="283" class="font-sans box-title">人工干预与 Agent 提案</text>
+  <text x="54" y="301" class="font-sans box-sub">改值 / 重开 / 跳过 / 语义指纹确认</text>
+
+  <rect x="42" y="326" width="206" height="78" rx="9" fill="#FFFFFF" stroke="#E8CB96" />
+  <rect x="54" y="338" width="66" height="19" rx="4" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="87" y="351" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">TIMER</text>
+  <text x="54" y="375" class="font-sans box-title">定时时钟与超时唤醒</text>
+  <text x="54" y="393" class="font-sans box-sub">约定窗口放量 / 失败 30s 提醒</text>
+
+  <text x="145" y="427" text-anchor="middle" class="font-mono code" fill="#62626D">全部封装为不可变 Command</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="262" y1="181" x2="294" y2="181" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)" />
+  <line x1="262" y1="273" x2="294" y2="273" stroke="#D14D28" stroke-width="1.8" marker-end="url(#arrow-signal)" />
+  <line x1="262" y1="365" x2="294" y2="365" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)" />
+
+  <!-- COLUMN 2: Single-Writer Engine Core (x=298, w=424) -->
+  <rect x="298" y="102" width="424" height="340" rx="12" fill="#FDF9F7" stroke="#E8B3A2" stroke-width="1.4" />
+  <text x="316" y="125" class="font-mono sec-label" fill="#B8401E">02 · 单写者命令队列与纯计算引擎</text>
+
+  <!-- Queue + Fencing Lease -->
+  <rect x="314" y="138" width="392" height="54" rx="8" fill="#FFFFFF" stroke="#E6CFC6" />
+  <text x="328" y="159" class="font-sans box-title">单任务串行命令队列 + Fencing Term 租约</text>
+  <text x="328" y="179" class="font-mono code" fill="#62626D">{ taskId, holder, term, until } · 旧 term 写库自动拦截</text>
+
+  <!-- Arrow down -->
+  <line x1="510" y1="192" x2="510" y2="210" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-signal)" />
+
+  <!-- Pure Function handle() -->
+  <rect x="314" y="214" width="392" height="128" rx="9" fill="#FFFFFF" stroke="#D14D28" stroke-width="1.3" />
+  <rect x="326" y="225" width="218" height="22" rx="5" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="435" y="240" text-anchor="middle" class="font-mono code" fill="#B8401E">handle(current, cmd) → Outcome</text>
+  <text x="556" y="240" class="font-mono code" fill="#62626D">零 IO · 纯内存副本</text>
+
+  <!-- 3 internal steps -->
+  <rect x="326" y="256" width="118" height="72" rx="7" fill="#F8F8FA" stroke="#E2E2E8" />
+  <text x="336" y="274" class="font-mono pill-text" fill="#D14D28">1. VALIDATE</text>
+  <text x="336" y="293" class="font-sans box-sub">多动作整单校验</text>
+  <text x="336" y="311" class="font-sans box-sub">任一失败全丢弃</text>
+
+  <rect x="452" y="256" width="118" height="72" rx="7" fill="#F8F8FA" stroke="#E2E2E8" />
+  <text x="462" y="274" class="font-mono pill-text" fill="#2B5B84">2. SETTLE DAG</text>
+  <text x="462" y="293" class="font-sans box-sub">比对 reads 精确</text>
+  <text x="462" y="311" class="font-sans box-sub">传播重开与失效</text>
+
+  <rect x="578" y="256" width="116" height="72" rx="7" fill="#F8F8FA" stroke="#E2E2E8" />
+  <text x="588" y="274" class="font-mono pill-text" fill="#1E8E5A">3. HOOKS</text>
+  <text x="588" y="293" class="font-sans box-sub">重算语义指纹</text>
+  <text x="588" y="311" class="font-sans box-sub">失效旧确认卡</text>
+
+  <!-- Arrow down -->
+  <line x1="510" y1="342" x2="510" y2="360" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-signal)" />
+
+  <!-- Single-doc Atomic Commit + Outbox -->
+  <rect x="314" y="364" width="392" height="62" rx="8" fill="#111113" />
+  <text x="330" y="387" class="font-sans" font-size="13" font-weight="600" fill="#FFFFFF">单文档原子提交：StateDoc + Embedded Outbox</text>
+  <text x="330" y="408" class="font-mono code" fill="#D4D4DC">一次写库同时落盘：状态差分 · 审计事件 · 新开/作废作业 · 命令答复</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="722" y1="395" x2="758" y2="395" stroke="#1E8E5A" stroke-width="1.8" marker-end="url(#arrow-emerald)" />
+
+  <!-- COLUMN 3: Execution & Half-Level Node (x=762, w=330) -->
+  <rect x="762" y="102" width="330" height="340" rx="12" fill="#F4FAF7" stroke="#B5DFCA" />
+  <text x="780" y="125" class="font-mono sec-label" fill="#146C43">03 · 异步执行器与半电平交付节点</text>
+
+  <!-- Outbox Relay & Pre-Write Check -->
+  <rect x="778" y="142" width="298" height="82" rx="9" fill="#FFFFFF" stroke="#B5DFCA" />
+  <rect x="790" y="153" width="128" height="19" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="854" y="166" text-anchor="middle" class="font-mono pill-text" fill="#146C43">OUTBOX RELAY</text>
+  <text x="790" y="191" class="font-sans box-title">幂等转发 + 写前入队确认</text>
+  <text x="790" y="210" class="font-mono code" fill="#52525B">changesPlatform=true 先排确认再外呼</text>
+
+  <!-- Arrow -->
+  <line x1="927" y1="224" x2="927" y2="244" stroke="#1E8E5A" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+  <!-- Half-level triggered node -->
+  <rect x="778" y="248" width="298" height="106" rx="9" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.2" />
+  <text x="790" y="270" class="font-sans box-title">半电平交付节点 · decide(in)</text>
+  <text x="790" y="290" class="font-sans box-sub">仅比对「引擎目标 Target」与「上次发令」</text>
+  <text x="790" y="309" class="font-sans box-sub">绝不反向覆盖值班工程师在平台点的暂停</text>
+  <rect x="790" y="320" width="274" height="22" rx="5" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="927" y="335" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">Fail-Safe：未知状态折算 UNKNOWN 问人</text>
+
+  <!-- Owner guard pill -->
+  <rect x="778" y="368" width="298" height="58" rx="9" fill="#FFFFFF" stroke="#D5D7E0" />
+  <text x="790" y="390" class="font-sans box-title">轮次归属隔离与回调闭环</text>
+  <text x="790" y="410" class="font-mono code" fill="#52525B">owner = (taskId, stepId, attempt)</text>
+
+  <!-- Feedback arc from Col 3 back to Col 1/2 -->
+  <path d="M 1076 396 L 1098 396 L 1098 462 L 145 462 L 145 444" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
+  <rect x="492" y="451" width="256" height="22" rx="11" fill="#FFFFFF" stroke="#D5D7E0" />
+  <text x="620" y="466" text-anchor="middle" class="font-mono pill-text" fill="#475569">作业执行结果作为新 Command 回流队列</text>
+
+  <!-- BOTTOM ROW: Domain Transcript + Replay Harness (y=486, h=114) -->
+  <rect x="28" y="488" width="522" height="114" rx="12" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="46" y="511" class="font-mono sec-label" fill="#2B5B84">04 · 任务域对话账本（记录归记录，运行归运行）</text>
+  <text x="46" y="535" class="font-sans box-title">共享只追加领域对话日志 + 独立受控 Agent Run</text>
+  <text x="46" y="556" class="font-sans box-sub">群聊问答、故障自动分析、定时播报各自独立运行，并行不互卡；</text>
+  <text x="46" y="575" class="font-sans box-sub">统一读取人类同款任务视图，个人私有工具结果不进入公共记录。</text>
+  <text x="46" y="592" class="font-mono code" fill="#2B5B84">Shared Transcript  |  Isolated Runs  |  Role-Scoped Tool Output</text>
+
+  <rect x="570" y="488" width="522" height="114" rx="12" fill="#F8F8FA" stroke="#D5D7E0" />
+  <text x="588" y="511" class="font-mono sec-label" fill="#475569">05 · 全栈拟真回放与跨版本兼容闸门</text>
+  <text x="588" y="535" class="font-sans box-title">真实队列引擎 + 真实序列化 + 有状态平台替身 + 可控时钟</text>
+  <text x="588" y="556" class="font-sans box-sub">分钟级快进重放数十小时跨昼夜演练，提前暴露死锁与指纹漂移；</text>
+  <text x="588" y="575" class="font-sans box-sub">上线前自动用新节点说明书校验全部在跑老任务计划，保障跨夜平滑接管。</text>
+  <text x="588" y="592" class="font-mono code" fill="#52525B">Real Engine + Real Codec + Stateful Fakes + Virtual Clock</text>
+</svg>

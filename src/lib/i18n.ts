@@ -48,6 +48,47 @@ export const UI_COPY = {
       notFoundCta: '回到首页',
       calloutNote: '说明',
       calloutImportant: '要点',
+      rich: {
+        callout: {
+          note: '说明',
+          thesis: '核心判断',
+          warning: '边界提醒',
+          incident: '事故教训',
+        },
+        details: {
+          expand: '展开',
+          collapse: '收起',
+          code: '代码',
+          proof: '推演',
+          case: '案例',
+        },
+        stepper: {
+          prev: '上一步',
+          next: '下一步',
+          reset: '重置',
+          stateLabel: '当前状态',
+          stepOf: (cur: number, total: number) => `步骤 ${cur} / ${total}`,
+        },
+        layers: {
+          clickHint: '点击任意层聚焦边界',
+          clearFocus: '查看全部层级',
+          directionDown: '自顶向下',
+          directionUp: '自底向上',
+        },
+        mermaid: {
+          enlarge: '点击放大图表',
+          renderError: 'Mermaid 图表渲染失败',
+          viewSource: '查看源码',
+          hideSource: '收起源码',
+          rendering: '渲染图表中…',
+        },
+        compare: {
+          verdict: '结论',
+        },
+        checklist: {
+          summary: (pass: number, total: number) => `${pass}/${total} 通过`,
+        },
+      },
     },
     archive: {
       eyebrow: '索引 · 按时间与标签',
@@ -146,6 +187,47 @@ export const UI_COPY = {
       notFoundCta: 'Back home',
       calloutNote: 'Note',
       calloutImportant: 'Key Point',
+      rich: {
+        callout: {
+          note: 'Note',
+          thesis: 'Core Thesis',
+          warning: 'Boundary',
+          incident: 'Incident',
+        },
+        details: {
+          expand: 'Expand',
+          collapse: 'Collapse',
+          code: 'Code',
+          proof: 'Proof',
+          case: 'Case',
+        },
+        stepper: {
+          prev: 'Previous',
+          next: 'Next',
+          reset: 'Reset',
+          stateLabel: 'Current State',
+          stepOf: (cur: number, total: number) => `Step ${cur} / ${total}`,
+        },
+        layers: {
+          clickHint: 'Click any layer to inspect',
+          clearFocus: 'Show all layers',
+          directionDown: 'Top down',
+          directionUp: 'Bottom up',
+        },
+        mermaid: {
+          enlarge: 'Click to enlarge diagram',
+          renderError: 'Mermaid diagram failed to render',
+          viewSource: 'Show source',
+          hideSource: 'Hide source',
+          rendering: 'Rendering diagram…',
+        },
+        compare: {
+          verdict: 'Verdict',
+        },
+        checklist: {
+          summary: (pass: number, total: number) => `${pass}/${total} pass`,
+        },
+      },
     },
     archive: {
       eyebrow: 'Index · Timeline & Tags',

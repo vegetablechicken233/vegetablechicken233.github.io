@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-label="生产级 Agent 工程全景图">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #111113; }
+      .subtitle { font-size: 12px; fill: #62626D; }
+      .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+      .box-title { font-size: 13.5px; font-weight: 600; fill: #111113; }
+      .box-sub { font-size: 11.5px; fill: #52525B; }
+      .code { font-size: 11px; font-weight: 500; }
+      .pill-text { font-size: 10.5px; font-weight: 600; }
+    </style>
+    <pattern id="dot-grid-4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#E4E4EA" />
+    </pattern>
+    <marker id="arrow-s4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-t4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D14D28" />
+    </marker>
+    <marker id="arrow-e4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E5A" />
+    </marker>
+  </defs>
+
+  <!-- Gallery Frame -->
+  <rect x="0.5" y="0.5" width="1119" height="629" rx="16" fill="#FFFFFF" stroke="#E4E4EA" />
+  <rect x="16" y="16" width="1088" height="598" rx="12" fill="url(#dot-grid-4)" opacity="0.55" />
+
+  <!-- Header -->
+  <rect x="28" y="26" width="1064" height="58" rx="10" fill="#FAFAFC" stroke="#E6E6EC" />
+  <rect x="42" y="42" width="4" height="26" rx="2" fill="#D14D28" />
+  <text x="58" y="52" class="font-sans title">生产级 Agent 工程全景：Agent = LLM + Harness</text>
+  <text x="58" y="71" class="font-sans subtitle">输入侧四层渐进披露 · 中央受控执行核（Workflow 外壳 + 有界 Agent Loop）· 输出侧三条驾驭原则 · 带准入闸门的知识迭代闭环</text>
+  <rect x="920" y="41" width="156" height="28" rx="6" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="998" y="59" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">HARNESS LANDSCAPE</text>
+
+  <!-- LEFT COLUMN: 4-Layer Progressive Disclosure (x=28, w=308, h=366) -->
+  <rect x="28" y="102" width="308" height="366" rx="12" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="46" y="125" class="font-mono sec-label" fill="#2B5B84">输入侧 · 四层知识渐进披露</text>
+  <text x="46" y="143" class="font-sans box-sub">存得全 + 每一轮看得准（节省注意力预算）</text>
+
+  <rect x="44" y="156" width="276" height="66" rx="8" fill="#FFFFFF" stroke="#D5D7E0" />
+  <text x="56" y="177" class="font-mono pill-text" fill="#4B4B55">L1 · 常驻 PROMPT / 根规范</text>
+  <text x="56" y="196" class="font-sans box-sub">极高优先级底线与红线 · 严格限幅防稀释</text>
+  <text x="56" y="212" class="font-mono code" fill="#62626D">Always loaded</text>
+
+  <rect x="44" y="232" width="276" height="66" rx="8" fill="#FFFFFF" stroke="#B9CFE0" />
+  <text x="56" y="253" class="font-mono pill-text" fill="#2B5B84">L2 · SKILL / 按需 SOP</text>
+  <text x="56" y="272" class="font-sans box-sub">特定场景的流程与判断框架 · 适合人在场探索</text>
+  <text x="56" y="288" class="font-mono code" fill="#2B5B84">Loaded on trigger</text>
+
+  <rect x="44" y="308" width="276" height="66" rx="8" fill="#FFFFFF" stroke="#E8CB96" />
+  <text x="56" y="329" class="font-mono pill-text" fill="#9A4D0C">L3 · RAG / 领域知识库</text>
+  <text x="56" y="348" class="font-sans box-sub">细粒度文档片段与历史案例 · 检索后证据核验</text>
+  <text x="56" y="364" class="font-mono code" fill="#9A4D0C">Retrieved &amp; denoised</text>
+
+  <rect x="44" y="384" width="276" height="70" rx="8" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.3" />
+  <text x="56" y="405" class="font-mono pill-text" fill="#146C43">L4 · 权威任务视图 / 工具返回</text>
+  <text x="56" y="424" class="font-sans box-sub">实时事实与动态约束 · 只要调用就必被看见</text>
+  <text x="56" y="442" class="font-mono code" fill="#146C43">Authoritative world view</text>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="336" y1="285" x2="366" y2="285" stroke="#2B5B84" stroke-width="1.8" marker-end="url(#arrow-s4)" />
+
+  <!-- CENTER COLUMN: Controlled Execution Core (x=370, w=380, h=366) -->
+  <rect x="370" y="102" width="380" height="366" rx="12" fill="#FDF9F7" stroke="#D14D28" stroke-width="1.5" />
+  <text x="388" y="125" class="font-mono sec-label" fill="#B8401E">中央受控执行核 · WORKFLOW 嵌套 AGENT LOOP</text>
+
+  <!-- Outer Shell Capabilities -->
+  <rect x="386" y="140" width="348" height="76" rx="9" fill="#FFFFFF" stroke="#E8B3A2" />
+  <text x="400" y="162" class="font-sans box-title">确定性 Workflow / Durable Runtime 外壳</text>
+  <text x="400" y="182" class="font-sans box-sub">· 巡航节奏、跨昼夜状态机与 DAG 依赖</text>
+  <text x="400" y="201" class="font-sans box-sub">· 权限审批门禁、Outbox 幂等副作用与全栈回放</text>
+
+  <!-- Inner Bounded Agent Loop -->
+  <rect x="398" y="232" width="324" height="148" rx="10" fill="#FFFFFF" stroke="#D14D28" stroke-width="1.3" stroke-dasharray="5 3" />
+  <rect x="412" y="244" width="168" height="20" rx="5" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="496" y="258" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">BOUNDED AGENT LOOP</text>
+  <text x="590" y="258" class="font-mono code" fill="#62626D">有界步数 · 隔离权限</text>
+
+  <rect x="412" y="274" width="90" height="48" rx="7" fill="#F8F8FA" stroke="#D5D7E0" />
+  <text x="457" y="295" text-anchor="middle" class="font-sans box-title" font-size="12">读权威现场</text>
+  <text x="457" y="312" text-anchor="middle" class="font-mono" font-size="10" fill="#62626D">Observe</text>
+
+  <line x1="502" y1="298" x2="514" y2="298" stroke="#D14D28" stroke-width="1.3" marker-end="url(#arrow-t4)" />
+
+  <rect x="518" y="274" width="90" height="48" rx="7" fill="#F8F8FA" stroke="#D5D7E0" />
+  <text x="563" y="295" text-anchor="middle" class="font-sans box-title" font-size="12">非结构归因</text>
+  <text x="563" y="312" text-anchor="middle" class="font-mono" font-size="10" fill="#62626D">Reason</text>
+
+  <line x1="608" y1="298" x2="620" y2="298" stroke="#D14D28" stroke-width="1.3" marker-end="url(#arrow-t4)" />
+
+  <rect x="624" y="274" width="84" height="48" rx="7" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="666" y="295" text-anchor="middle" class="font-sans box-title" font-size="12">起草提案</text>
+  <text x="666" y="312" text-anchor="middle" class="font-mono" font-size="10" fill="#B8401E">Propose</text>
+
+  <text x="560" y="346" text-anchor="middle" class="font-sans box-sub">Multi-Agent 拆分唯一标尺：高内聚、低耦合</text>
+  <text x="560" y="365" text-anchor="middle" class="font-mono code" fill="#62626D">信噪比收益 &gt; 跨 Agent 通信损耗才拆分</text>
+
+  <!-- Iron Law Banner -->
+  <rect x="386" y="396" width="348" height="58" rx="8" fill="#111113" />
+  <text x="560" y="420" text-anchor="middle" class="font-mono" font-size="12" font-weight="600" fill="#F08D6E">LLM proposes, deterministic code disposes</text>
+  <text x="560" y="440" text-anchor="middle" class="font-sans" font-size="11" fill="#D4D4DC">模型提出提案，确定性代码完成校验、预览、签名与原子执行</text>
+
+  <!-- Arrow Center -> Right -->
+  <line x1="750" y1="285" x2="780" y2="285" stroke="#1E8E5A" stroke-width="1.8" marker-end="url(#arrow-e4)" />
+
+  <!-- RIGHT COLUMN: 3 Output Harness Principles (x=784, w=308, h=366) -->
+  <rect x="784" y="102" width="308" height="366" rx="12" fill="#F4FAF7" stroke="#B5DFCA" />
+  <text x="802" y="125" class="font-mono sec-label" fill="#146C43">输出侧 · 三条驾驭约束原则</text>
+  <text x="802" y="143" class="font-sans box-sub">从架构上让模型压根没有犯硬错的能力</text>
+
+  <rect x="800" y="158" width="276" height="90" rx="8" fill="#FFFFFF" stroke="#A7DBC1" />
+  <rect x="812" y="168" width="96" height="19" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="860" y="181" text-anchor="middle" class="font-mono pill-text" fill="#146C43">01 · 确定性分工</text>
+  <text x="812" y="206" class="font-sans box-title">硬规则归代码，语义归模型</text>
+  <text x="812" y="226" class="font-sans box-sub">状态机、权限、幂等、熔断与逐字核验</text>
+  <text x="812" y="241" class="font-sans box-sub">绝不交给大模型碰运气</text>
+
+  <rect x="800" y="260" width="276" height="90" rx="8" fill="#FFFFFF" stroke="#E8B3A2" />
+  <rect x="812" y="270" width="96" height="19" rx="4" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="860" y="283" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">02 · 意图原语</text>
+  <text x="812" y="308" class="font-sans box-title">业务粒度动作替代裸 CRUD</text>
+  <text x="812" y="328" class="font-sans box-sub">工具层作为领域意图解释器，将参数归一</text>
+  <text x="812" y="343" class="font-sans box-sub">与前置不变量收口在代码内部</text>
+
+  <rect x="800" y="362" width="276" height="92" rx="8" fill="#FFFFFF" stroke="#B9CFE0" />
+  <rect x="812" y="372" width="96" height="19" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="860" y="385" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">03 · 反向引导</text>
+  <text x="812" y="410" class="font-sans box-title">工具返回自带栏杆 + 路标</text>
+  <text x="812" y="430" class="font-sans box-sub">数据附带范围、合法下一步与拒错改法，</text>
+  <text x="812" y="445" class="font-sans box-sub">让规矩贴紧决策焦点而非沉睡在长提示词</text>
+
+  <!-- BOTTOM LOOP: Gated Knowledge Evolution (y=492, h=110) -->
+  <rect x="28" y="492" width="1064" height="110" rx="12" fill="#FDF8EE" stroke="#E8CB96" stroke-width="1.3" />
+  <text x="46" y="515" class="font-mono sec-label" fill="#9A4D0C">知识迭代闭环 · 没有准入闸门与老化淘汰的自迭代只会加速知识腐化</text>
+
+  <rect x="46" y="528" width="218" height="58" rx="8" fill="#FFFFFF" stroke="#E8CB96" />
+  <text x="155" y="551" text-anchor="middle" class="font-sans box-title">1. 线上轨迹与回放证据</text>
+  <text x="155" y="571" text-anchor="middle" class="font-sans box-sub">失败样本 / 人工纠偏 / 真实日志</text>
+
+  <line x1="264" y1="557" x2="294" y2="557" stroke="#9A4D0C" stroke-width="1.5" marker-end="url(#arrow-t4)" />
+
+  <rect x="298" y="528" width="242" height="58" rx="8" fill="#FFFFFF" stroke="#D14D28" stroke-width="1.2" />
+  <text x="419" y="551" text-anchor="middle" class="font-sans box-title">2. 离线评测准入闸门</text>
+  <text x="419" y="571" text-anchor="middle" class="font-mono code" fill="#B8401E">Eval Gate · 回归通过方可合入</text>
+
+  <line x1="540" y1="557" x2="570" y2="557" stroke="#9A4D0C" stroke-width="1.5" marker-end="url(#arrow-t4)" />
+
+  <rect x="574" y="528" width="224" height="58" rx="8" fill="#FFFFFF" stroke="#A7DBC1" />
+  <text x="686" y="551" text-anchor="middle" class="font-sans box-title">3. 分层知识库更新</text>
+  <text x="686" y="571" text-anchor="middle" class="font-sans box-sub">按粒度归入 Prompt / Skill / RAG</text>
+
+  <line x1="798" y1="557" x2="828" y2="557" stroke="#9A4D0C" stroke-width="1.5" marker-end="url(#arrow-t4)" />
+
+  <rect x="832" y="528" width="242" height="58" rx="8" fill="#FFFFFF" stroke="#EAB5BF" />
+  <text x="953" y="551" text-anchor="middle" class="font-sans box-title">4. 老化淘汰与冲突清理</text>
+  <text x="953" y="571" text-anchor="middle" class="font-mono code" fill="#B4233C">TTL Decay &amp; Eviction</text>
+
+  <!-- Loop connectors -->
+  <path d="M 938 468 L 938 486" fill="none" stroke="#9A4D0C" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-t4)" />
+  <path d="M 182 492 L 182 472" fill="none" stroke="#1E8E5A" stroke-width="1.5" marker-end="url(#arrow-e4)" />
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-label="Dynamic Workflow Durable Runtime Closed-Loop Architecture">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #111113; }
+      .subtitle { font-size: 12px; fill: #62626D; }
+      .sec-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; }
+      .box-title { font-size: 13px; font-weight: 600; fill: #111113; }
+      .box-sub { font-size: 11px; fill: #52525B; }
+      .code { font-size: 10.5px; font-weight: 500; }
+      .pill-text { font-size: 10px; font-weight: 600; }
+    </style>
+    <pattern id="dot-grid-en1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#E4E4EA" />
+    </pattern>
+    <marker id="arrow-slate-en1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-signal-en1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D14D28" />
+    </marker>
+    <marker id="arrow-emerald-en1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E5A" />
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1119" height="629" rx="16" fill="#FFFFFF" stroke="#E4E4EA" />
+  <rect x="16" y="16" width="1088" height="598" rx="12" fill="url(#dot-grid-en1)" opacity="0.55" />
+
+  <!-- Header -->
+  <rect x="28" y="26" width="1064" height="58" rx="10" fill="#FAFAFC" stroke="#E6E6EC" />
+  <rect x="42" y="42" width="4" height="26" rx="2" fill="#D14D28" />
+  <text x="58" y="52" class="font-sans title">Dynamic Workflow Durable Runtime — Closed-Loop Architecture</text>
+  <text x="58" y="71" class="font-sans subtitle">Single-Writer Command Queue · Pure handle(current, cmd) · Embedded Outbox · Half-Level Node · Transcript &amp; Replay</text>
+  <rect x="928" y="41" width="148" height="28" rx="6" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="1002" y="59" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">SINGLE-WRITER CORE</text>
+
+  <!-- COLUMN 1: Triggers -->
+  <rect x="28" y="102" width="234" height="340" rx="12" fill="#F8F8FA" stroke="#DFE0E7" />
+  <text x="44" y="125" class="font-mono sec-label" fill="#62626D">01 · UNIFIED COMMAND INGRESS</text>
+
+  <rect x="42" y="142" width="206" height="78" rx="9" fill="#FFFFFF" stroke="#D5D7E0" />
+  <rect x="54" y="154" width="68" height="19" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="88" y="167" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">WEBHOOK</text>
+  <text x="54" y="191" class="font-sans box-title">External Platform Events</text>
+  <text x="54" y="209" class="font-sans box-sub">Build status / rollout / manual pause</text>
+
+  <rect x="42" y="234" width="206" height="78" rx="9" fill="#FFFFFF" stroke="#E8B3A2" />
+  <rect x="54" y="246" width="90" height="19" rx="4" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="99" y="259" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">HUMAN / AGENT</text>
+  <text x="54" y="283" class="font-sans box-title">Operator &amp; Agent Commands</text>
+  <text x="54" y="301" class="font-sans box-sub">Patch / reopen / skip / confirm hash</text>
+
+  <rect x="42" y="326" width="206" height="78" rx="9" fill="#FFFFFF" stroke="#E8CB96" />
+  <rect x="54" y="338" width="58" height="19" rx="4" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="83" y="351" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">TIMER</text>
+  <text x="54" y="375" class="font-sans box-title">Scheduled Clock Wakeups</text>
+  <text x="54" y="393" class="font-sans box-sub">Canary windows / 30s failure alert</text>
+
+  <text x="145" y="427" text-anchor="middle" class="font-mono code" fill="#62626D">Immutable Command envelopes</text>
+
+  <!-- Arrows -->
+  <line x1="262" y1="181" x2="294" y2="181" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate-en1)" />
+  <line x1="262" y1="273" x2="294" y2="273" stroke="#D14D28" stroke-width="1.8" marker-end="url(#arrow-signal-en1)" />
+  <line x1="262" y1="365" x2="294" y2="365" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate-en1)" />
+
+  <!-- COLUMN 2: Single-Writer Engine -->
+  <rect x="298" y="102" width="424" height="340" rx="12" fill="#FDF9F7" stroke="#E8B3A2" stroke-width="1.4" />
+  <text x="316" y="125" class="font-mono sec-label" fill="#B8401E">02 · SINGLE-WRITER QUEUE &amp; PURE ENGINE</text>
+
+  <rect x="314" y="138" width="392" height="54" rx="8" fill="#FFFFFF" stroke="#E6CFC6" />
+  <text x="328" y="159" class="font-sans box-title">Per-Task Serial Command Queue + Fencing Lease</text>
+  <text x="328" y="179" class="font-mono" font-size="10" fill="#62626D">{ taskId, holder, term, until } · stale writes rejected</text>
+
+  <line x1="510" y1="192" x2="510" y2="210" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-signal-en1)" />
+
+  <rect x="314" y="214" width="392" height="128" rx="9" fill="#FFFFFF" stroke="#D14D28" stroke-width="1.3" />
+  <rect x="326" y="225" width="218" height="22" rx="5" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="435" y="240" text-anchor="middle" class="font-mono code" fill="#B8401E">handle(current, cmd) → Outcome</text>
+  <text x="556" y="240" class="font-mono code" fill="#62626D">Zero IO · Pure Draft</text>
+
+  <rect x="326" y="256" width="118" height="72" rx="7" fill="#F8F8FA" stroke="#E2E2E8" />
+  <text x="336" y="274" class="font-mono pill-text" fill="#D14D28">1. VALIDATE</text>
+  <text x="336" y="293" class="font-sans box-sub">All-or-nothing check</text>
+  <text x="336" y="311" class="font-sans box-sub">across multi-actions</text>
+
+  <rect x="452" y="256" width="118" height="72" rx="7" fill="#F8F8FA" stroke="#E2E2E8" />
+  <text x="462" y="274" class="font-mono pill-text" fill="#2B5B84">2. SETTLE DAG</text>
+  <text x="462" y="293" class="font-sans box-sub">Diff step reads for</text>
+  <text x="462" y="311" class="font-sans box-sub">exact reopen cascade</text>
+
+  <rect x="578" y="256" width="116" height="72" rx="7" fill="#F8F8FA" stroke="#E2E2E8" />
+  <text x="588" y="274" class="font-mono pill-text" fill="#1E8E5A">3. HOOKS</text>
+  <text x="588" y="293" class="font-sans box-sub">Rehash fingerprint</text>
+  <text x="588" y="311" class="font-sans box-sub">expire stale cards</text>
+
+  <line x1="510" y1="342" x2="510" y2="360" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-signal-en1)" />
+
+  <rect x="314" y="364" width="392" height="62" rx="8" fill="#111113" />
+  <text x="330" y="387" class="font-sans" font-size="12.5" font-weight="600" fill="#FFFFFF">Single-Document Atomic Commit: StateDoc + Outbox</text>
+  <text x="330" y="408" class="font-mono" font-size="10" fill="#D4D4DC">Atomic write: state diff · audit events · outbox jobs · reply</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="722" y1="395" x2="758" y2="395" stroke="#1E8E5A" stroke-width="1.8" marker-end="url(#arrow-emerald-en1)" />
+
+  <!-- COLUMN 3: Execution & Half-Level Node -->
+  <rect x="762" y="102" width="330" height="340" rx="12" fill="#F4FAF7" stroke="#B5DFCA" />
+  <text x="780" y="125" class="font-mono sec-label" fill="#146C43">03 · EXECUTOR &amp; HALF-LEVEL NODE</text>
+
+  <rect x="778" y="142" width="298" height="82" rx="9" fill="#FFFFFF" stroke="#B5DFCA" />
+  <rect x="790" y="153" width="112" height="19" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="846" y="166" text-anchor="middle" class="font-mono pill-text" fill="#146C43">OUTBOX RELAY</text>
+  <text x="790" y="191" class="font-sans box-title">Idempotent Relay + Pre-Write Check</text>
+  <text x="790" y="210" class="font-mono code" fill="#52525B">changesPlatform=true re-checked in queue</text>
+
+  <line x1="927" y1="224" x2="927" y2="244" stroke="#1E8E5A" stroke-width="1.5" marker-end="url(#arrow-emerald-en1)" />
+
+  <rect x="778" y="248" width="298" height="106" rx="9" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.2" />
+  <text x="790" y="270" class="font-sans box-title">Half-Level-Triggered Node · decide(in)</text>
+  <text x="790" y="290" class="font-sans box-sub">Compares Target vs lastIssuedCmd only</text>
+  <text x="790" y="309" class="font-sans box-sub">Never overrides an operator manual pause</text>
+  <rect x="790" y="320" width="274" height="22" rx="5" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="927" y="335" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">Fail-Safe: map unknown status to UNKNOWN</text>
+
+  <rect x="778" y="368" width="298" height="58" rx="9" fill="#FFFFFF" stroke="#D5D7E0" />
+  <text x="790" y="390" class="font-sans box-title">Attempt Ownership &amp; Callback Loop</text>
+  <text x="790" y="410" class="font-mono code" fill="#52525B">owner = (taskId, stepId, attempt)</text>
+
+  <!-- Feedback arc -->
+  <path d="M 1076 396 L 1098 396 L 1098 462 L 145 462 L 145 444" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-slate-en1)" />
+  <rect x="478" y="451" width="284" height="22" rx="11" fill="#FFFFFF" stroke="#D5D7E0" />
+  <text x="620" y="466" text-anchor="middle" class="font-mono pill-text" fill="#475569">Job results re-enter queue as new Commands</text>
+
+  <!-- BOTTOM ROW -->
+  <rect x="28" y="488" width="522" height="114" rx="12" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="46" y="511" class="font-mono sec-label" fill="#2B5B84">04 · TASK-DOMAIN TRANSCRIPT (DECOUPLED FROM RUNS)</text>
+  <text x="46" y="535" class="font-sans box-title">Shared Append-Only Transcript + Independent Agent Runs</text>
+  <text x="46" y="556" class="font-sans box-sub">Q&amp;A, failure diagnostics, and scheduled updates run independently without</text>
+  <text x="46" y="575" class="font-sans box-sub">blocking each other while sharing one authoritative task view.</text>
+  <text x="46" y="592" class="font-mono code" fill="#2B5B84">Shared Transcript  |  Isolated Runs  |  Role-Scoped Tool Output</text>
+
+  <rect x="570" y="488" width="522" height="114" rx="12" fill="#F8F8FA" stroke="#D5D7E0" />
+  <text x="588" y="511" class="font-mono sec-label" fill="#475569">05 · FULL-STACK REPLAY HARNESS &amp; COMPATIBILITY GATE</text>
+  <text x="588" y="535" class="font-sans box-title">Real Engine + Real Codec + Stateful Fakes + Virtual Clock</text>
+  <text x="588" y="556" class="font-sans box-sub">Fast-forward multi-day drills in minutes to surface deadlocks and hash drift;</text>
+  <text x="588" y="575" class="font-sans box-sub">pre-deploy check validates every active task plan against new node specs.</text>
+  <text x="588" y="592" class="font-mono code" fill="#52525B">Zero-Mock Persistence  |  Cross-Version Takeover Verification</text>
+</svg>

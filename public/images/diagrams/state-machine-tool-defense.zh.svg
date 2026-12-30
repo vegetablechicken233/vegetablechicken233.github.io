@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-label="确定性 Agent 工具边界与五层纵深防御图">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 18px; font-weight: 700; fill: #111113; }
+      .subtitle { font-size: 12px; fill: #62626D; }
+      .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+      .box-title { font-size: 13.5px; font-weight: 600; fill: #111113; }
+      .box-sub { font-size: 11.5px; fill: #52525B; }
+      .code { font-size: 11px; font-weight: 500; }
+      .pill-text { font-size: 10.5px; font-weight: 600; }
+    </style>
+    <pattern id="dot-grid-2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#E4E4EA" />
+    </pattern>
+    <marker id="arrow-s2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-t2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D14D28" />
+    </marker>
+    <marker id="arrow-e2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E5A" />
+    </marker>
+  </defs>
+
+  <!-- Gallery Frame -->
+  <rect x="0.5" y="0.5" width="1119" height="629" rx="16" fill="#FFFFFF" stroke="#E4E4EA" />
+  <rect x="16" y="16" width="1088" height="598" rx="12" fill="url(#dot-grid-2)" opacity="0.55" />
+
+  <!-- Header -->
+  <rect x="28" y="26" width="1064" height="58" rx="10" fill="#FAFAFC" stroke="#E6E6EC" />
+  <rect x="42" y="42" width="4" height="26" rx="2" fill="#D14D28" />
+  <text x="58" y="52" class="font-sans title">确定性 Agent 工具边界与五层纵深防御</text>
+  <text x="58" y="71" class="font-sans subtitle">显式不可伪造身份 · 统一 { op, args } 协议 · 三维动态权限矩阵 f(role, op, status) · 自解释返回与双轨质量评估</text>
+  <rect x="920" y="41" width="156" height="28" rx="6" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="998" y="59" text-anchor="middle" class="font-mono pill-text" fill="#146C43">DEFENSE IN DEPTH</text>
+
+  <!-- TOP BAND: 5-Layer Defense Pipeline (y=102, h=202) -->
+  <rect x="28" y="102" width="1064" height="202" rx="12" fill="#F8F8FA" stroke="#DFE0E7" />
+  <text x="46" y="125" class="font-mono sec-label" fill="#62626D">五层确定性工具防线 · 即使提示词层失效，后四层代码仍稳稳拦截越权写操作</text>
+
+  <!-- Layer 1 -->
+  <rect x="44" y="142" width="186" height="144" rx="9" fill="#FFFFFF" stroke="#D5D7E0" />
+  <rect x="56" y="153" width="58" height="19" rx="4" fill="#F4F4F6" stroke="#D4D4DC" />
+  <text x="85" y="166" text-anchor="middle" class="font-mono pill-text" fill="#4B4B55">L1 · 软引导</text>
+  <text x="56" y="191" class="font-sans box-title">提示词与按需 Skill</text>
+  <text x="56" y="212" class="font-sans box-sub">操作说明随 Skill 懒加载</text>
+  <text x="56" y="230" class="font-sans box-sub">减少常驻上下文稀释</text>
+  <rect x="56" y="250" width="162" height="22" rx="5" fill="#FAFAFC" stroke="#E4E4EA" />
+  <text x="137" y="265" text-anchor="middle" class="font-mono code" fill="#62626D">非硬安全边界</text>
+
+  <line x1="230" y1="214" x2="250" y2="214" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-s2)" />
+
+  <!-- Layer 2 -->
+  <rect x="254" y="142" width="186" height="144" rx="9" fill="#FFFFFF" stroke="#B9CFE0" />
+  <rect x="266" y="153" width="64" height="19" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="298" y="166" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">L2 · 契约</text>
+  <text x="266" y="191" class="font-sans box-title">显式身份 + Schema</text>
+  <text x="266" y="212" class="font-sans box-sub">响应式 ToolContext 透传</text>
+  <text x="266" y="230" class="font-sans box-sub">严禁 ThreadLocal 防串号</text>
+  <rect x="266" y="250" width="162" height="22" rx="5" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="347" y="265" text-anchor="middle" class="font-mono code" fill="#2B5B84">CallerIdentity 不可伪造</text>
+
+  <line x1="440" y1="214" x2="460" y2="214" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-s2)" />
+
+  <!-- Layer 3 -->
+  <rect x="464" y="142" width="188" height="144" rx="9" fill="#FFFFFF" stroke="#E8CB96" />
+  <rect x="476" y="153" width="70" height="19" rx="4" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="511" y="166" text-anchor="middle" class="font-mono pill-text" fill="#9A4D0C">L3 · 规范化</text>
+  <text x="476" y="191" class="font-sans box-title">{ op, args } 归一化</text>
+  <text x="476" y="212" class="font-sans box-sub">统一门面收敛底层接口</text>
+  <text x="476" y="230" class="font-sans box-sub">驼峰/下划线/单复数校验</text>
+  <rect x="476" y="250" width="164" height="22" rx="5" fill="#FDF8EE" stroke="#E8CB96" />
+  <text x="558" y="265" text-anchor="middle" class="font-mono code" fill="#9A4D0C">未注册 op 默认拒绝</text>
+
+  <line x1="652" y1="214" x2="672" y2="214" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-t2)" />
+
+  <!-- Layer 4 -->
+  <rect x="676" y="142" width="188" height="144" rx="9" fill="#FFFFFF" stroke="#E8B3A2" />
+  <rect x="688" y="153" width="70" height="19" rx="4" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="723" y="166" text-anchor="middle" class="font-mono pill-text" fill="#B8401E">L4 · 状态机</text>
+  <text x="688" y="191" class="font-sans box-title">衍生状态机不变量</text>
+  <text x="688" y="212" class="font-sans box-sub">纯函数由事实实时推导阶段</text>
+  <text x="688" y="230" class="font-sans box-sub">结构上消灭幽灵态与漂移</text>
+  <rect x="688" y="250" width="164" height="22" rx="5" fill="#FDF4F1" stroke="#E8B3A2" />
+  <text x="770" y="265" text-anchor="middle" class="font-mono code" fill="#B8401E">NEW→READY→REVIEW→DONE</text>
+
+  <line x1="864" y1="214" x2="884" y2="214" stroke="#1E8E5A" stroke-width="1.6" marker-end="url(#arrow-e2)" />
+
+  <!-- Layer 5 -->
+  <rect x="888" y="142" width="188" height="144" rx="9" fill="#FFFFFF" stroke="#1E8E5A" stroke-width="1.4" />
+  <rect x="900" y="153" width="78" height="19" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="939" y="166" text-anchor="middle" class="font-mono pill-text" fill="#146C43">L5 · 硬裁决</text>
+  <text x="900" y="191" class="font-sans box-title">三维动态权限矩阵</text>
+  <text x="900" y="212" class="font-mono code" fill="#146C43">f(role, op, status)</text>
+  <text x="900" y="230" class="font-sans box-sub">READ / WRITE / SYSTEM_ONLY</text>
+  <rect x="900" y="250" width="164" height="22" rx="5" fill="#FDF2F4" stroke="#EAB5BF" />
+  <text x="982" y="265" text-anchor="middle" class="font-mono code" fill="#B4233C">SYSTEM_ONLY 禁 Agent</text>
+
+  <!-- Connector arrows down to bottom panels -->
+  <line x1="280" y1="304" x2="280" y2="332" stroke="#1E8E5A" stroke-width="1.5" marker-end="url(#arrow-e2)" />
+  <line x1="836" y1="304" x2="836" y2="332" stroke="#D14D28" stroke-width="1.5" marker-end="url(#arrow-t2)" />
+
+  <!-- BOTTOM LEFT: Self-Explaining Readable Return (x=28, w=518, h=266) -->
+  <rect x="28" y="336" width="518" height="266" rx="12" fill="#F4FAF7" stroke="#B5DFCA" />
+  <text x="46" y="360" class="font-mono sec-label" fill="#146C43">出口反馈 · 自解释 READABLE 返回（让规矩跟着数据走）</text>
+  <text x="46" y="382" class="font-sans box-title">工具返回既是实时事实视图，也是栏杆与路标</text>
+
+  <rect x="44" y="396" width="486" height="54" rx="8" fill="#FFFFFF" stroke="#CCE8DA" />
+  <text x="58" y="417" class="font-mono pill-text" fill="#2B5B84">01 · 查询范围声明 (SCOPE)</text>
+  <text x="58" y="437" class="font-sans box-sub">明确告知覆盖时间窗、归属批次、已确认 vs 未确认与历史归档区分</text>
+
+  <rect x="44" y="460" width="486" height="54" rx="8" fill="#FFFFFF" stroke="#CCE8DA" />
+  <text x="58" y="481" class="font-mono pill-text" fill="#146C43">02 · 合法下一步路标 (ALLOWED_NEXT_OPS)</text>
+  <text x="58" y="501" class="font-sans box-sub">直接随数据返回当前阶段允许执行的动作列表，模型调了就必被看见</text>
+
+  <rect x="44" y="524" width="486" height="62" rx="8" fill="#FFFFFF" stroke="#EAB5BF" />
+  <text x="58" y="545" class="font-mono pill-text" fill="#B4233C">03 · 可操作拒错 (ACTIONABLE DENIAL)</text>
+  <text x="58" y="564" class="font-sans box-sub">非法调用被 L3–L5 拦截时，返回明确错误码 + 阻断原因 + 正确改法，</text>
+  <text x="58" y="580" class="font-sans box-sub">推动模型在单轮内快速自纠错，而非盲目重试。</text>
+
+  <!-- BOTTOM RIGHT: Dual-Track LLM Predicate + Code Closure (x=566, w=526, h=266) -->
+  <rect x="566" y="336" width="526" height="266" rx="12" fill="#FDF9F7" stroke="#E8B3A2" />
+  <text x="584" y="360" class="font-mono sec-label" fill="#B8401E">独立评估通道 · 双轨 LLM 谓词与确定性代码闭包</text>
+  <text x="584" y="382" class="font-sans box-title">模型只判结构化语义谓词，通过裁决与计分全归确定性代码</text>
+
+  <!-- Pre-check bar -->
+  <rect x="582" y="396" width="494" height="40" rx="8" fill="#FFFFFF" stroke="#E8CB96" />
+  <text x="596" y="421" class="font-sans box-sub"><tspan font-weight="600" fill="#9A4D0C">前置截断：</tspan>空骨架正则快速拦截（零模型调用） + 不可信文档防指令注入声明</text>
+
+  <!-- Dual track -->
+  <rect x="582" y="446" width="238" height="72" rx="8" fill="#FFFFFF" stroke="#A7DBC1" />
+  <rect x="594" y="456" width="94" height="18" rx="4" fill="#F0F9F4" stroke="#A7DBC1" />
+  <text x="641" y="469" text-anchor="middle" class="font-mono pill-text" fill="#146C43">TRACK A · 通过轨</text>
+  <text x="594" y="491" class="font-sans box-sub">仅按最低通过门槛判谓词</text>
+  <text x="594" y="508" class="font-sans box-sub">判定即锁定，不受评分漂移影响</text>
+
+  <rect x="838" y="446" width="238" height="72" rx="8" fill="#FFFFFF" stroke="#B9CFE0" />
+  <rect x="850" y="456" width="94" height="18" rx="4" fill="#F1F6FA" stroke="#B9CFE0" />
+  <text x="897" y="469" text-anchor="middle" class="font-mono pill-text" fill="#2B5B84">TRACK B · 评分轨</text>
+  <text x="850" y="491" class="font-sans box-sub">100 分制细粒度质量谓词</text>
+  <text x="850" y="508" class="font-sans box-sub">允许「达标通过但得分偏低」</text>
+
+  <!-- Code Closure & SHA-256 -->
+  <rect x="582" y="528" width="494" height="58" rx="8" fill="#111113" />
+  <text x="598" y="551" class="font-sans" font-size="12.5" font-weight="600" fill="#FFFFFF">纯领域代码：蕴含闭包防自相矛盾 + 9 维汇总计分</text>
+  <text x="598" y="572" class="font-mono code" fill="#D4D4DC">SHA-256(正文 + 身份 + 提示词 + 模型配置) 组合指纹驱动精准热更新重评</text>
+</svg>
