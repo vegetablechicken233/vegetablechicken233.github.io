@@ -38,7 +38,7 @@ The clean boundary is straightforward. **The outer system is a deterministic bac
 
 Operational agent services face rapid churn at their edges: chat card schemas change, upstream APIs evolve, persistence mappings shift, and agent runtimes themselves get replaced. If business invariants tangle directly with web controllers, ORM annotations, and AI SDK classes, every peripheral upgrade threatens the core state machine.
 
-We structure the service as a four-layer unidirectional hexagonal core:
+The service is structured as a four-layer unidirectional hexagonal core:
 
 ```
 adapter        (Cron triggers / Card callbacks / Agent tool facade / HTTP)
@@ -53,13 +53,13 @@ domain         (Pure aggregates / Derived FSM / Policies / Domain events) ◀─
 infrastructure (DB adapters / Distributed locks / Platform gateways / LLM clients)
 ```
 
-An architecture diagram alone erodes within weeks under delivery pressure. We enforce the boundaries in CI with automated architecture tests covering three hard rules:
+An architecture diagram alone erodes within weeks under delivery pressure. Automated architecture tests in CI enforce the boundaries across three hard rules:
 
 1. **Zero framework dependencies in `domain`**: No web frameworks, persistence annotations, JSON tree types, or references to outer layers. The architecture test strips comments and scans imports line by line so aggregates, policies, and state rules stay pure objects.
 2. **Dumb persistence documents**: Stored records carry fields only. They cannot declare lifecycle methods such as `getPhase()` or `markDone()`. Bidirectional mapping between domain aggregates and stored documents stays isolated inside explicit mappers in `infrastructure`.
 3. **Banned catch-all package names**: Generic names such as `service`, `model`, `controller`, and `infra` are explicitly forbidden in CI, forcing every new class into a clear architectural role.
 
-When we later replaced the underlying agent execution framework completely, `domain` and `application` required almost no edits. All churn stayed contained inside `adapter` and `infrastructure`.
+When the underlying agent execution framework was later replaced completely, `domain` and `application` required almost no edits. All churn stayed contained inside `adapter` and `infrastructure`.
 
 ---
 
@@ -96,20 +96,20 @@ Four deliberate choices sit inside those fifteen lines:
 
 Because the phase is derived, **the transition audit log becomes purely append-only**. Before and after committing a command, the application layer compares the resolved phase against the last recorded phase and appends an immutable transition entry whenever it changes. Legal transitions are enforced jointly by the priority function and targeted action guards (such as restricting reopen to cases closed by upstream sync).
 
-We applied the same discipline to batch lifecycles (`COLLECTING → PREPARING → ORGANIZING → REVIEWING → DONE`), removing transitional pseudo-states like `RESCHEDULING`. Rescheduling is a command paired with an async side effect, not a sticky state that can strand a batch mid-flight.
+The same discipline governs batch lifecycles (`COLLECTING → PREPARING → ORGANIZING → REVIEWING → DONE`), removing transitional pseudo-states like `RESCHEDULING`. Rescheduling is a command paired with an async side effect, not a sticky state that can strand a batch mid-flight.
 
 ---
 
 ## 4. Reliable Write Paths Without Multi-Document Transactions
 
-Clean domain code still fails under multi-instance concurrency and flaky downstream networks. Rather than relying on heavy multi-document database transactions, we secure the write path through strict write ordering, a transactional outbox, and two production hardening fixes learned from real outages.
+Clean domain code still fails under multi-instance concurrency and flaky downstream networks. Rather than relying on heavy multi-document database transactions, this architecture secures the write path through strict write ordering, a transactional outbox, and two production hardening fixes learned from real outages.
 
 ### 4.1 Sorted Locks, Three-Step Write Order, and Transactional Outbox
 
 Every domain mutation passes through a single gateway, `AggregateUnitOfWork.execute`, built from four pieces:
 
 1. **Sorted distributed locks**: Mutations often touch both a case and its parent batch. Acquiring aggregate locks in lexicographical key order prevents deadlocks across concurrent workers. Locks hold a 30-second TTL renewed every 10 seconds by a watchdog.
-2. **Strict three-step write order inside the lock**: Without multi-document transactions, a crash can occur between any two writes. We fix the sequence as: persist immutable domain events first, persist the updated aggregate second, and persist async outbox tasks third. The trade-off is deliberate. **Crashing after events are written may trigger an idempotent duplicate downstream dispatch, whereas updating the aggregate before writing events risks losing domain events permanently.**
+2. **Strict three-step write order inside the lock**: Without multi-document transactions, a crash can occur between any two writes. The write sequence is fixed: persist immutable domain events first, persist the updated aggregate second, and persist async outbox tasks third. The trade-off is deliberate. **Crashing after events are written may trigger an idempotent duplicate downstream dispatch, whereas updating the aggregate before writing events risks losing domain events permanently.**
 3. **Snapshot-diff event generation**: Domain events are computed automatically by diffing the pre-mutation and post-mutation aggregate snapshots, carrying monotonic sequence numbers and a shared `causationId` to trace full causal chains.
 4. **First dispatch outside the lock with scheduled recovery**: Holding the lock covers database durability only. The initial dispatch attempt runs after releasing the lock so slow external calls never block other writers. If that first attempt fails, a scheduled retry worker picks it up with backoff.
 
@@ -126,11 +126,11 @@ External HTTP clients never perform inline retries. They execute once, classify 
 
 Before reaching steady state, the service hit several incidents where background scheduled threads hung indefinitely and stalled the cluster for hours. Thread dumps exposed two gaps that unit tests rarely catch:
 
-**Isolated hard DNS timeouts.** Under container network jitter, blocking standard-library DNS resolution (`InetAddress.getAllByName`) ignores HTTP client call timeouts and does not respond to thread interruption because no socket exists yet. We wrapped network egress with a custom `TimeoutDns` running lookups on a bounded elastic pool (not a fixed pool, which fills up and deadlocks globally) with a hard 8-second cutoff and a cap of 4 in-flight lookups per hostname so one stalled domain never starves other integrations.
+**Isolated hard DNS timeouts.** Under container network jitter, blocking standard-library DNS resolution (`InetAddress.getAllByName`) ignores HTTP client call timeouts and does not respond to thread interruption because no socket exists yet. The fix wraps network egress with a custom `TimeoutDns` running lookups on a bounded elastic pool (not a fixed pool, which fills up and deadlocks globally) with a hard 8-second cutoff and a cap of 4 in-flight lookups per hostname so one stalled domain never starves other integrations.
 
 **Per-task execution budgets and a counterintuitive lesson.** Every scheduled job runs under a single-flight budget guard that tracks active jobs in memory, dumps full thread stacks on timeout for diagnosis, and interrupts stuck runs. One subtle pitfall: never rely on `Future.isDone()` to decide whether a previous run has exited, because `cancel()` flips `isDone()` to `true` immediately even while the underlying thread remains blocked.
 
-More importantly, operations taught a counterintuitive rule on budgets. We once raised the outbox retry job's budget from 15 minutes to 45 minutes "to be safe," only to see it worsen an outage. **Generous timeouts do not make a service safer. During downstream degradation, oversized budgets multiply the blast radius of a cluster stall.** Budgets should tightly wrap real execution duration, reserving longer windows strictly for heavy batch LLM checks or full syncs.
+More importantly, operations taught a counterintuitive rule on budgets. In one incident, raising the outbox retry job's budget from 15 minutes to 45 minutes "to be safe" only worsened the outage. **Generous timeouts do not make a service safer. During downstream degradation, oversized budgets multiply the blast radius of a cluster stall.** Budgets should tightly wrap real execution duration, reserving longer windows strictly for heavy batch LLM checks or full syncs.
 
 ---
 
@@ -175,7 +175,7 @@ Unregistered operations fail closed by default, and `SYSTEM_ONLY` lifecycle tran
 
 Document quality evaluation is another place where naive prompting fails quickly. Asking a model to assign a 0–100 score and decide pass/fail in one free-form prompt produces drifting scores and couples quality grading to compliance gates.
 
-We run document evaluation as a parallel pipeline outside the chat loop with four layers of deterministic control:
+Document evaluation runs as a parallel pipeline outside the chat loop with four layers of deterministic control:
 
 1. **Separate pass track and score track**: Track one evaluates minimum pass predicates against pass rules only and locks the result without seeing the stricter scoring rubric. Track two evaluates granular quality predicates for a 100-point rubric. Passing the bar with a modest score is an explicit, valid outcome.
 2. **Models judge fixed predicates while code computes closure and final verdict**: The system defines over thirty bounded semantic predicates (such as whether root cause reaches code or config level, and whether follow-up actions are concrete commitments rather than vague suggestions). Models answer individual predicates with source quotes. Pure domain code runs implication closure (higher-tier facts automatically satisfy implied lower-tier facts so outputs cannot contradict themselves), computes final pass status, and sums rubric weights.

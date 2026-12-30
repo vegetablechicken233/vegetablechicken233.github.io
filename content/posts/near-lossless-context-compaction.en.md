@@ -20,7 +20,7 @@ Under real workloads, naive truncation fails in three common ways:
 2. **Broken tool call pairs triggering API 400 errors**: slicing directly between an `assistant(tool_use)` block and its matching `tool_result` violates provider schemas and aborts the turn mid-flight.
 3. **No 413 overflow safety net & synchronous stalls**: sudden oversized tool outputs trigger HTTP `413 Payload Too Large` loops with no deterministic fallback—or synchronous LLM summarization freezes user interaction for ten-plus seconds at every threshold.
 
-To address these cleanly, we designed a **Near-Lossless Context Compaction Engine** governed by explicit invariants and a small SPI pipeline rather than ad-hoc truncation patches.
+To address these cleanly, the **Near-Lossless Context Compaction Engine** replaces ad-hoc truncation patches with explicit invariants and a focused SPI pipeline.
 
 ---
 
@@ -45,7 +45,7 @@ Behind that simple formula lie four concrete guarantees:
 3. **Order Preservation**: retained turns and summary slots strictly honor original event order.
 4. **Single Boundary & Atomic Visibility**: the coverage range of `Y`, the history filter boundary, and the tail `cutoff` are all driven by the exact same monotonic cursor `compressedUntilPosition`. Compaction becomes visible atomically—never exposing a torn state with half a summary and half raw history.
 
-Around `HC0`, we formalized **15 executable hard constraints (`HC1–HC15`)** covering tool-pair integrity, deterministic overflow degradation, immutable snapshot isolation, and safe physical pruning bounds. Because **invariants written only in comments inevitably rot during refactors**, every constraint is enforced via fail-fast runtime assertions and unit tests.
+Around `HC0`, the engine formalizes **15 executable hard constraints (`HC1–HC15`)** covering tool-pair integrity, deterministic overflow degradation, immutable snapshot isolation, and safe physical pruning bounds. Because **invariants written only in comments inevitably rot during refactors**, every constraint is enforced via fail-fast runtime assertions and unit tests.
 
 ---
 
@@ -93,7 +93,7 @@ To keep **zero summarization latency on the common user path**, triggering split
 
 In horizontally scaled deployments, consecutive turns of one session can hit different nodes—an async compaction may finish right after another node raced ahead with a sync compaction, or a delayed async job may arrive late. Distributed locks add latency and orphan-lock failure modes.
 
-Instead, we dropped distributed locks altogether. Compaction records append immutably to the shared session log, and every read/replay path arbitrates via a **CRDT monotonic join** that always selects the highest `compressedUntilPosition`:
+Instead, the design drops distributed locks altogether. Compaction records append immutably to the shared session log, and every read/replay path arbitrates via a **CRDT monotonic join** that always selects the highest `compressedUntilPosition`:
 
 ```ts
 export function mergeCompactionState(
