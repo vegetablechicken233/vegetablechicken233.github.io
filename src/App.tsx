@@ -1,71 +1,56 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { Route, Switch, useLocation } from 'wouter'
 import { MotionConfig } from 'motion/react'
-import { SITE_PROFILE } from '@content/profile'
 import { AppPreferencesProvider, useAppPreferences } from '@/context/AppPreferencesContext'
-import { getMethodologyArticles, getProjects } from '@/lib/content'
+import { getPosts } from '@/lib/content'
 import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/Footer'
 import { CommandMenu } from '@/components/CommandMenu'
-import { HeroSection } from '@/components/sections/HeroSection'
-import { MethodologySection } from '@/components/sections/MethodologySection'
-import { ProjectsSection } from '@/components/sections/ProjectsSection'
-import { CapabilitiesSection } from '@/components/sections/CapabilitiesSection'
-import { ContactFooter } from '@/components/sections/ContactFooter'
+import { HomePage } from '@/pages/HomePage'
+import { PostPage } from '@/pages/PostPage'
+import { ArchivePage } from '@/pages/ArchivePage'
+import { AboutPage } from '@/pages/AboutPage'
+import { NotFoundPage } from '@/pages/NotFoundPage'
 
-function HomeShell() {
+function ScrollToTop() {
+  const [location] = useLocation()
+
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    }
+  }, [location])
+
+  return null
+}
+
+function BlogShell() {
   const { locale } = useAppPreferences()
   const [commandOpen, setCommandOpen] = useState(false)
-  const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null)
-  const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null)
-  const [copiedSiteUrl, setCopiedSiteUrl] = useState(false)
-
-  const articles = useMemo(() => getMethodologyArticles(locale), [locale])
-  const projects = useMemo(() => getProjects(locale), [locale])
-
-  const handleCopySiteUrl = useCallback(() => {
-    navigator.clipboard?.writeText(SITE_PROFILE.siteUrl).catch(() => {})
-    setCopiedSiteUrl(true)
-    window.setTimeout(() => setCopiedSiteUrl(false), 2200)
-  }, [])
+  const posts = useMemo(() => getPosts(locale), [locale])
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="paper-grain relative min-h-screen bg-background text-foreground transition-colors duration-200">
+      <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
+        <ScrollToTop />
         <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
-        <main>
-          <HeroSection onOpenCommand={() => setCommandOpen(true)} />
-          <MethodologySection
-            articles={articles}
-            activeArticleSlug={activeArticleSlug}
-            onOpenArticle={setActiveArticleSlug}
-          />
-          <ProjectsSection
-            projects={projects}
-            activeProjectSlug={activeProjectSlug}
-            onOpenProject={setActiveProjectSlug}
-          />
-          <CapabilitiesSection
-            articles={articles}
-            projects={projects}
-            onOpenArticle={setActiveArticleSlug}
-            onOpenProject={setActiveProjectSlug}
-          />
+        <main className="flex-1">
+          <Switch>
+            <Route path="/" component={HomePage} />
+            <Route path="/posts/:slug" component={PostPage} />
+            <Route path="/archive" component={ArchivePage} />
+            <Route path="/about" component={AboutPage} />
+            <Route component={NotFoundPage} />
+          </Switch>
         </main>
 
-        <ContactFooter
-          copied={copiedSiteUrl}
-          onCopySiteUrl={handleCopySiteUrl}
-          onOpenCommand={() => setCommandOpen(true)}
-        />
+        <Footer />
 
         <CommandMenu
           open={commandOpen}
           onOpenChange={setCommandOpen}
-          articles={articles}
-          projects={projects}
-          onSelectArticle={setActiveArticleSlug}
-          onSelectProject={setActiveProjectSlug}
-          onCopySiteUrl={handleCopySiteUrl}
+          posts={posts}
         />
       </div>
     </MotionConfig>
@@ -75,7 +60,7 @@ function HomeShell() {
 export default function App() {
   return (
     <AppPreferencesProvider>
-      <HomeShell />
+      <BlogShell />
     </AppPreferencesProvider>
   )
 }

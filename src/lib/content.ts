@@ -1,15 +1,13 @@
 import type { Locale } from '@content/profile'
 import {
   asBoolean,
-  asNumber,
   asString,
   asStringArray,
   parseFrontmatter,
 } from '@/lib/frontmatter'
 
-export type MethodologyCategory = 'all' | 'harness' | 'orchestration' | 'evaluation'
-export type ProjectCategory = 'all' | 'runtime' | 'flywheel' | 'context'
-export type ProjectPreviewType = 'runtime' | 'flywheel' | 'compaction'
+export type PostCategory = 'all' | 'systems' | 'methodology' | 'notes'
+export type ConcretePostCategory = Exclude<PostCategory, 'all'>
 
 export interface MarkdownHeading {
   id: string
@@ -17,44 +15,25 @@ export interface MarkdownHeading {
   level: 2 | 3
 }
 
-export interface ProjectExternalLink {
+export interface ExternalReference {
   label: string
   url: string
 }
 
-export interface MethodologyArticle {
+export interface BlogPost {
   slug: string
   locale: Locale
-  order: number
   title: string
   subtitle: string
   summary: string
-  category: Exclude<MethodologyCategory, 'all'>
+  date: string
+  year: string
+  category: ConcretePostCategory
   tags: string[]
   readingTime: string
   featured: boolean
-  updatedAt: string
-  body: string
-  headings: MarkdownHeading[]
-  sourcePath: string
-}
-
-export interface ProjectItem {
-  slug: string
-  locale: Locale
-  order: number
-  title: string
-  tagline: string
-  category: Exclude<ProjectCategory, 'all'>
-  featured: boolean
-  highlightMetric: string
-  techStack: string[]
   repoUrl: string
-  demoUrl: string
-  externalLinks: ProjectExternalLink[]
-  coverImage: string
-  previewType: ProjectPreviewType
-  status: string
+  externalLinks: ExternalReference[]
   body: string
   headings: MarkdownHeading[]
   sourcePath: string
@@ -102,33 +81,14 @@ function parseFilenameMeta(filePath: string): { baseSlug: string; locale: Locale
   return { baseSlug: fallbackSlug || 'untitled', locale: 'zh' }
 }
 
-function normalizeMethodologyCategory(raw: string): Exclude<MethodologyCategory, 'all'> {
-  if (raw === 'harness' || raw === 'orchestration' || raw === 'evaluation') {
+function normalizeCategory(raw: string): ConcretePostCategory {
+  if (raw === 'systems' || raw === 'methodology' || raw === 'notes') {
     return raw
   }
-  return 'harness'
+  return 'notes'
 }
 
-function normalizeProjectCategory(raw: string): Exclude<ProjectCategory, 'all'> {
-  if (raw === 'runtime' || raw === 'flywheel' || raw === 'context') {
-    return raw
-  }
-  return 'runtime'
-}
-
-function normalizePreviewType(
-  raw: string,
-  category: Exclude<ProjectCategory, 'all'>
-): ProjectPreviewType {
-  if (raw === 'runtime' || raw === 'flywheel' || raw === 'compaction') {
-    return raw
-  }
-  if (category === 'flywheel') return 'flywheel'
-  if (category === 'context') return 'compaction'
-  return 'runtime'
-}
-
-function parseExternalLinks(raw: unknown): ProjectExternalLink[] {
+function parseExternalLinks(raw: unknown): ExternalReference[] {
   return asStringArray(raw)
     .map((entry) => {
       const separatorIdx = entry.indexOf('|')
@@ -138,116 +98,112 @@ function parseExternalLinks(raw: unknown): ProjectExternalLink[] {
       if (!label || !url) return null
       return { label, url }
     })
-    .filter((item): item is ProjectExternalLink => item !== null)
+    .filter((item): item is ExternalReference => item !== null)
 }
 
-const rawMethodologyModules = import.meta.glob('../../content/methodology/*.md', {
+const rawPostModules = import.meta.glob('../../content/posts/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>
 
-const rawProjectModules = import.meta.glob('../../content/projects/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
+function buildPostStore(): Map<string, Partial<Record<Locale, BlogPost>>> {
+  const store = new Map<string, Partial<Record<Locale, BlogPost>>>()
 
-function buildMethodologyStore(): Map<string, Partial<Record<Locale, MethodologyArticle>>> {
-  const store = new Map<string, Partial<Record<Locale, MethodologyArticle>>>()
-
-  for (const [path, raw] of Object.entries(rawMethodologyModules)) {
+  for (const [path, raw] of Object.entries(rawPostModules)) {
     const { baseSlug, locale } = parseFilenameMeta(path)
     const { data, body } = parseFrontmatter(raw)
     const slug = asString(data.slug, baseSlug)
+    const date = asString(data.date, asString(data.updatedAt, '2026-12-30'))
+    const year = date.slice(0, 4) || '2026'
 
-    const article: MethodologyArticle = {
+    const post: BlogPost = {
       slug,
       locale,
-      order: asNumber(data.order, 99),
       title: asString(data.title, slug),
       subtitle: asString(data.subtitle, ''),
       summary: asString(data.summary, body.slice(0, 140)),
-      category: normalizeMethodologyCategory(asString(data.category, 'harness')),
+      date,
+      year,
+      category: normalizeCategory(asString(data.category, 'notes')),
       tags: asStringArray(data.tags),
       readingTime: asString(data.readingTime, '10 min'),
       featured: asBoolean(data.featured, false),
-      updatedAt: asString(data.updatedAt, '2026-12-25'),
-      body,
-      headings: extractHeadings(body),
-      sourcePath: path.replace(/^\.\.\/\.\.\//, ''),
-    }
-
-    const entry = store.get(slug) ?? {}
-    entry[locale] = article
-    store.set(slug, entry)
-  }
-
-  return store
-}
-
-function buildProjectStore(): Map<string, Partial<Record<Locale, ProjectItem>>> {
-  const store = new Map<string, Partial<Record<Locale, ProjectItem>>>()
-
-  for (const [path, raw] of Object.entries(rawProjectModules)) {
-    const { baseSlug, locale } = parseFilenameMeta(path)
-    const { data, body } = parseFrontmatter(raw)
-    const slug = asString(data.slug, baseSlug)
-
-    const category = normalizeProjectCategory(asString(data.category, 'runtime'))
-
-    const project: ProjectItem = {
-      slug,
-      locale,
-      order: asNumber(data.order, 99),
-      title: asString(data.title, slug),
-      tagline: asString(data.tagline, ''),
-      category,
-      featured: asBoolean(data.featured, false),
-      highlightMetric: asString(data.highlightMetric, 'Production Architecture'),
-      techStack: asStringArray(data.techStack),
       repoUrl: asString(data.repoUrl, ''),
-      demoUrl: asString(data.demoUrl, ''),
       externalLinks: parseExternalLinks(data.externalLinks),
-      coverImage: asString(data.coverImage, ''),
-      previewType: normalizePreviewType(asString(data.previewType, ''), category),
-      status: asString(data.status, 'Production'),
       body,
       headings: extractHeadings(body),
       sourcePath: path.replace(/^\.\.\/\.\.\//, ''),
     }
 
     const entry = store.get(slug) ?? {}
-    entry[locale] = project
+    entry[locale] = post
     store.set(slug, entry)
   }
 
   return store
 }
 
-const methodologyStore = buildMethodologyStore()
-const projectStore = buildProjectStore()
+const postStore = buildPostStore()
 
-export function getMethodologyArticles(locale: Locale): MethodologyArticle[] {
+export function getPosts(locale: Locale): BlogPost[] {
   const fallbackLocale: Locale = locale === 'zh' ? 'en' : 'zh'
-  const items: MethodologyArticle[] = []
+  const items: BlogPost[] = []
 
-  for (const entry of methodologyStore.values()) {
+  for (const entry of postStore.values()) {
     const resolved = entry[locale] ?? entry[fallbackLocale]
     if (resolved) items.push(resolved)
   }
 
-  return items.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
+  return items.sort(
+    (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)
+  )
 }
 
-export function getProjects(locale: Locale): ProjectItem[] {
+export function getPostBySlug(slug: string, locale: Locale): BlogPost | undefined {
+  const entry = postStore.get(slug)
+  if (!entry) return undefined
   const fallbackLocale: Locale = locale === 'zh' ? 'en' : 'zh'
-  const items: ProjectItem[] = []
+  return entry[locale] ?? entry[fallbackLocale]
+}
 
-  for (const entry of projectStore.values()) {
-    const resolved = entry[locale] ?? entry[fallbackLocale]
-    if (resolved) items.push(resolved)
+export function getAdjacentPosts(
+  slug: string,
+  locale: Locale
+): { prev: BlogPost | null; next: BlogPost | null } {
+  const posts = getPosts(locale)
+  const index = posts.findIndex((p) => p.slug === slug)
+  if (index === -1) return { prev: null, next: null }
+  return {
+    prev: index > 0 ? posts[index - 1] : null,
+    next: index < posts.length - 1 ? posts[index + 1] : null,
   }
+}
 
-  return items.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
+export function getAllTags(locale: Locale): { tag: string; count: number }[] {
+  const posts = getPosts(locale)
+  const counts = new Map<string, number>()
+  for (const post of posts) {
+    for (const tag of post.tags) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1)
+    }
+  }
+  return Array.from(counts.entries())
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+}
+
+export function formatShortDate(date: string, locale: Locale): string {
+  const parts = date.split('-')
+  if (parts.length !== 3) return date
+  const [, month, day] = parts
+  if (locale === 'en') {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ]
+    const mIdx = Number(month) - 1
+    return `${months[mIdx] ?? month} ${Number(day)}`
+  }
+  return `${month}-${day}`
 }

@@ -1,20 +1,21 @@
 import { useEffect } from 'react'
+import { useLocation } from 'wouter'
 import {
+  Archive,
   BookOpen,
-  Compass,
   Copy,
-  Cpu,
   ExternalLink,
-  FolderKanban,
-  Globe,
+  FileText,
   Languages,
   Moon,
+  Rss,
   Sun,
+  User,
 } from 'lucide-react'
 import { SITE_PROFILE } from '@content/profile'
 import { useAppPreferences } from '@/context/AppPreferencesContext'
 import { getCopy } from '@/lib/i18n'
-import type { MethodologyArticle, ProjectItem } from '@/lib/content'
+import type { BlogPost } from '@/lib/content'
 import {
   CommandDialog,
   CommandEmpty,
@@ -29,24 +30,13 @@ import {
 interface CommandMenuProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  articles: MethodologyArticle[]
-  projects: ProjectItem[]
-  onSelectArticle: (slug: string) => void
-  onSelectProject: (slug: string) => void
-  onCopySiteUrl: () => void
+  posts: BlogPost[]
 }
 
-export function CommandMenu({
-  open,
-  onOpenChange,
-  articles,
-  projects,
-  onSelectArticle,
-  onSelectProject,
-  onCopySiteUrl,
-}: CommandMenuProps) {
+export function CommandMenu({ open, onOpenChange, posts }: CommandMenuProps) {
   const { locale, toggleLocale, theme, toggleTheme } = useAppPreferences()
   const copy = getCopy(locale)
+  const [, setLocation] = useLocation()
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -59,108 +49,60 @@ export function CommandMenu({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [open, onOpenChange])
 
-  const jumpTo = (sectionId: string) => {
+  const go = (path: string) => {
     onOpenChange(false)
-    requestAnimationFrame(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
+    setLocation(path)
   }
 
   return (
     <CommandDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Instrument Command Palette"
+      title="Search"
       description={copy.command.placeholder}
-      className="max-w-xl rounded-lg border border-[var(--border-strong)] bg-popover shadow-[0_24px_64px_-16px_rgba(0,0,0,0.45)]"
+      className="max-w-xl rounded-xl border border-border-strong bg-popover shadow-[0_24px_60px_-18px_rgba(0,0,0,0.35)]"
     >
-      <div className="flex items-center justify-between border-b border-border bg-[var(--surface-panel)] px-3 py-1.5 font-mono text-[10.5px] tracking-wider text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
-          {SITE_PROFILE.name} · ⌘K
-        </span>
-        <span>
-          {locale.toUpperCase()} · {theme.toUpperCase()}
-        </span>
-      </div>
       <CommandInput placeholder={copy.command.placeholder} />
       <CommandList className="max-h-[380px]">
         <CommandEmpty>{copy.command.empty}</CommandEmpty>
 
-        <CommandGroup heading={copy.command.groups.navigation}>
-          <CommandItem onSelect={() => jumpTo('hero')} value="hero overview 概览">
-            <Compass className="text-[var(--signal)]" />
-            <span>01 · {copy.nav.hero}</span>
-            <CommandShortcut>#hero</CommandShortcut>
-          </CommandItem>
-          <CommandItem onSelect={() => jumpTo('methodology')} value="methodology ai 方法论">
-            <BookOpen className="text-[var(--signal)]" />
-            <span>02 · {copy.nav.methodology}</span>
-            <CommandShortcut>#methodology</CommandShortcut>
-          </CommandItem>
-          <CommandItem onSelect={() => jumpTo('projects')} value="projects systems 核心项目 架构">
-            <FolderKanban className="text-[var(--signal)]" />
-            <span>03 · {copy.nav.projects}</span>
-            <CommandShortcut>#projects</CommandShortcut>
-          </CommandItem>
-          <CommandItem onSelect={() => jumpTo('capabilities')} value="capabilities 工程能力 闭环">
-            <Cpu className="text-[var(--signal)]" />
-            <span>04 · {copy.nav.capabilities}</span>
-            <CommandShortcut>#capabilities</CommandShortcut>
-          </CommandItem>
-          <CommandItem onSelect={() => jumpTo('contact')} value="contact github 交流">
-            <Globe className="text-[var(--led-green)]" />
-            <span>05 · {copy.nav.contact}</span>
-            <CommandShortcut>#contact</CommandShortcut>
-          </CommandItem>
-        </CommandGroup>
-
-        <CommandSeparator />
-
-        <CommandGroup heading={copy.command.groups.methodology}>
-          {articles.map((article, idx) => (
+        <CommandGroup heading={copy.command.groups.posts}>
+          {posts.map((post) => (
             <CommandItem
-              key={article.slug}
-              value={`${article.title} ${article.summary} ${article.tags.join(' ')}`}
-              onSelect={() => {
-                onOpenChange(false)
-                onSelectArticle(article.slug)
-              }}
+              key={post.slug}
+              value={`${post.title} ${post.subtitle} ${post.summary} ${post.tags.join(' ')}`}
+              onSelect={() => go(`/posts/${post.slug}`)}
             >
-              <span className="font-mono text-[10px] font-bold text-[var(--signal)]">
-                M0{idx + 1}
-              </span>
+              <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-medium">{article.title}</span>
-                <span className="truncate text-xs text-muted-foreground">{article.subtitle}</span>
+                <span className="truncate font-medium">{post.title}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {post.date} · {copy.categories[post.category]}
+                </span>
               </div>
-              <CommandShortcut>{article.readingTime}</CommandShortcut>
+              <CommandShortcut>{post.readingTime}</CommandShortcut>
             </CommandItem>
           ))}
         </CommandGroup>
 
         <CommandSeparator />
 
-        <CommandGroup heading={copy.command.groups.projects}>
-          {projects.map((project, idx) => (
-            <CommandItem
-              key={project.slug}
-              value={`${project.title} ${project.tagline} ${project.techStack.join(' ')}`}
-              onSelect={() => {
-                onOpenChange(false)
-                onSelectProject(project.slug)
-              }}
-            >
-              <span className="font-mono text-[10px] font-bold text-[var(--signal)]">
-                P0{idx + 1}
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-medium">{project.title}</span>
-                <span className="truncate text-xs text-muted-foreground">{project.tagline}</span>
-              </div>
-              <CommandShortcut>{project.highlightMetric}</CommandShortcut>
-            </CommandItem>
-          ))}
+        <CommandGroup heading={copy.command.groups.pages}>
+          <CommandItem value="writing home posts 文章 首页" onSelect={() => go('/')}>
+            <BookOpen className="h-4 w-4 text-muted-foreground" />
+            <span>{copy.nav.writing}</span>
+            <CommandShortcut>/</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="archive tags timeline 归档 标签" onSelect={() => go('/archive')}>
+            <Archive className="h-4 w-4 text-muted-foreground" />
+            <span>{copy.nav.archive}</span>
+            <CommandShortcut>/archive</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="about bio links 关于" onSelect={() => go('/about')}>
+            <User className="h-4 w-4 text-muted-foreground" />
+            <span>{copy.nav.about}</span>
+            <CommandShortcut>/about</CommandShortcut>
+          </CommandItem>
         </CommandGroup>
 
         <CommandSeparator />
@@ -173,9 +115,9 @@ export function CommandMenu({
               onOpenChange(false)
             }}
           >
-            <Languages className="text-[var(--signal)]" />
+            <Languages className="h-4 w-4 text-muted-foreground" />
             <span>{copy.command.actions.toggleLang}</span>
-            <CommandShortcut>{locale === 'zh' ? '→ EN' : '→ ZH'}</CommandShortcut>
+            <CommandShortcut>{locale === 'zh' ? 'EN' : '中文'}</CommandShortcut>
           </CommandItem>
 
           <CommandItem
@@ -186,43 +128,54 @@ export function CommandMenu({
             }}
           >
             {theme === 'light' ? (
-              <Moon className="text-[var(--signal)]" />
+              <Moon className="h-4 w-4 text-muted-foreground" />
             ) : (
-              <Sun className="text-[var(--signal)]" />
+              <Sun className="h-4 w-4 text-muted-foreground" />
             )}
             <span>{copy.command.actions.toggleTheme}</span>
-            <CommandShortcut>{theme === 'light' ? '→ DARK' : '→ LIGHT'}</CommandShortcut>
+            <CommandShortcut>{theme === 'light' ? 'Dark' : 'Light'}</CommandShortcut>
           </CommandItem>
 
           <CommandItem
-            value="copy site url link 主页 链接 复制"
+            value="copy site url link 链接 复制"
             onSelect={() => {
-              onCopySiteUrl()
+              navigator.clipboard?.writeText(SITE_PROFILE.siteUrl).catch(() => {})
               onOpenChange(false)
             }}
           >
-            <Copy className="text-[var(--led-green)]" />
+            <Copy className="h-4 w-4 text-muted-foreground" />
             <span>{copy.command.actions.copySiteUrl}</span>
-            <CommandShortcut>vegetablechicken233.github.io</CommandShortcut>
           </CommandItem>
 
           <CommandItem
-            value="github repository profile 开源"
+            value="rss feed xml 订阅"
+            onSelect={() => {
+              onOpenChange(false)
+              window.open(SITE_PROFILE.rssPath, '_blank', 'noopener,noreferrer')
+            }}
+          >
+            <Rss className="h-4 w-4 text-muted-foreground" />
+            <span>{copy.command.actions.openRss}</span>
+            <CommandShortcut>/rss.xml</CommandShortcut>
+          </CommandItem>
+
+          <CommandItem
+            value="github repository profile"
             onSelect={() => {
               onOpenChange(false)
               window.open(SITE_PROFILE.githubUrl, '_blank', 'noopener,noreferrer')
             }}
           >
-            <ExternalLink className="text-muted-foreground" />
+            <ExternalLink className="h-4 w-4 text-muted-foreground" />
             <span>{copy.command.actions.openGithub}</span>
             <CommandShortcut>@{SITE_PROFILE.githubUsername}</CommandShortcut>
           </CommandItem>
         </CommandGroup>
       </CommandList>
 
-      <div className="flex items-center justify-between border-t border-border bg-[var(--surface-panel)] px-3 py-2 font-mono text-[10.5px] text-muted-foreground">
+      <div className="flex items-center justify-between border-t border-border bg-[var(--surface-subtle)] px-3 py-2 font-mono text-[11px] text-muted-foreground">
         <span>{copy.command.footerNav}</span>
-        <span className="text-[var(--signal)]">@{SITE_PROFILE.githubUsername}</span>
+        <span>{SITE_PROFILE.name}</span>
       </div>
     </CommandDialog>
   )

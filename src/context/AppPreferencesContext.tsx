@@ -55,7 +55,7 @@ export function AppPreferencesProvider({ children }: { children: React.ReactNode
     root.classList.toggle('light', theme === 'light')
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#121316' : '#F5F4F0')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#111214' : '#FAF9F6')
     }
     try {
       localStorage.setItem('site-theme-v2', theme)

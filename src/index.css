@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: var(--background);
@@ -22,8 +22,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -31,99 +29,65 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
-  --radius-xl: 14px;
-
-  --animate-marquee: marquee var(--duration, 36s) linear infinite;
-  --animate-marquee-vertical: marquee-vertical var(--duration, 36s) linear infinite;
 }
 
 /* ============================================================================
- * Default Mode: Dieter Rams / Braun / OP-1 Field (90/8/2 Restraint)
- * Warm Alabaster #F5F4F0 · Porcelain #FCFBF8 · Brushed Aluminum #EAE8E1
- * Matte Graphite #18191C / #1F2126 · Restrained Terracotta Copper #CC4E2A
+ * Light Mode: Warm Editorial Paper (#FAF9F6) + Matte Charcoal Ink (#18191C)
+ * Restrained Terracotta Copper (#C8502C) used sparingly for accents
  * ========================================================================== */
 :root {
-  --background: #F5F4F0;
+  --background: #FAF9F6;
   --foreground: #18191C;
-  --card: #FCFBF8;
+  --card: #FFFFFF;
   --card-foreground: #18191C;
-  --popover: #FCFBF8;
+  --popover: #FDFCFA;
   --popover-foreground: #18191C;
-  --primary: #1F2126;
-  --primary-foreground: #FCFBF8;
-  --secondary: #EAE8E1;
+  --primary: #18191C;
+  --primary-foreground: #FAF9F6;
+  --secondary: #F2F0EA;
   --secondary-foreground: #18191C;
-  --muted: #ECEAE3;
-  --muted-foreground: #5E6068;
-  --accent: #E6E4DC;
+  --muted: #F3F1EC;
+  --muted-foreground: #5C5E66;
+  --accent: #EEECE5;
   --accent-foreground: #18191C;
-  --destructive: #C23B2B;
-  --destructive-foreground: #FFFFFF;
-  --border: #DDDAD2;
-  --border-strong: #C9C5BB;
-  --input: #D2CFC6;
-  --ring: rgba(204, 78, 42, 0.35);
-  --surface-panel: #EAE8E1;
-  --surface-recessed: #EFECE6;
-  --surface-graphite: #1F2126;
-  --signal: #CC4E2A;
-  --signal-soft: rgba(204, 78, 42, 0.08);
-  --led-green: #2B8A6E;
-  --grid-line: rgba(24, 25, 28, 0.05);
-  --ruler-tick: rgba(24, 25, 28, 0.2);
-  --radius: 0.5rem;
+  --border: #E7E4DC;
+  --border-strong: #D6D2C8;
+  --input: #DDD9CF;
+  --ring: rgba(200, 80, 44, 0.32);
+  --surface-subtle: #F4F2EC;
+  --signal: #C8502C;
+  --signal-soft: rgba(200, 80, 44, 0.07);
+  --prose-body: #32343A;
+  --prose-muted: #5C5E66;
 }
 
 /* ============================================================================
- * Dark Mode: Anodized Precision Graphite (#121316) + Warm Titanium (#ECEAE4)
+ * Dark Mode: Calm Deep Charcoal (#111214) + Warm Paper Ink (#EAE8E2)
  * ========================================================================== */
 .dark {
-  --background: #121316;
-  --foreground: #ECEAE4;
-  --card: #1A1C21;
-  --card-foreground: #ECEAE4;
-  --popover: #1C1E24;
-  --popover-foreground: #ECEAE4;
-  --primary: #ECEAE4;
-  --primary-foreground: #141519;
-  --secondary: #22252C;
-  --secondary-foreground: #ECEAE4;
-  --muted: #1E2027;
-  --muted-foreground: #9B9DA6;
-  --accent: #272B34;
-  --accent-foreground: #ECEAE4;
-  --destructive: #DC5445;
-  --destructive-foreground: #FFFFFF;
-  --border: #2C2F38;
-  --border-strong: #3B3F4B;
-  --input: #343844;
-  --ring: rgba(223, 100, 64, 0.4);
-  --surface-panel: #1F2229;
-  --surface-recessed: #16181D;
-  --surface-graphite: #23262E;
-  --signal: #DF6440;
-  --signal-soft: rgba(223, 100, 64, 0.13);
-  --led-green: #3CA886;
-  --grid-line: rgba(236, 234, 228, 0.045);
-  --ruler-tick: rgba(236, 234, 228, 0.18);
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - var(--gap, 1rem)));
-  }
-}
-
-@keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(calc(-100% - var(--gap, 1rem)));
-  }
+  --background: #111214;
+  --foreground: #EAE8E2;
+  --card: #181A1E;
+  --card-foreground: #EAE8E2;
+  --popover: #181A1E;
+  --popover-foreground: #EAE8E2;
+  --primary: #EAE8E2;
+  --primary-foreground: #111214;
+  --secondary: #1D2026;
+  --secondary-foreground: #EAE8E2;
+  --muted: #1A1C21;
+  --muted-foreground: #9699A3;
+  --accent: #22252C;
+  --accent-foreground: #EAE8E2;
+  --border: #252830;
+  --border-strong: #343844;
+  --input: #2C303A;
+  --ring: rgba(222, 102, 66, 0.38);
+  --surface-subtle: #17191D;
+  --signal: #DE6642;
+  --signal-soft: rgba(222, 102, 66, 0.11);
+  --prose-body: #CFD1D8;
+  --prose-muted: #9699A3;
 }
 
 @layer base {
@@ -138,6 +102,7 @@
     color: var(--foreground);
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
   }
 
   * {
@@ -145,118 +110,19 @@
   }
 }
 
-/* Subtle mineral paper / anodized aluminum grain */
-.paper-grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-.dark .paper-grain::before {
-  opacity: 0.036;
-}
-
-/* Precision Swiss 1px engineering grid */
-.swiss-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Swiss ruler tick pattern */
-.ruler-ticks {
-  background-image:
-    repeating-linear-gradient(
-      to right,
-      var(--ruler-tick) 0px,
-      var(--ruler-tick) 1px,
-      transparent 1px,
-      transparent 12px
-    );
-  background-size: 120px 100%;
-}
-
-/* Dotted industrial workshop pegboard */
-.pegboard-dots {
-  background-image: radial-gradient(circle, var(--ruler-tick) 1px, transparent 1.2px);
-  background-size: 20px 20px;
-}
-
-/* Matte Graphite Precision Keycap (Primary CTA — zero loud orange blocks) */
-.keycap-primary {
-  background-color: #1C1E23;
-  color: #FCFBF8;
-  border: 1px solid #141519;
-  box-shadow: 0 2px 0 0 rgba(20, 21, 25, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 110ms ease, box-shadow 110ms ease, background-color 150ms ease;
-}
-
-.keycap-primary:hover {
-  background-color: #272A31;
-}
-
-.keycap-primary:active {
-  transform: translateY(1.5px);
-  box-shadow: 0 0.5px 0 0 rgba(20, 21, 25, 0.85);
-}
-
-.dark .keycap-primary {
-  background-color: #ECEAE4;
-  color: #16171B;
-  border-color: #D6D3C9;
-  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.dark .keycap-primary:hover {
-  background-color: #FFFFFF;
-}
-
-/* Porcelain Fine-Bordered Keycap (Secondary CTA) */
-.keycap-secondary {
-  background-color: var(--card);
-  color: var(--foreground);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 2px 0 0 var(--border), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  transition: transform 110ms ease, box-shadow 110ms ease, background-color 150ms ease;
-}
-
-.keycap-secondary:hover {
-  background-color: var(--secondary);
-}
-
-.keycap-secondary:active {
-  transform: translateY(1.5px);
-  box-shadow: 0 0.5px 0 0 var(--border);
-}
-
-.dark .keycap-secondary {
-  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-/* Recessed architectural bezel */
-.hardware-bezel {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    0 1px 2px rgba(24, 25, 28, 0.04),
-    0 14px 32px -24px rgba(24, 25, 28, 0.16);
-}
-
-.dark .hardware-bezel {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 18px 40px -24px rgba(0, 0, 0, 0.75);
-}
-
-/* Markdown editorial styling inside reader modal & project drawer */
+/* ============================================================================
+ * Long-Form Editorial Prose Typography (.md-prose)
+ * Comfortable measure (~68-72ch), generous leading (ZH 1.82 / EN 1.72)
+ * ========================================================================== */
 .md-prose {
-  color: var(--foreground);
-  font-size: 0.95rem;
+  color: var(--prose-body);
+  font-size: 1rem;
   line-height: 1.82;
+  overflow-wrap: break-word;
+}
+
+html[lang="en"] .md-prose {
+  line-height: 1.72;
 }
 
 .md-prose > *:first-child {
@@ -264,32 +130,31 @@
 }
 
 .md-prose h2 {
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  font-size: 1.24rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  margin-top: 2.6rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.32rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.38;
   color: var(--foreground);
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .md-prose h3 {
-  margin-top: 1.4rem;
-  margin-bottom: 0.5rem;
-  font-size: 1.03rem;
+  margin-top: 1.9rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.08rem;
   font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.45;
   color: var(--foreground);
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .md-prose p {
-  margin-bottom: 1rem;
-  color: var(--muted-foreground);
-}
-
-.dark .md-prose p,
-.dark .md-prose li {
-  color: #B9BBC4;
+  margin-bottom: 1.15rem;
 }
 
 .md-prose strong {
@@ -297,10 +162,14 @@
   color: var(--foreground);
 }
 
+.md-prose em {
+  font-style: italic;
+}
+
 .md-prose ul,
 .md-prose ol {
-  margin: 0.75rem 0 1.2rem;
-  padding-left: 1.35rem;
+  margin: 0.9rem 0 1.35rem;
+  padding-left: 1.4rem;
 }
 
 .md-prose ul {
@@ -312,44 +181,80 @@
 }
 
 .md-prose li {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.md-prose li > p {
+  margin-bottom: 0.5rem;
+}
+
+.md-prose li::marker {
   color: var(--muted-foreground);
 }
 
 .md-prose blockquote {
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
   border-left: 2px solid var(--signal);
   background: var(--signal-soft);
-  padding: 0.8rem 1rem;
-  font-size: 0.875rem;
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1.15rem;
+  font-size: 0.94rem;
+  line-height: 1.75;
 }
 
 .md-prose blockquote p {
-  margin-bottom: 0;
+  margin-bottom: 0.6rem;
   color: var(--foreground);
+}
+
+.md-prose blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 .md-prose :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.82em;
-  padding: 0.14rem 0.4rem;
+  font-size: 0.84em;
+  padding: 0.14rem 0.38rem;
   border-radius: 4px;
   border: 1px solid var(--border);
-  background: var(--secondary);
+  background: var(--surface-subtle);
   color: var(--foreground);
+  word-break: break-word;
+}
+
+.md-prose .md-code-block {
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #17191E;
+}
+
+.dark .md-prose .md-code-block {
+  border-color: var(--border-strong);
+  background: #15171C;
+}
+
+.md-prose .md-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #9699A3;
 }
 
 .md-prose pre {
-  margin: 1.25rem 0;
+  margin: 0;
   overflow-x: auto;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: #1B1D22;
   padding: 1rem 1.15rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.825rem;
   line-height: 1.65;
   color: #E7E5DE;
+  background: transparent;
 }
 
 .md-prose pre code {
@@ -358,35 +263,73 @@
   padding: 0;
   color: inherit;
   font-size: inherit;
+  word-break: normal;
 }
 
 .md-prose hr {
-  margin: 1.75rem 0;
+  margin: 2.25rem 0;
   border: none;
   border-top: 1px solid var(--border);
 }
 
-.md-prose .md-table-wrap {
-  margin: 1.25rem 0;
-  overflow-x: auto;
-  border-radius: 6px;
+/* Figures & architecture diagrams */
+.md-prose .md-figure {
+  margin: 1.75rem 0 0.65rem;
+  overflow: hidden;
+  border-radius: 10px;
   border: 1px solid var(--border);
+  background: #FFFFFF;
+  padding: 0.5rem;
+  box-shadow: 0 1px 3px rgba(24, 25, 28, 0.04);
+}
+
+.dark .md-prose .md-figure {
+  border-color: var(--border-strong);
+  background: #F6F5F1;
+  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.75);
+}
+
+.md-prose .md-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Centered subtle captions directly following figures or tables */
+.md-prose .md-caption {
+  margin-top: 0.45rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--prose-muted);
+}
+
+/* Responsive GFM tables */
+.md-prose .md-table-wrap {
+  margin: 1.5rem 0 0.75rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  -webkit-overflow-scrolling: touch;
 }
 
 .md-prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .md-prose thead {
-  background: var(--surface-panel);
-  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
 }
 
 .md-prose th {
-  padding: 0.6rem 0.85rem;
+  padding: 0.68rem 0.9rem;
   text-align: left;
   font-weight: 600;
   color: var(--foreground);
@@ -394,17 +337,13 @@
 }
 
 .md-prose td {
-  padding: 0.6rem 0.85rem;
+  padding: 0.68rem 0.9rem;
   border-top: 1px solid var(--border);
-  color: var(--muted-foreground);
+  color: var(--prose-body);
   vertical-align: top;
 }
 
-.dark .md-prose td {
-  color: #B9BBC4;
-}
-
-/* Highlight.js refined matte industrial palette */
+/* Highlight.js calm editorial code syntax colors */
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-built_in {
@@ -414,7 +353,7 @@
 .hljs-string,
 .hljs-attr,
 .hljs-template-tag {
-  color: #56B898;
+  color: #63C09E;
 }
 
 .hljs-title,
@@ -432,16 +371,16 @@
 
 .hljs-comment,
 .hljs-quote {
-  color: #7C808D;
+  color: #7E8290;
   font-style: italic;
 }
 
 .hljs-meta,
 .hljs-symbol {
-  color: #DF6440;
+  color: #DE6642;
 }
 
-/* Custom subtle scrollbar */
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -452,20 +391,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(24, 25, 28, 0.18);
-  border-radius: 0px;
+  background: rgba(24, 25, 28, 0.16);
+  border-radius: 3px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(236, 234, 228, 0.18);
+  background: rgba(234, 232, 226, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-marquee,
-  .animate-marquee-vertical {
-    animation: none !important;
   }
 }
