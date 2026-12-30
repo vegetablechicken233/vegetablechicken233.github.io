@@ -49,6 +49,11 @@ export function HomePage({ onOpenCommand }: HomePageProps) {
     return counts
   }, [posts])
 
+  const visibleCategories = useMemo(
+    () => CATEGORIES.filter((cat) => cat === 'all' || categoryCounts[cat] > 0),
+    [categoryCounts]
+  )
+
   const filteredPosts = useMemo(() => {
     if (category === 'all') return posts
     return posts.filter((p) => p.category === category)
@@ -151,7 +156,7 @@ export function HomePage({ onOpenCommand }: HomePageProps) {
             role="tablist"
             aria-label={copy.home.postsHeading}
           >
-            {CATEGORIES.map((cat) => {
+            {visibleCategories.map((cat) => {
               const isActive = category === cat
               return (
                 <button
