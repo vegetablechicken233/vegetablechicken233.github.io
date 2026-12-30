@@ -29,12 +29,12 @@ export const SITE_PROFILE = {
     paragraphs: {
       zh: [
         '我是 Xiyu Liu（xerxesliu），一名软件工程师。日常工作围绕 Agent 运行时、工程基础设施与研发协作工具展开，主要关心如何让包含大模型能力的系统在真实生产环境里保持确定性、可观测与可维护。',
-        '这个站点是我用来整理长期思考的技术博客。文章大多来自实际工程里的设计取舍与踩坑记录——包括跨昼夜任务的状态机设计、故障复盘与风控数据闭环、长对话上下文压缩，以及围绕 SDLC 的多 Agent 协作方式。',
+        '这个站点是我用来整理长期思考的技术博客。文章大多来自实际工程里的设计取舍与踩坑记录——包括跨昼夜任务的 Durable Runtime、基于状态机的 Agent Harness 工程实现、长对话上下文压缩，以及围绕 SDLC 的多 Agent 协作方式。',
         '写下来主要是为了把模糊的直觉理顺成可验证的结构，如果其中的某些笔记也能帮到遇到类似问题的同行，那就更好了。',
       ],
       en: [
         'I am Xiyu Liu (xerxesliu), a software engineer working on agent runtimes, engineering infrastructure, and developer collaboration systems. Most of my day-to-day work focuses on keeping LLM-assisted systems predictable, observable, and maintainable in production.',
-        'This site is a personal technical blog for organizing long-form notes—covering durable state machines for long-running tasks, postmortem-to-risk feedback loops, context compaction invariants, and task-centric collaboration across the software delivery lifecycle.',
+        'This site is a personal technical blog for organizing long-form notes—covering durable runtimes for long-running tasks, state-machine-based agent harness engineering, context compaction invariants, and task-centric collaboration across the software delivery lifecycle.',
         'Writing is primarily a way for me to turn rough engineering intuition into clear, testable structure. If any of these notes save someone else a few dead ends, all the better.',
       ],
     },
@@ -42,13 +42,13 @@ export const SITE_PROFILE = {
       zh: [
         '长程任务运行时与确定性 Agent Harness（状态机、单写者队列、幂等与离线回放）',
         '上下文治理与长对话压缩（不变量设计、旁路保真与异步并发控制）',
-        '故障复盘与风险召回数据闭环（领域建模、证据核验与知识代谢）',
+        '基于状态机的 Agent Harness 工程实现（六边形内核、衍生状态机、Outbox 与确定性工具边界）',
         '研发协作体系与个人 AI 辅助工程环境（跨流程协作、防回归检查与验证习惯）',
       ],
       en: [
         'Durable task runtimes and deterministic agent harnesses (state machines, single-writer queues, idempotency, and offline replay)',
         'Context engineering and long-horizon compaction (replacement invariants, deterministic bypass extraction, lock-free concurrency)',
-        'Postmortem and pre-merge risk feedback loops (domain modeling, literal evidence checks, and knowledge decay)',
+        'State-machine-based agent harness engineering (hexagonal clean core, derived state machines, outbox reliability, and deterministic tool boundaries)',
         'SDLC collaboration systems and personal AI engineering setups (cross-stage coordination, anti-regression guardrails, and verification)',
       ],
     },

@@ -2,7 +2,7 @@
 slug: harness-workflow-loop-multiagent
 title: Harness, Workflow vs. Loop, and Multi-Agent Boundaries
 subtitle: Why production reliability depends more on the deterministic shell around the model than on a smarter brain alone
-summary: Practical boundaries for Agent = LLM + Harness: progressive knowledge disclosure on the input side, three output control principles, nesting Agent Loops inside Workflows, when to split into Multi-Agent, and why flywheels need gates and decay.
+summary: Practical boundaries for Agent = LLM + Harness: progressive knowledge disclosure on the input side, three output control principles, nesting Agent Loops inside Workflows, when to split into Multi-Agent, and why knowledge iteration needs evaluation gates and decay.
 date: 2026-11-28
 category: methodology
 tags: [Agent Harness, Workflow, Agent Loop, Multi-Agent]
@@ -37,7 +37,7 @@ Teams often debate Prompts, RAG, Memory, Skills, Knowledge Graphs, and Fine-Tuni
 | --- | --- | --- | --- |
 | **Permanent Prompt / Root Rules** | Highest-priority invariants & boundaries | Loaded every turn unconditionally | Bloated rules dilute attention; must stay strictly capped |
 | **Skills / On-Demand SOPs** | Task-specific workflows & heuristics | Loaded on demand when triggered | Relies on model discovery; shines in human-in-the-loop exploration |
-| **RAG / Precedent Graphs** | Fine-grained docs & historical incident facts | Retrieved & evidence-checked per query | Quality depends on recall & noise filtering, not raw dump size |
+| **RAG / Domain Knowledge Base** | Fine-grained docs & historical cases | Retrieved & evidence-checked per query | Quality depends on recall & noise filtering, not raw dump size |
 | **Authoritative State / Tool Returns** | Live facts & dynamic rules for this exact moment | Enters focus immediately on tool call | **Guaranteed to be seen when called**; ideal for live guardrails |
 
 The real input-engineering challenge is never "how to stuff everything into a million-token window." It is using **progressive disclosure** to achieve both **complete coverage across the system** and **sharp relevance on every single turn**. Context is a finite attention budget; irrelevant tokens actively crowd out critical constraints.
@@ -113,13 +113,13 @@ If a single well-bounded agent with clean tools solves the task, there is no rea
 
 ---
 
-## 6. Evolution Flywheels Require Gates and Metabolism
+## 6. Knowledge Iteration Requires Evaluation Gates and Decay
 
-Self-improving agent diagrams are easy to draw, yet they often omit one constraint: **a flywheel without admission gates and forgetting metabolism accelerates error accumulation and knowledge rot.**
+Self-improving agent diagrams are easy to draw, yet they often omit one constraint: **a knowledge base without admission gates and aging-out decay accelerates error accumulation and knowledge rot.**
 
-Writing every model guess or ad-hoc chat takeaway directly into long-term memory poisons a knowledge base within weeks with stale rules, contradictions, and vague platitudes. Sustainable flywheels require two explicit governors:
+Writing every model guess or ad-hoc chat takeaway directly into long-term memory poisons a knowledge base within weeks with stale rules, contradictions, and vague platitudes. Sustainable knowledge iteration requires two explicit governors:
 
-1. **Admission Gates**: every newly extracted rule, precedent, or skill must pass deterministic evidence verification or offline replay benchmarks before entry. If a rule cannot reliably intercept a real historical failure, it stays out.
-2. **Time & Specificity Metabolism**: continuously score stored knowledge by real hit rate on subsequent incidents while down-weighting overly broad "empty-basket" rules that match everything without discriminating power.
+1. **Evaluation Admission Gates**: every newly extracted rule, case, or skill must pass deterministic evidence verification or offline replay benchmarks before entry. If a rule cannot reliably reproduce its gain on real samples, it stays out.
+2. **Aging & Specificity Pruning**: continuously score stored knowledge by real hit rate and specificity on subsequent tasks—retiring stale entries that stop triggering and pruning overly broad rules that match everything without discriminating power.
 
-Only atop a deterministic harness, clear system boundaries, and gated knowledge metabolism can advancing models compound safely into production systems.
+Only atop a deterministic harness, clear system boundaries, and gated knowledge iteration can advancing models compound safely into production systems.

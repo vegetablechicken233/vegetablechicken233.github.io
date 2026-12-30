@@ -55,8 +55,8 @@ const DEFAULT_COVERS: Record<string, { src: string; kind: CoverKind }> = {
     src: '/images/covers/near-lossless-context-compaction.jpg',
     kind: 'artwork',
   },
-  'postmortem-risk-flywheel': {
-    src: '/images/covers/postmortem-risk-flywheel.jpg',
+  'state-machine-agent-harness': {
+    src: '/images/covers/state-machine-agent-harness.jpg',
     kind: 'artwork',
   },
   'harness-workflow-loop-multiagent': {
