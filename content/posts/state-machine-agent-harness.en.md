@@ -2,73 +2,108 @@
 slug: state-machine-agent-harness
 title: Building a State-Machine-Based Agent Harness in Production
 subtitle: Hexagonal clean core, derived state machines, outbox reliability, and deterministic tool boundaries for long-running collaboration services
-summary: Why multi-day, multi-actor, side-effect-heavy collaboration services cannot be built with skills alone, and how to keep them reliable using a hexagonal clean core, a derived state machine, transactional outbox writes, and deterministic agent tool boundaries.
+summary: Why multi-day, multi-actor, side-effect-heavy collaboration services cannot be built with skills alone, and how a hexagonal clean core, derived state machine, transactional outbox, and deterministic agent tool boundaries keep production reliable.
 date: 2026-12-08
 category: systems
 tags: [Agent Harness, Derived FSM, Clean Architecture, Outbox]
-readingTime: 13 min
+readingTime: 10 min
 featured: false
 ---
 
+:::fact-strip
+- 90%+ | Real progress happens in headless cron, webhooks, and async recovery
+- 0 Stored Enums | Core lifecycle status derives on demand from objective facts
+- 8s DNS Guard | Bounded elastic DNS timeout capped at 4 in-flight lookups per host
+- 8m < 10m | Batch wait ceiling stays strictly below worker lease to stop duplicate pickup
+:::
+
 ## 1. Why "Agent + Skills" Alone Breaks Down for Background Services
 
-As coding and chat agents with skill plugins mature, a recurring question comes up in engineering teams: if a general agent can read markdown instructions and invoke tools, why build a dedicated backend service for an operational assistant at all? Why not ship a folder of skill files and call it done?
+Skill-driven agents excel at synchronous, human-in-the-chat interaction. Yet in a multi-day, multi-actor engineering collaboration service (polling upstream trackers, sending owner confirmation cards, batching reviews, booking chats and meetings, enforcing deadlines, and evaluating documents), over 90% of real progress happens when nobody is talking to the bot.
 
-Looking at how these systems actually run makes the gap obvious. **Skill frameworks are built for synchronous, human-in-the-chat interaction. In a multi-day, multi-actor engineering collaboration service, more than 90% of real progress happens when nobody is talking to the bot.**
+:::compare{verdict="The clean boundary is not service versus skills: an outer deterministic backend owns state, scheduling, concurrency, and reliable delivery, while the inner chat sub-module reuses skills on demand."}
+::left{title="Skill / Chat Frameworks" badge="Human-in-the-Chat" tone="amber"}
+- **Triggers**: Online user prompts with synchronous request-response
+- **State lifetime**: Bounded by a single conversation context window
+- **Concurrency & side effects**: Single-session focus with best-effort, non-transactional tool calls
+- **Rollout risk**: Editing a prompt file ships globally with no unit tests or gradual rollout
 
-Consider an automated engineering review and incident follow-up service. It polls upstream trackers on a schedule, sends confirmation cards to owners, groups items into review batches, creates group chats and calendar invites, enforces preparation deadlines, bumps overdue items to later batches, runs document quality checks, and archives closed records. A single case often lives for days or weeks.
+::right{title="Long-Running Collaboration Service" badge="Headless Backend" tone="emerald"}
+- **Triggers**: Cron schedules, external webhooks, and delayed wakeups
+- **State lifetime**: Multi-day or multi-week durable state surviving restarts
+- **Concurrency & side effects**: Per-user OAuth tokens, distributed locks, at-least-once idempotent delivery
+- **Decision authority**: LLMs propose or classify narrow semantics while deterministic code commits
+:::
 
-Putting the two models side by side shows they operate on different architectural layers:
-
-| Dimension | Skill / Conversational Framework | Long-Running Collaboration Service |
-| --- | --- | --- |
-| **Trigger model** | Online user prompt, synchronous request-response | Cron schedules, external webhooks, delayed wakeups |
-| **State lifetime** | Bounded by a single conversation window | Multi-day or multi-week durable state across restarts |
-| **Concurrency & auth** | Single user, single session | Multi-tenant concurrency, per-user OAuth tokens, distributed locks |
-| **Side effects** | Best-effort tool calls with no transaction boundary | Irreversible external writes requiring at-least-once delivery and idempotency |
-| **Decision authority** | LLM steers control flow and tool choices | LLM proposes or judges narrow semantics while deterministic code disposes |
-
-Even at `temperature = 0`, production LLMs are not bit-level deterministic due to batching and floating-point accumulation order. Putting deadline checks, deduplication windows, batch transitions, and authorization inside prompts makes behavior slow, expensive, untestable, and impossible to roll out gradually. Editing a skill file becomes an unguarded global deployment.
-
-The clean boundary is straightforward. **The outer system is a deterministic backend service owning state transitions, scheduling, concurrency, and reliable delivery. Skills live strictly inside the conversational sub-module where users chat with the bot.**
+Even at `temperature = 0`, production LLMs are not bit-level deterministic due to batching and floating-point accumulation order. Placing deadlines, deduplication windows, batch transitions, and authorization inside prompts sacrifices testability, cost control, and safe rollout.
 
 ---
 
-## 2. Hexagonal Clean Core and Automated Dependency Guards
+## 2. Hexagonal Clean Core and Automated CI Dependency Guards
 
-Operational agent services face rapid churn at their edges: chat card schemas change, upstream APIs evolve, persistence mappings shift, and agent runtimes themselves get replaced. If business invariants tangle directly with web controllers, ORM annotations, and AI SDK classes, every peripheral upgrade threatens the core state machine.
+Edges of operational agent services churn rapidly: chat card schemas shift, upstream APIs change, and agent runtimes get replaced wholesale. To insulate business invariants from peripheral churn, the service enforces a four-layer unidirectional hexagonal core:
 
-The service is structured as a four-layer unidirectional hexagonal core:
+:::layers{direction="down" scale="Dependency Direction: Outer Layers Point Inward, Zero Frameworks in Domain"}
+::layer{level="L1" title="adapter (Inbound Gateways)" tone="neutral"}
+Hosts cron triggers, chat card callbacks, the agent tool facade, and HTTP controllers. Strictly parses payloads and delegates with zero domain logic.
 
-```
-adapter        (Cron triggers / Card callbacks / Agent tool facade / HTTP)
-   │
-   ▼
-application    (Use cases / Unit of Work / Outbox submission & hooks)
-   │
-   ▼
-domain         (Pure aggregates / Derived FSM / Policies / Domain events) ◀── Zero framework deps
-   ▲
-   │ (Port interfaces)
-infrastructure (DB adapters / Distributed locks / Platform gateways / LLM clients)
-```
+::layer{level="L2" title="application (Use Cases & Unit of Work)" tone="signal"}
+Coordinates use cases, the single write gateway `AggregateUnitOfWork`, outbox submission, and completion hooks.
 
-An architecture diagram alone erodes within weeks under delivery pressure. Automated architecture tests in CI enforce the boundaries across three hard rules:
+::layer{level="L3" title="domain (Pure Domain Core)" tone="emerald" highlight=true}
+Contains pure aggregates, the derived state machine, domain policies, and domain events. Zero framework dependencies, inverting all external needs through port interfaces.
 
-1. **Zero framework dependencies in `domain`**: No web frameworks, persistence annotations, JSON tree types, or references to outer layers. The architecture test strips comments and scans imports line by line so aggregates, policies, and state rules stay pure objects.
-2. **Dumb persistence documents**: Stored records carry fields only. They cannot declare lifecycle methods such as `getPhase()` or `markDone()`. Bidirectional mapping between domain aggregates and stored documents stays isolated inside explicit mappers in `infrastructure`.
-3. **Banned catch-all package names**: Generic names such as `service`, `model`, `controller`, and `infra` are explicitly forbidden in CI, forcing every new class into a clear architectural role.
+::layer{level="L4" title="infrastructure (Adapters & Clients)" tone="amber"}
+Implements persistence mappers, distributed locks, platform gateways, and LLM clients, absorbing all framework churn at the outer shell.
+:::
 
-When the underlying agent execution framework was later replaced completely, `domain` and `application` required almost no edits. All churn stayed contained inside `adapter` and `infrastructure`.
+Architecture diagrams erode quickly under deadline pressure. Automated architecture tests in CI enforce three hard rules:
+
+:::checklist{title="Clean Core CI Architecture Guards"}
+- [pass] Zero framework imports in `domain` | Line-by-line comment-stripped scans block web, ORM, JSON tree, and outer-layer imports
+- [pass] Dumb persistence documents | Stored records hold fields only with no lifecycle methods, mapped explicitly inside `infrastructure`
+- [fail] Banned catch-all package names | Blocks `service`, `model`, `controller`, and `infra` to force explicit layer placement
+:::
+
+When the underlying agent runtime was later replaced completely, `domain` and `application` required almost zero edits.
 
 ---
 
 ## 3. Derived State Machine: Eliminating State Drift by Construction
 
-A classic source of workflow bugs is persisting two coupled representations of truth: factual fields (whether an owner confirmed, whether a presenter was assigned, whether the review closed) alongside a cached `status` enum column. One missed update path or concurrent overwrite leaves a record stranded in a phantom state where the facts say done while the status says pending.
+A recurring workflow failure comes from persisting both factual fields and a cached `status` enum column. Any callback that updates facts without syncing the enum, or any concurrent overwrite, leaves records stuck in phantom states.
 
-In this service, the core lifecycle `NEW → READY → IN_REVIEW → DONE` is **deliberately never persisted**. Storage holds only objective facts. Every time an aggregate loads or mutates, a pure priority function derives the phase on demand:
+In this service, `NEW → READY → IN_REVIEW → DONE` is **deliberately never persisted**. Storage holds objective facts only, and a pure priority function derives the phase on every load or mutation:
 
+```mermaid
+stateDiagram-v2
+    [*] --> NEW
+    NEW --> READY: "Owner + pre-grading submitted"
+    READY --> IN_REVIEW: "Presenter assigned"
+    IN_REVIEW --> DONE: "Review closed or archived"
+    READY --> NEW: "Upstream clears owner (auto-fallback)"
+    IN_REVIEW --> NEW: "Prerequisites cleared (forces re-prep)"
+```
+
+*Figure 1: Derived state machine transitions and automatic fallback paths computed purely from objective facts.*
+
+:::card-grid{cols=2}
+::card{tag="DESIGN 01" title="Illegal States Are Unrepresentable" tone="emerald"}
+Every combination of facts converges deterministically to one valid phase, eliminating split-brain drift by construction.
+
+::card{tag="DESIGN 02" title="Actions Imply Confirmation" tone="signal"}
+Instead of syncing an extra `ownerConfirmed` boolean, confirmation derives directly from a non-empty owner-submitted `preGrading` assessment.
+
+::card{tag="DESIGN 03" title="Strict Refinement With Auto-Fallback" tone="amber"}
+`IN_REVIEW` strictly refines `READY`. If upstream sync clears owner or grading, a leftover `presenter` automatically drops back to `NEW`.
+
+::card{tag="DESIGN 04" title="Decoupled Lifecycle vs Quality Scores" tone="neutral"}
+Disputes and document quality scores compute independently. Closing a meeting advances to `DONE` so tighter future rubrics never reopen archived records.
+:::
+
+Because phases derive dynamically, the transition audit table becomes purely append-only: comparing derived status before and after each command appends immutable history without gating legality. Batch lifecycles (`COLLECTING → PREPARING → ORGANIZING → REVIEWING → DONE`) likewise drop sticky transitional enums like `RESCHEDULING`, modeling rescheduling directly as a command plus async side effect.
+
+:::details{title="Inspect Pure Phase Derivation Function: resolvePhase (Java)" kind="code" open=false}
 ```java
 public enum FlowStatus { NEW, READY, IN_REVIEW, DONE }
 
@@ -86,66 +121,101 @@ public FlowStatus resolvePhase(CaseFacts facts) {
     return FlowStatus.NEW;
 }
 ```
-
-Four deliberate choices sit inside those fifteen lines:
-
-1. **Illegal states are unrepresentable**: Every possible combination of fact fields resolves deterministically to a valid phase. Split-brain states between facts and cached enums cannot exist.
-2. **Actions imply confirmation without extra booleans**: Instead of storing a separate `ownerConfirmed` flag, confirmation is derived directly from `preGrading` being non-empty because only the owner can submit that assessment on the confirmation card.
-3. **Strict refinement resets stale partial state**: `IN_REVIEW` strictly refines `READY`. If an upstream sync clears the owner or assessment, a leftover `presenter` field automatically falls back to `NEW`, forcing full preparation rather than advancing with broken prerequisites.
-4. **Disputes and document quality stay decoupled from lifecycle completion**: Ownership disputes are modeled independently. Likewise, once the review meeting ends, the case moves to `DONE` while document quality status stays an independent computed dimension. Tightening quality rubrics months later never reopens already archived cases.
-
-Because the phase is derived, **the transition audit log becomes purely append-only**. Before and after committing a command, the application layer compares the resolved phase against the last recorded phase and appends an immutable transition entry whenever it changes. Legal transitions are enforced jointly by the priority function and targeted action guards (such as restricting reopen to cases closed by upstream sync).
-
-The same discipline governs batch lifecycles (`COLLECTING → PREPARING → ORGANIZING → REVIEWING → DONE`), removing transitional pseudo-states like `RESCHEDULING`. Rescheduling is a command paired with an async side effect, not a sticky state that can strand a batch mid-flight.
+:::
 
 ---
 
 ## 4. Reliable Write Paths Without Multi-Document Transactions
 
-Clean domain code still fails under multi-instance concurrency and flaky downstream networks. Rather than relying on heavy multi-document database transactions, this architecture secures the write path through strict write ordering, a transactional outbox, and two production hardening fixes learned from real outages.
+### 4.1 Sorted Locks, Three-Step Write Order, and Four Outbox Safeguards
 
-### 4.1 Sorted Locks, Three-Step Write Order, and Transactional Outbox
+Every mutation enters through `AggregateUnitOfWork.execute`. Without heavy multi-document transactions, strict write ordering deliberately trades rare idempotent duplicates for zero lost domain events:
 
-Every domain mutation passes through a single gateway, `AggregateUnitOfWork.execute`, built from four pieces:
+:::steps{variant="process"}
+::step{title="Sorted Distributed Locks" badge="Deadlock-Free" tone="neutral"}
+Sort all aggregate lock keys lexicographically before acquiring locks (30s TTL with 10s watchdog renewal) to eliminate cross-aggregate deadlocks.
 
-1. **Sorted distributed locks**: Mutations often touch both a case and its parent batch. Acquiring aggregate locks in lexicographical key order prevents deadlocks across concurrent workers. Locks hold a 30-second TTL renewed every 10 seconds by a watchdog.
-2. **Strict three-step write order inside the lock**: Without multi-document transactions, a crash can occur between any two writes. The write sequence is fixed: persist immutable domain events first, persist the updated aggregate second, and persist async outbox tasks third. The trade-off is deliberate. **Crashing after events are written may trigger an idempotent duplicate downstream dispatch, whereas updating the aggregate before writing events risks losing domain events permanently.**
-3. **Snapshot-diff event generation**: Domain events are computed automatically by diffing the pre-mutation and post-mutation aggregate snapshots, carrying monotonic sequence numbers and a shared `causationId` to trace full causal chains.
-4. **First dispatch outside the lock with scheduled recovery**: Holding the lock covers database durability only. The initial dispatch attempt runs after releasing the lock so slow external calls never block other writers. If that first attempt fails, a scheduled retry worker picks it up with backoff.
+::step{title="Strict Three-Step Write Order" badge="Events -> Aggregate -> Outbox" tone="signal"}
+Persist immutable domain events first, updated aggregate second, and outbox tasks third. Crashing after events yields at worst an idempotent duplicate dispatch rather than permanently lost events.
 
-Every external action (creating chats, inviting members, booking meetings, generating docs, posting cards, running LLM quality checks, or dispatching domain events) enters the outbox as a strongly typed `SideEffectTask`. Four safeguards protect execution:
+::step{title="Snapshot-Diff Event Generation" badge="Causal Chain" tone="neutral"}
+Compute domain events automatically from pre-mutation and post-mutation snapshot diffs carrying monotonic sequence numbers and a shared `causationId`.
 
-- **Dual deduplication gates**: Storage enforces both a sparse unique `idempotency_key` (capturing business equivalence, such as one meeting per batch window) and a partial unique `reservation_key` ensuring at most one active in-flight task per target at a time.
-- **CAS lease fencing**: Claiming a task stamps the worker ID and a 10-minute lease. Writing back completion requires `status = RUNNING`, the same worker ID, and the exact lease timestamp to match. A worker waking from a long GC pause cannot overwrite progress made by a new worker.
-- **Per-aggregate serial buckets with cross-bucket rate limits**: Workers partition pending tasks by `(aggregateType, aggregateId)` and run each bucket serially in sequence order, preserving implicit ordering such as creating a chat before adding members. Across buckets, a semaphore caps concurrency to match external API quotas. Critically, the batch wait timeout (8 minutes) is strictly shorter than the 10-minute lease so an in-flight handler is never prematurely reclaimed while still finishing.
-- **Fill-if-empty completion callbacks**: When a task finishes and writes back external IDs (chat ID, meeting link, document URL), handlers update empty fields only, preventing late retries from clobbering newer state. Transient human contention (`SESSION_BUSY`) uses its own 2-hour wall-clock retry window without consuming real failure retries.
+::step{title="Out-of-Lock First Dispatch" badge="Short Lock Hold" tone="emerald"}
+Release the lock before attempting initial async execution so slow networks never stall writers. Failed first attempts recover cleanly via scheduled backoff retries.
+:::
 
-External HTTP clients never perform inline retries. They execute once, classify errors (`AUTH_FAILED`, `RATE_LIMITED`, retryable 5xx/timeout), and leave all backoff to the outbox. Write endpoints require explicit success acknowledgments so ambiguous responses are never silently misread as clean failures.
+Every external write (creating chats, booking meetings, generating docs, posting cards, running LLM checks) enters the outbox as a typed `SideEffectTask` guarded by four layers:
+
+:::tabs
+::tab{label="Dual Dedup Gates"}
+Storage enforces both a sparse unique `idempotency_key` (preventing duplicate meetings per batch window) and a partial unique `reservation_key` allowing at most one active in-flight task per target.
+
+::tab{label="CAS Lease Fencing"}
+Claiming stamps worker ID and a 10-minute lease. Completion writes must match `status = RUNNING`, worker ID, and exact lease timestamp, blocking stale workers waking from long GC pauses.
+
+::tab{label="Serial Buckets & Staggered Timeout"}
+Pending tasks partition by `(aggregateType, aggregateId)` and run serially inside each bucket (preserving create-chat-before-invite order), while a semaphore caps cross-bucket API QPS. Batch wait caps at **8 minutes**, strictly below the **10-minute** lease so finishing handlers are never reclaimed prematurely.
+
+::tab{label="Fill-If-Empty & Single-Shot Clients"}
+Completion hooks write back external IDs only into empty fields to block late overwrites. Human contention (`SESSION_BUSY`) gets a 2-hour wall-clock retry window without spending real failure retries. HTTP clients execute once with zero inline retries and require explicit write acknowledgments.
+:::
 
 ### 4.2 Two Hardening Fixes From Real Worker Hangs
 
-Before reaching steady state, the service hit several incidents where background scheduled threads hung indefinitely and stalled the cluster for hours. Thread dumps exposed two gaps that unit tests rarely catch:
+:::columns{cols=2 ratio="50/50"}
+::col
+:::callout{type="incident" title="Isolated 8s Hard DNS Timeout (TimeoutDns)"}
+Under container network jitter, blocking `InetAddress.getAllByName` ignores HTTP call timeouts and thread interruption because no socket exists yet, freezing whole worker pools. Wrapping egress DNS on a bounded elastic pool with an 8-second hard cutoff and 4 in-flight lookups per hostname isolates stalled domains.
+:::
 
-**Isolated hard DNS timeouts.** Under container network jitter, blocking standard-library DNS resolution (`InetAddress.getAllByName`) ignores HTTP client call timeouts and does not respond to thread interruption because no socket exists yet. The fix wraps network egress with a custom `TimeoutDns` running lookups on a bounded elastic pool (not a fixed pool, which fills up and deadlocks globally) with a hard 8-second cutoff and a cap of 4 in-flight lookups per hostname so one stalled domain never starves other integrations.
-
-**Per-task execution budgets and a counterintuitive lesson.** Every scheduled job runs under a single-flight budget guard that tracks active jobs in memory, dumps full thread stacks on timeout for diagnosis, and interrupts stuck runs. One subtle pitfall: never rely on `Future.isDone()` to decide whether a previous run has exited, because `cancel()` flips `isDone()` to `true` immediately even while the underlying thread remains blocked.
-
-More importantly, operations taught a counterintuitive rule on budgets. In one incident, raising the outbox retry job's budget from 15 minutes to 45 minutes "to be safe" only worsened the outage. **Generous timeouts do not make a service safer. During downstream degradation, oversized budgets multiply the blast radius of a cluster stall.** Budgets should tightly wrap real execution duration, reserving longer windows strictly for heavy batch LLM checks or full syncs.
+::col
+:::callout{type="warning" title="Counterintuitive Budgets: Wider Timeouts Amplify Blast Radius"}
+Scheduled jobs run under a single-flight budget guard dumping full thread stacks on timeout (never trust `Future.isDone()` after `cancel()`, as it flips true immediately while blocked threads linger). Raising an outbox retry budget from 15 to 45 minutes once multiplied a cluster stall during downstream degradation. Budgets must wrap real runtime tightly.
+:::
+:::
 
 ---
 
 ## 5. Deterministic Agent Tooling and Dual-Track Evaluation
 
-With a clean state machine and reliable outbox in place, the final piece is integrating LLMs without surrendering control. Models appear in two bounded places: the conversational chat assistant and an offline document quality pipeline. Both follow one rule: **the LLM proposes or classifies narrow semantics, and deterministic code validates, authorizes, and commits.**
+LLMs appear in two bounded places (the chat assistant and offline document evaluation) under one rule: **models comprehend and propose, while deterministic code validates, authorizes, and commits.**
 
-### 5.1 Non-Forgeable Identity, 3D Dynamic RBAC, and Self-Explaining Views
+![Figure 2: Deterministic Agent Tool Boundaries, Five-Layer Defense, and Dual-Track Evaluation](/images/diagrams/state-machine-tool-defense.en.svg)
 
-Rather than exposing raw backend endpoints as loose function calls, the chat agent talks to a dedicated domain tool facade enforcing three guarantees:
+*Figure 2: Deterministic agent tool boundary covering non-forgeable identity, 3D dynamic RBAC, Readable views, and dual-track predicate evaluation.*
 
-**Explicit, non-forgeable identity propagation.** Streaming agent runtimes built on reactive pipelines hop threads constantly, causing `ThreadLocal` identity state to vanish or bleed across users. Tools are forbidden from reading thread locals. Instead, an outer execution policy injects gateway-verified caller metadata into an immutable `ToolContext`, which every tool resolves into a `CallerIdentity`. The LLM never touches credentials and has no parameter field capable of spoofing another user.
+### 5.1 Non-Forgeable Identity, 3D Dynamic RBAC, and Readable Views
 
-**Unified `{ op, args }` contract and 3D dynamic RBAC.** Instead of listing dozens of flat tool schemas every turn, tools expose a compact `{ op, args }` interface with per-operation documentation loaded lazily through skills. The tool boundary normalizes arguments (camelCase to snake_case, singular/plural alignment, scalar coercion) before domain validation. Every operation registers a dynamic permission rule `f(role, op, status)` across four tiers:
+Reactive streaming runtimes hop threads constantly, causing `ThreadLocal` caller state to drop or bleed across users. Tools are forbidden from reading thread locals. An outer execution policy injects gateway-verified metadata explicitly into an immutable `ToolContext`, resolved into a non-forgeable `CallerIdentity`.
 
+Operations converge onto a unified `{ op, args }` interface with lazy skill docs and argument normalization, backed by five layers of defense:
+
+:::layers{direction="down" scale="Five-Layer Defense: Advisory -> Authoritative"}
+::layer{level="L1" title="Prompt & Lazy Skill Guidance" tone="neutral"}
+Provides operational context and intent guidance without acting as a security boundary.
+
+::layer{level="L2" title="Strict JSON Schema Validation" tone="neutral"}
+Rejects malformed payloads and invalid enums at the protocol boundary.
+
+::layer{level="L3" title="Argument Normalization & Reference Checks" tone="amber"}
+Handles camelCase-to-snake_case mapping, singular/plural alignment, and scalar coercion.
+
+::layer{level="L4" title="Domain State Invariants" tone="signal"}
+Validates operation legality against the live derived `FlowStatus`.
+
+::layer{level="L5" title="3D Dynamic RBAC Matrix f(role, op, status)" tone="emerald" highlight=true}
+Denies unregistered operations by default and enforces role-plus-phase rules with rate limits.
+:::
+
+| Permission Tier | Agent Verdict | Behavioral Contract |
+| --- | --- | --- |
+| `READ` | :badge[ALLOW]{tone="emerald"} | Returns self-explaining **Readable views** stating query scope, separating draft/active/archived records, and listing legal next actions beside the data |
+| `CONTEXT_FREE` | :badge[ALLOW]{tone="emerald"} | Side-effect-free lookups and pure calculations |
+| `WRITE` | :badge[GATED]{tone="amber"} | Requires matching caller role and live `FlowStatus` predicate |
+| `SYSTEM_ONLY` | :badge[DENY]{tone="rose"} | System-level lifecycle progression closed completely to agents |
+
+:::details{title="Inspect 3D Dynamic Authorization Logic (TypeScript)" kind="code" open=false}
 ```ts
 type OpTier = 'READ' | 'CONTEXT_FREE' | 'WRITE' | 'SYSTEM_ONLY'
 
@@ -166,20 +236,26 @@ export function authorize(
     : AuthDecision.deny(`OP_FORBIDDEN_IN_${currentPhase}`)
 }
 ```
-
-Unregistered operations fail closed by default, and `SYSTEM_ONLY` lifecycle transitions are unreachable to agents. Every write passes five layers of defense: prompt guidance, JSON Schema validation, argument normalization, domain state invariants, and dynamic RBAC with rate limits.
-
-**Self-explaining Readable tool outputs.** Early versions packed dozens of behavioral rules into permanent system prompts, telling the model how to distinguish unconfirmed cases from active batches and archived records, or when not to send reminders. In long threads, distant prompt instructions fade. **Tool outputs, by contrast, enter immediate attention every time the model calls them.** Switching read tools from raw JSON dumps to self-explaining Readable views (stating query scope, separating unconfirmed, active, and archived records explicitly, and listing legal next actions right beside the data) cut misuse sharply.
+:::
 
 ### 5.2 Dual-Track LLM Predicates With Deterministic Code Closure
 
-Document quality evaluation is another place where naive prompting fails quickly. Asking a model to assign a 0–100 score and decide pass/fail in one free-form prompt produces drifting scores and couples quality grading to compliance gates.
+Asking an LLM to assign a 0–100 score and judge pass/fail in one prompt creates score drift and entangles quality grading with compliance gates. Offline document evaluation isolates four deterministic layers:
 
-Document evaluation runs as a parallel pipeline outside the chat loop with four layers of deterministic control:
+:::card-grid{cols=2}
+::card{tag="TRACK SPLIT" title="Separate Pass Track and Score Track" tone="signal"}
+Track one judges minimum pass predicates and locks the verdict without seeing the stricter 100-point rubric. Passing the bar with a modest score is an explicit, valid outcome.
 
-1. **Separate pass track and score track**: Track one evaluates minimum pass predicates against pass rules only and locks the result without seeing the stricter scoring rubric. Track two evaluates granular quality predicates for a 100-point rubric. Passing the bar with a modest score is an explicit, valid outcome.
-2. **Models judge fixed predicates while code computes closure and final verdict**: The system defines over thirty bounded semantic predicates (such as whether root cause reaches code or config level, and whether follow-up actions are concrete commitments rather than vague suggestions). Models answer individual predicates with source quotes. Pure domain code runs implication closure (higher-tier facts automatically satisfy implied lower-tier facts so outputs cannot contradict themselves), computes final pass status, and sums rubric weights.
-3. **Rule-based stub short-circuit and prompt-injection guard**: A deterministic detector scans newly created templates for placeholders such as `TBD` or empty sections. Fully blank drafts return "needs revision" without calling an LLM, and partially blank sections force their corresponding predicates to unsatisfied. Prompts also mark document content explicitly as untrusted data that cannot alter evaluation rules.
-4. **Composite input fingerprints for rubric hot reloads**: Every evaluation stores a SHA-256 fingerprint over document content, caller metadata, active prompt templates from the configuration center, and effective model settings (excluding API keys). Matching fingerprints reuse cached results at zero cost. When the team updates evaluation criteria or swaps models in configuration, old fingerprints invalidate automatically and trigger targeted re-evaluation.
+::card{tag="CODE CLOSURE" title="Models Judge Predicates, Code Computes Closure" tone="emerald"}
+Models answer over thirty bounded semantic predicates with quotes. Pure domain code computes implication closure (higher facts satisfy implied lower facts), pass verdicts, and weighted totals.
 
-**Once an agent service runs across days, coordinates multiple people, and triggers irreversible external writes, its backbone has to be a distributed state-machine service first.** Locking boundaries into architecture tests, derived phases, write ordering, outbox leases, and dynamic permissions is what lets the model stay useful without expanding the blast radius of mistakes.
+::card{tag="GUARDRAIL" title="Stub Short-Circuit & Injection Guard" tone="amber"}
+A deterministic detector short-circuits blank templates without calling an LLM and marks missing sections unsatisfied. Prompts declare document text untrusted data that cannot alter rules.
+
+::card{tag="HOT RELOAD" title="Composite Input Fingerprint Cache" tone="neutral"}
+A SHA-256 fingerprint covers document text, caller metadata, active config-center prompts, and model settings (excluding keys). Unchanged fingerprints reuse cache while rubric hot reloads trigger targeted re-runs.
+:::
+
+:::quote{label="Engineering Conclusion" cite="State-Machine Agent Harness"}
+Once an agent service runs across days, coordinates multiple actors, and triggers irreversible writes, its backbone has to be a distributed state-machine service first. Locking boundaries into architecture tests, derived phases, write ordering, outbox leases, and dynamic permissions lets models stay useful without widening the blast radius of mistakes.
+:::

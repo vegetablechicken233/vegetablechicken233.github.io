@@ -115,17 +115,17 @@ export function parseStateValueAndTone(rawValue: string): {
   }
 
   if (
-    /\b(WAIT|WAITING|PAUSE|PAUSED|PENDING|WARN|WARNING|UNKNOWN|QUEUED|ASYNC|SOFT|HOLD|RETRY|IN_FLIGHT)\b/.test(
+    /\b(WAIT|WAITING|PAUSE|PAUSED|PENDING|WARN|WARNING|UNKNOWN|QUEUED|ASYNC|SOFT|HOLD|RETRY|IN_FLIGHT|PROVISIONAL)\b/.test(
       upper
     ) ||
-    /(等待|暂停|排队|挂起|未确认|待定|重试|未知)/.test(trimmed)
+    /(等待|暂停|排队|挂起|未确认|待定|重试|未知|暂不算数|阻断)/.test(trimmed)
   ) {
     return { value: trimmed, tone: 'amber' }
   }
 
   if (
-    /\b(RUN|RUNNING|IN_REVIEW|SYNC|HARD|COMPACT|APPLY|REOPEN)\b/.test(upper) ||
-    /(运行中|执行中|压缩中|重开|提交中)/.test(trimmed)
+    /\b(RUN|RUNNING|IN_REVIEW|SYNC|HARD|COMPACT|APPLY|REOPEN|RERUN)\b/.test(upper) ||
+    /(运行中|重新运行|执行中|压缩中|重开|提交中|重跑)/.test(trimmed)
   ) {
     return { value: trimmed, tone: 'signal' }
   }

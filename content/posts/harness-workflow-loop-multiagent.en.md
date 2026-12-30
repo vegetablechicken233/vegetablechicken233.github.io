@@ -2,124 +2,148 @@
 slug: harness-workflow-loop-multiagent
 title: Harness, Workflow vs. Loop, and Multi-Agent Boundaries
 subtitle: Why production reliability depends more on the deterministic shell around the model than on a smarter brain alone
-summary: Practical boundaries for Agent = LLM + Harness: progressive knowledge disclosure on the input side, three output control principles, nesting Agent Loops inside Workflows, when to split into Multi-Agent, and why knowledge iteration needs evaluation gates and decay.
+summary: Practical boundaries for Agent = LLM + Harness: progressive knowledge disclosure on the input side, three output control principles, nesting Agent Loops inside Workflows, when to split into Multi-Agent, and why knowledge iteration requires evaluation gates and decay.
 date: 2026-11-28
 category: methodology
 tags: [Agent Harness, Workflow, Agent Loop, Multi-Agent]
-readingTime: 11 min
+readingTime: 9 min
 featured: false
 ---
 
-## 1. Agent = LLM + Harness Engineering
+:::quote{label="Core Premise" cite="Agent = LLM + Harness Engineering"}
+An LLM is only a reasoning engine, never a complete production system. What turns probabilistic reasoning into a dependable operator is the outer deterministic shell: Harness Engineering.
+:::
 
-Teams keep running into the same misdiagnosis. When a production agent misbehaves—misses state, fires the wrong API, or drifts across a long chain—the knee-jerk reaction is to wait for a smarter base model or append another hundred lines of instructions to the system prompt.
+![Figure 1: Production Agent Engineering Landscape](/images/diagrams/production-agent-landscape.en.svg)
 
-Engineering reality points the other way: **an LLM is only a reasoning engine, never a complete production system.** What turns probabilistic reasoning into a dependable operator is the outer deterministic shell—**Harness Engineering**.
+*Figure 1: Production agent landscape combining progressive input disclosure, a deterministic shell nesting bounded reasoning, and gated knowledge iteration.*
 
-Making an agent reliable in production usually means building six deterministic subsystems around the model:
+## 1. Six Deterministic Subsystems Around the Model
 
-1. **Execution Cadence**: explicit rules for when the agent wakes up, waits on external events, and terminates a turn.
-2. **Authoritative World View**: reloading ground truth from authoritative stores every turn instead of trusting stale chat transcripts.
-3. **Domain-Level Actions**: encapsulating raw mutations into intent-level primitives that enforce business invariants.
-4. **Input Trust Boundaries**: cleanly separating untrusted external payloads, read-only observations, and non-forgeable caller identities.
-5. **Durable Side Effects**: backing every external write with idempotency keys, outbox registration, and recoverable failure handling.
-6. **Observability & Replay**: capturing exact inputs and reasoning traces so every failure can be deterministically replayed offline.
+When a production agent misbehaves (misses state, calls the wrong API, or drifts across long chains), the knee-jerk reaction is waiting for a smarter base model or padding the system prompt. Reliable production operation comes from building six deterministic subsystems around the model first:
 
-With these six pieces in place, mid-sized models achieve solid reliability. Without them, even the strongest frontier model simply scales up the blast radius of uncontrolled side effects.
+:::card-grid{cols=3}
+::card{tag="01 CADENCE" title="Execution Cadence" tone="neutral"}
+Explicit rules defining when the agent wakes up, waits on external events, and terminates a bounded turn.
+
+::card{tag="02 STATE" title="Authoritative World View" tone="signal"}
+Reloading ground truth from authoritative stores every turn instead of trusting stale chat transcripts.
+
+::card{tag="03 ACTIONS" title="Domain-Level Actions" tone="emerald"}
+Encapsulating raw mutations into intent-level primitives that enforce business invariants inside code.
+
+::card{tag="04 TRUST" title="Input Trust Boundaries" tone="amber"}
+Separating untrusted external payloads, read-only observations, and gateway-injected non-forgeable caller identities.
+
+::card{tag="05 EFFECTS" title="Durable Side Effects" tone="signal"}
+Backing every external write with idempotency keys, outbox registration, and recoverable async state transitions.
+
+::card{tag="06 REPLAY" title="Observability & Replay" tone="neutral"}
+Capturing exact turn inputs and decisions so every failure replays deterministically inside an offline harness.
+:::
+
+With these six pieces intact, mid-sized models reach high reliability. Without them, stronger frontier models simply widen the blast radius of uncontrolled side effects.
 
 ---
 
 ## 2. Input Side: Knowledge Carriers and Progressive Disclosure
 
-Teams often debate Prompts, RAG, Memory, Skills, Knowledge Graphs, and Fine-Tuning as competing paradigms. From first principles, they are simply **engineering carriers for knowledge differing in storage medium, granularity, and injection timing**:
+Prompts, RAG, Memory, Skills, Knowledge Graphs, and Fine-Tuning are not rival paradigms. From first principles, they are **engineering carriers differing in storage medium, granularity, and injection timing**:
 
-| Carrier | Typical Granularity | Injection Timing | Core Trade-Off |
-| --- | --- | --- | --- |
-| **Permanent Prompt / Root Rules** | Highest-priority invariants & boundaries | Loaded every turn unconditionally | Bloated rules dilute attention; must stay strictly capped |
-| **Skills / On-Demand SOPs** | Task-specific workflows & heuristics | Loaded on demand when triggered | Relies on model discovery; shines in human-in-the-loop exploration |
-| **RAG / Domain Knowledge Base** | Fine-grained docs & historical cases | Retrieved & evidence-checked per query | Quality depends on recall & noise filtering, not raw dump size |
-| **Authoritative State / Tool Returns** | Live facts & dynamic rules for this exact moment | Enters focus immediately on tool call | **Guaranteed to be seen when called**; ideal for live guardrails |
+| Carrier | Typical Granularity | Injection Timing | Attention Guarantee | Core Trade-Off |
+| --- | --- | --- | --- | --- |
+| **Permanent Prompt / Root Rules** | Highest-priority invariants and boundaries | Loaded unconditionally every turn | :badge[ALWAYS]{tone="amber"} | Bloated rules dilute attention and require strict size caps |
+| **Skills / On-Demand SOPs** | Task-specific workflows and heuristics | Loaded lazily when triggered | :badge[ON-DEMAND]{tone="neutral"} | Relies on trigger accuracy and shines in human-in-the-loop work |
+| **RAG / Domain Knowledge Base** | Fine-grained docs and precedent cases | Retrieved and verified per query | :badge[RETRIEVED]{tone="neutral"} | Quality hinges on recall and noise filtering rather than dump size |
+| **Authoritative State / Tool Outputs** | Live facts and dynamic rules for this moment | Enters focus immediately on call | :badge[GUARANTEED]{tone="emerald"} | Guaranteed to be seen when invoked, ideal for live guardrails |
 
-The real input-engineering challenge is never "how to stuff everything into a million-token window." It is using **progressive disclosure** to achieve both **complete coverage across the system** and **sharp relevance on every single turn**. Context is a finite attention budget; irrelevant tokens actively crowd out critical constraints.
+:::callout{type="thesis" title="Context Is a Finite Attention Budget"}
+The input-engineering challenge is never stuffing everything into a million-token window. It is using **progressive disclosure** to achieve complete knowledge coverage across the system while keeping every single turn razor-sharp.
+:::
 
 ---
 
 ## 3. Output Side: Three Principles of Harness Control
 
-Models excel at fuzzy synthesis, anomaly triage, and drafting proposals—and struggle with zero-error execution of rigid rules. Output control distills into three principles:
+Models excel at fuzzy synthesis, anomaly triage, and drafting proposals, yet struggle with zero-error execution of rigid rules. Output control distills into three principles:
 
-### Principle 1: Deterministic Division of Labor
+:::card-grid{cols=3}
+::card{tag="PRINCIPLE 01" title="Deterministic Division of Labor" tone="signal"}
+Arithmetic, state-machine transitions, authorization, deduplication, timeouts, and literal quote verification belong strictly in deterministic code. Reserve LLMs for unstructured comprehension and proposals.
 
-Anything expressible in deterministic code—arithmetic, state-machine transitions, authorization, deduplication, timeout breakers, and literal quote verification—**belongs in code, not LLM probability**. Reserve the model for unstructured comprehension, ambiguity resolution, and proposal generation.
+::card{tag="PRINCIPLE 02" title="Domain Intent Interpreters" tone="emerald"}
+Never expose raw CRUD APIs while begging the model in prose to call them in order. Converge tools into cohesive domain actions owning normalization, preconditions, and RBAC.
 
-### Principle 2: Domain-Level Actions (Intent Interpreters)
+::card{tag="PRINCIPLE 03" title="Reverse Guidance (Guardrails + Signposts)" tone="amber"}
+Move operational rules from distant prompts onto live tool outputs: include query scope, draft vs archived labels, legal next actions, and exact fixes inside rejection errors.
+:::
 
-Never expose a dozen raw CRUD or external platform write APIs directly to the model while begging it in prose: "Before calling B, always query A and check field C."
-
-Instead, design the tool layer as a **domain intent interpreter**—high-cohesion domain operations whose deterministic implementation owns argument normalization, precondition checks, state invariants, and RBAC:
-
-> **Production safety is not praying the model won't make a mistake; it is architecting interfaces so it lacks the capability to violate invariants.**
-
-### Principle 3: Reverse Guidance (Guardrails + Signposts)
-
-Static rules buried in a long system prompt fade as conversations stretch. Turn tool outputs themselves into **guardrails and signposts**: alongside queried data, return the exact query scope, explicit distinctions between draft/active/historical records, and legal next actions. When rejecting an invalid call, state both why it failed and the exact valid alternative right in the error payload. Rules traveling with data converge far faster than distant prose reminders.
-
----
-
-## 4. The System Boundary Between Workflow and Agent Loop
-
-A popular slogan claims that once coding agents and Skills mature, workflows disappear and "everything becomes an agent loop." That view mistakes interactive human-in-the-loop sessions for the entirety of production engineering.
-
-Look closely at real delivery and operations workloads:
-
-- **Skills and open-ended Loops excel when a human is present**: debugging an unfamiliar failure, drafting a technical design, or synthesizing messy evidence—where rapid exploration outweighs rigid structure and a human steers every turn.
-- **Yet most production value happens offline when nobody is chatting**: scheduled reconcilers, webhook-driven transitions, multi-day waits, outbox dispatch, canary soak windows, approval gates, and deterministic rollbacks. Running an unbounded chat loop unsupervised across irreversible side effects breaks quickly.
-
-Workflow and Agent Loop are therefore never mutually exclusive—they form a nested architecture:
-
-```
-┌───────────────────────────────────────────────────────────┐
-│  Deterministic Workflow / Durable Runtime (Backbone)      │
-│    · State Machine & DAG  · RBAC & Gates  · Outbox/Retry  │
-│                                                           │
-│    ┌─────────────────────────────────────────────────┐    │
-│    │  Bounded Agent Loop (Embedded Intelligence)      │    │
-│    │    · Read Ground Truth · Triage · Draft Proposal │    │
-│    └────────────────────────┬────────────────────────┘    │
-│                             ▼                             │
-│         [ LLM proposes, deterministic code disposes ]     │
-└───────────────────────────────────────────────────────────┘
-```
-
-**Workflow owns the durable backbone and hard constraints; bounded Agent Loops operate inside clear gates for reasoning, triage, interaction, and proposals.** The LLM proposes; deterministic code previews, fingerprints, verifies, and commits atomically.
+:::quote{label="Safety Invariant" cite="Output Boundary"}
+Production safety is not praying the model avoids mistakes. It is architecting interfaces so the model lacks the capability to violate invariants.
+:::
 
 ---
 
-## 5. First Principles of Multi-Agent Design: High Cohesion, Low Coupling
+## 4. Nesting Workflow and Agent Loop
 
-The most common Multi-Agent anti-pattern is organizational role-play—splitting a Product Manager Agent, Developer Agent, and QA Agent simply because human org charts look that way. Passing context across artificial personas introduces telephone-game distortion, inflates token spend, and slows delivery.
+Claiming that mature coding agents and Skills make workflows obsolete mistakes interactive chat sessions for the whole of production engineering. Rather than competing, Workflow and Agent Loop form a nested architecture:
 
-The practical criterion mirrors classic software architecture:
+:::compare{verdict="Workflows own durability, topology, and hard constraints, while bounded Agent Loops handle reasoning, triage, and proposals inside strict gates."}
+::left{title="Skills & Open-Ended Loops" badge="Human-in-the-Loop" tone="signal"}
+- Excels at unfamiliar debugging, design exploration, and ad-hoc synthesis
+- Humans steer every turn so flexibility outweighs strict upfront structure
+- Fails quickly when left unsupervised over long-running irreversible writes
 
-> **Split into multiple agents only when the signal-to-noise gain from knowledge and context isolation strictly outweighs cross-agent communication and serialization overhead.**
+::right{title="Deterministic Workflow / Runtime" badge="Headless Backbone" tone="emerald"}
+- Drives scheduled reconcilers, webhooks, overnight waits, and outbox retries
+- Enforces DAG dependencies, approval gates, and deterministic rollbacks
+- Carries the vast majority of real production progression when nobody is chatting
+:::
 
-That is equivalent to **high cohesion and low coupling**. Justified splits fall into three clean patterns:
+:::layers{direction="down" scale="Nested Architecture: Deterministic Backbone Enclosing Bounded Reasoning"}
+::layer{level="OUTER" title="Deterministic Workflow / Durable Runtime" tone="emerald" highlight=true}
+Owns authoritative task state, DAG dependencies, RBAC approval gates, durable outbox delivery, and replayable audit logs.
 
-1. **Read-Path Fan-Out**: parallel independent read-only investigations returning distilled findings so raw search noise never floods the main context.
-2. **Hard Responsibility & Permission Isolation**: separating builders from clean-context reviewers to reduce confirmation bias, or isolating distinct privilege boundaries.
-3. **Disjoint Knowledge Domains**: sub-problems requiring massive, mutually interfering domain manuals and toolsets.
+::layer{level="INNER" title="Bounded Agent Loop" tone="signal"}
+Reads authoritative state, investigates anomalies, and drafts structured change proposals inside narrow read-heavy boundaries.
 
-If a single well-bounded agent with clean tools solves the task, there is no reason to split it.
+::layer{level="GATE" title="LLM Proposes, Deterministic Code Disposes" tone="amber"}
+Every proposal undergoes deterministic impact preview, semantic fingerprinting, permission checks, and single atomic commit before taking effect.
+:::
 
 ---
 
-## 6. Knowledge Iteration Requires Evaluation Gates and Decay
+## 5. Multi-Agent Split Criterion: High Cohesion, Low Coupling
 
-Self-improving agent diagrams are easy to draw, yet they often omit one constraint: **a knowledge base without admission gates and aging-out decay accelerates error accumulation and knowledge rot.**
+The most common Multi-Agent anti-pattern is organizational role-play: splitting Product Manager, Developer, and QA agents to mirror human org charts. Passing context across artificial personas introduces telephone-game distortion, inflates token cost, and slows delivery.
 
-Writing every model guess or ad-hoc chat takeaway directly into long-term memory poisons a knowledge base within weeks with stale rules, contradictions, and vague platitudes. Sustainable knowledge iteration requires two explicit governors:
+:::callout{type="thesis" title="The Only Valid Reason to Split Agents"}
+Split into multiple agents only when the signal-to-noise gain from knowledge and context isolation strictly outweighs cross-agent communication and serialization overhead. That is equivalent to classic **high cohesion and low coupling**.
+:::
 
-1. **Evaluation Admission Gates**: every newly extracted rule, case, or skill must pass deterministic evidence verification or offline replay benchmarks before entry. If a rule cannot reliably reproduce its gain on real samples, it stays out.
-2. **Aging & Specificity Pruning**: continuously score stored knowledge by real hit rate and specificity on subsequent tasks—retiring stale entries that stop triggering and pruning overly broad rules that match everything without discriminating power.
+:::card-grid{cols=3}
+::card{tag="PATTERN 01" title="Read-Path Fan-Out" tone="signal"}
+Parallel independent read-only investigations returning distilled findings so raw search noise never floods the coordinator's context.
 
-Only atop a deterministic harness, clear system boundaries, and gated knowledge iteration can advancing models compound safely into production systems.
+::card{tag="PATTERN 02" title="Responsibility & Privilege Isolation" tone="emerald"}
+Separating builders from clean-context reviewers to remove confirmation bias, or isolating distinct privilege boundaries per domain.
+
+::card{tag="PATTERN 03" title="Disjoint Knowledge Domains" tone="amber"}
+Sub-problems requiring massive, mutually interfering domain manuals and toolsets that degrade attention if merged into one context.
+:::
+
+Whenever one bounded agent with sharp tools solves the problem cleanly, splitting adds pure coordination tax.
+
+---
+
+## 6. Knowledge Iteration Needs Evaluation Gates and Decay
+
+A knowledge base without admission gates and aging decay accelerates error accumulation rather than learning. Dumping unverified model guesses into long-term memory poisons future runs within weeks. Sustainable knowledge iteration requires two explicit governors:
+
+:::columns{cols=2 ratio="50/50"}
+::col{title="Evaluation Admission Gates"}
+Every newly extracted rule, precedent, or skill must pass deterministic evidence checks or offline replay benchmarks before entry. Rules that fail to reproduce measurable gains on real samples stay out.
+
+::col{title="Aging & Specificity Pruning"}
+Continuously score stored entries by real hit rate and specificity on subsequent tasks, retiring stale notes that stop firing and pruning overly broad rules that match everything without signal.
+:::
