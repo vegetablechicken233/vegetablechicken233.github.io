@@ -2,13 +2,14 @@ import React, { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, Maximize2 } from 'lucide-react'
 import { slugifyHeading } from '@/lib/content'
 import { useAppPreferences } from '@/context/AppPreferencesContext'
 import { getCopy } from '@/lib/i18n'
 
 interface MarkdownRendererProps {
   content: string
+  onImageClick?: (src: string, alt: string) => void
 }
 
 function getPlainText(children: React.ReactNode): string {
@@ -24,11 +25,7 @@ function getPlainText(children: React.ReactNode): string {
   return ''
 }
 
-function CodeBlock({
-  children,
-}: {
-  children?: React.ReactNode
-}) {
+function CodeBlock({ children }: { children?: React.ReactNode }) {
   const { locale } = useAppPreferences()
   const copy = getCopy(locale)
   const [copied, setCopied] = useState(false)
@@ -54,15 +51,22 @@ function CodeBlock({
   return (
     <div className="md-code-block">
       <div className="md-code-header">
-        <span>{language || 'text'}</span>
+        <div className="flex items-center gap-2.5">
+          <span className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-white/15" />
+            <span className="h-2 w-2 rounded-full bg-white/15" />
+            <span className="h-2 w-2 rounded-full bg-white/15" />
+          </span>
+          <span className="tracking-wide">{language || 'text'}</span>
+        </div>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-[#B8BBC4] transition-colors hover:bg-white/10 hover:text-white"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-[#C8CBD4] transition-colors hover:bg-white/12 hover:text-white"
         >
           {copied ? (
             <>
-              <Check className="h-3 w-3 text-[#63C09E]" />
+              <Check className="h-3 w-3 text-[#66C4A2]" />
               <span>{copy.post.copiedCode}</span>
             </>
           ) : (
@@ -132,16 +136,19 @@ function isCaptionParagraph(children: React.ReactNode): boolean {
   return false
 }
 
-function isStandaloneImageParagraph(children: React.ReactNode): boolean {
+function extractStandaloneImage(children: React.ReactNode): { src: string; alt: string } | null {
   const nodes = React.Children.toArray(children).filter(
     (n) => !(typeof n === 'string' && n.trim() === '')
   )
-  if (nodes.length !== 1) return false
+  if (nodes.length !== 1) return null
   const only = nodes[0]
-  return React.isValidElement(only) && (only.type === 'img' || (only.props as Record<string, unknown>)?.src !== undefined)
+  if (React.isValidElement<{ src?: string; alt?: string }>(only) && typeof only.props?.src === 'string') {
+    return { src: only.props.src, alt: only.props.alt ?? '' }
+  }
+  return null
 }
 
-export function MarkdownRenderer({ content }: MarkdownRendererProps) {
+export function MarkdownRenderer({ content, onImageClick }: MarkdownRendererProps) {
   const { locale } = useAppPreferences()
   const copy = getCopy(locale)
 
@@ -168,8 +175,24 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             )
           },
           p: ({ children, ...props }) => {
-            if (isStandaloneImageParagraph(children)) {
-              return <figure className="md-figure">{children}</figure>
+            const standaloneImg = extractStandaloneImage(children)
+            if (standaloneImg) {
+              return (
+                <figure className="md-figure group">
+                  <button
+                    type="button"
+                    onClick={() => onImageClick?.(standaloneImg.src, standaloneImg.alt)}
+                    title={copy.post.expandImage}
+                    className="relative block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                  >
+                    {children}
+                    <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-black/10 bg-white/90 px-2 py-1 font-mono text-[10.5px] text-zinc-700 opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                      <Maximize2 className="h-3 w-3" />
+                      <span>{copy.post.expandImage}</span>
+                    </span>
+                  </button>
+                </figure>
+              )
             }
             if (isCaptionParagraph(children)) {
               return <p className="md-caption">{children}</p>
@@ -177,11 +200,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             return <p {...props}>{children}</p>
           },
           img: ({ src, alt, ...props }) => (
-            <img
-              src={src}
-              alt={alt ?? ''}
-              {...props}
-            />
+            <img src={src} alt={alt ?? ''} {...props} />
           ),
           blockquote: ({ children, ...props }) => {
             const { alertType, cleaned } = stripAlertMarker(children)

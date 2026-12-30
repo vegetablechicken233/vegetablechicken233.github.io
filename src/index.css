@@ -26,68 +26,78 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 }
 
 /* ============================================================================
- * Light Mode: Warm Editorial Paper (#FAF9F6) + Matte Charcoal Ink (#18191C)
- * Restrained Terracotta Copper (#C8502C) used sparingly for accents
+ * Light Mode: Contemporary Gallery White (#FAFAFA) + Elevated Pure Cards (#FFFFFF)
+ * Vercel / Fumadocs crisp 1px architectural rails + Restrained Terracotta (#D14D28)
  * ========================================================================== */
 :root {
-  --background: #FAF9F6;
-  --foreground: #18191C;
+  --background: #FAFAFA;
+  --foreground: #111113;
   --card: #FFFFFF;
-  --card-foreground: #18191C;
-  --popover: #FDFCFA;
-  --popover-foreground: #18191C;
-  --primary: #18191C;
-  --primary-foreground: #FAF9F6;
-  --secondary: #F2F0EA;
-  --secondary-foreground: #18191C;
-  --muted: #F3F1EC;
-  --muted-foreground: #5C5E66;
-  --accent: #EEECE5;
-  --accent-foreground: #18191C;
-  --border: #E7E4DC;
-  --border-strong: #D6D2C8;
-  --input: #DDD9CF;
-  --ring: rgba(200, 80, 44, 0.32);
-  --surface-subtle: #F4F2EC;
-  --signal: #C8502C;
-  --signal-soft: rgba(200, 80, 44, 0.07);
-  --prose-body: #32343A;
-  --prose-muted: #5C5E66;
+  --card-foreground: #111113;
+  --popover: #FFFFFF;
+  --popover-foreground: #111113;
+  --primary: #111113;
+  --primary-foreground: #FAFAFA;
+  --secondary: #F2F2F4;
+  --secondary-foreground: #111113;
+  --muted: #F4F4F6;
+  --muted-foreground: #62626D;
+  --accent: #EFEFF2;
+  --accent-foreground: #111113;
+  --border: #E6E6EA;
+  --border-strong: #D0D0D7;
+  --input: #DCDCE2;
+  --ring: rgba(209, 77, 40, 0.3);
+  --surface-subtle: #F4F4F6;
+  --surface-elevated: #FFFFFF;
+  --signal: #D14D28;
+  --signal-soft: rgba(209, 77, 40, 0.08);
+  --prose-body: #2C2C33;
+  --prose-muted: #62626D;
+  --dot-color: rgba(17, 17, 19, 0.09);
+  --card-shadow: 0 1px 2px rgba(9, 9, 11, 0.03), 0 10px 28px -18px rgba(9, 9, 11, 0.12);
+  --card-shadow-hover: 0 2px 6px rgba(9, 9, 11, 0.05), 0 18px 36px -16px rgba(9, 9, 11, 0.16);
 }
 
 /* ============================================================================
- * Dark Mode: Calm Deep Charcoal (#111214) + Warm Paper Ink (#EAE8E2)
+ * Dark Mode: Deep Linear Obsidian (#09090B) + Layered Surfaces (#111114 / #16161A)
+ * Crisp 8% white hairlines + Warm Terracotta Copper (#E26541)
  * ========================================================================== */
 .dark {
-  --background: #111214;
-  --foreground: #EAE8E2;
-  --card: #181A1E;
-  --card-foreground: #EAE8E2;
-  --popover: #181A1E;
-  --popover-foreground: #EAE8E2;
-  --primary: #EAE8E2;
-  --primary-foreground: #111214;
-  --secondary: #1D2026;
-  --secondary-foreground: #EAE8E2;
-  --muted: #1A1C21;
-  --muted-foreground: #9699A3;
-  --accent: #22252C;
-  --accent-foreground: #EAE8E2;
-  --border: #252830;
-  --border-strong: #343844;
-  --input: #2C303A;
-  --ring: rgba(222, 102, 66, 0.38);
-  --surface-subtle: #17191D;
-  --signal: #DE6642;
-  --signal-soft: rgba(222, 102, 66, 0.11);
-  --prose-body: #CFD1D8;
-  --prose-muted: #9699A3;
+  --background: #09090B;
+  --foreground: #F4F4F6;
+  --card: #111114;
+  --card-foreground: #F4F4F6;
+  --popover: #141418;
+  --popover-foreground: #F4F4F6;
+  --primary: #F4F4F6;
+  --primary-foreground: #09090B;
+  --secondary: #1A1A20;
+  --secondary-foreground: #F4F4F6;
+  --muted: #16161B;
+  --muted-foreground: #8F8F9C;
+  --accent: #1E1E25;
+  --accent-foreground: #F4F4F6;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(226, 101, 65, 0.4);
+  --surface-subtle: #141418;
+  --surface-elevated: #16161B;
+  --signal: #E26541;
+  --signal-soft: rgba(226, 101, 65, 0.12);
+  --prose-body: #D2D2DA;
+  --prose-muted: #8F8F9C;
+  --dot-color: rgba(255, 255, 255, 0.09);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -22px rgba(0, 0, 0, 0.85);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 44px -20px rgba(0, 0, 0, 0.95);
 }
 
 @layer base {
@@ -110,6 +120,42 @@
   }
 }
 
+/* Subtle architectural dot grid for masthead corner */
+.dot-grid-bg {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Ultra-subtle ambient light gradient at top of page */
+.ambient-top-wash {
+  background: radial-gradient(
+    65% 50% at 50% 0%,
+    rgba(209, 77, 40, 0.045) 0%,
+    transparent 100%
+  );
+}
+
+.dark .ambient-top-wash {
+  background: radial-gradient(
+    65% 50% at 50% 0%,
+    rgba(226, 101, 65, 0.085) 0%,
+    transparent 100%
+  );
+}
+
+/* Crisp elevated modern card surface */
+.modern-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms ease, background-color 180ms ease;
+}
+
+.modern-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+}
+
 /* ============================================================================
  * Long-Form Editorial Prose Typography (.md-prose)
  * Comfortable measure (~68-72ch), generous leading (ZH 1.82 / EN 1.72)
@@ -130,27 +176,27 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose h2 {
-  margin-top: 2.6rem;
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.45rem;
+  margin-top: 2.75rem;
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border);
-  font-size: 1.32rem;
+  font-size: 1.34rem;
   font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.38;
+  letter-spacing: -0.022em;
+  line-height: 1.36;
   color: var(--foreground);
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 5.75rem;
 }
 
 .md-prose h3 {
-  margin-top: 1.9rem;
+  margin-top: 1.95rem;
   margin-bottom: 0.65rem;
-  font-size: 1.08rem;
+  font-size: 1.09rem;
   font-weight: 600;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.015em;
   line-height: 1.45;
   color: var(--foreground);
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 5.75rem;
 }
 
 .md-prose p {
@@ -181,11 +227,11 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.52rem;
 }
 
 .md-prose li > p {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.52rem;
 }
 
 .md-prose li::marker {
@@ -193,11 +239,12 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose blockquote {
-  margin: 1.5rem 0;
-  border-left: 2px solid var(--signal);
-  background: var(--signal-soft);
-  border-radius: 0 6px 6px 0;
-  padding: 0.9rem 1.15rem;
+  margin: 1.55rem 0;
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--signal);
+  background: var(--surface-subtle);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.25rem;
   font-size: 0.94rem;
   line-height: 1.75;
 }
@@ -213,9 +260,9 @@ html[lang="en"] .md-prose {
 
 .md-prose :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.84em;
-  padding: 0.14rem 0.38rem;
-  border-radius: 4px;
+  font-size: 0.835em;
+  padding: 0.14rem 0.4rem;
+  border-radius: 5px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--foreground);
@@ -223,24 +270,26 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose .md-code-block {
-  margin: 1.5rem 0;
+  margin: 1.6rem 0;
   overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: #17191E;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121317;
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.45);
 }
 
 .dark .md-prose .md-code-block {
-  border-color: var(--border-strong);
-  background: #15171C;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #101115;
 }
 
 .md-prose .md-code-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.55rem 0.95rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #9699A3;
@@ -249,10 +298,10 @@ html[lang="en"] .md-prose {
 .md-prose pre {
   margin: 0;
   overflow-x: auto;
-  padding: 1rem 1.15rem;
+  padding: 1.05rem 1.2rem;
   font-family: var(--font-mono);
   font-size: 0.825rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: #E7E5DE;
   background: transparent;
 }
@@ -267,39 +316,45 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose hr {
-  margin: 2.25rem 0;
+  margin: 2.4rem 0;
   border: none;
   border-top: 1px solid var(--border);
 }
 
-/* Figures & architecture diagrams */
+/* Interactive Figures & architecture diagrams (clickable for Lightbox) */
 .md-prose .md-figure {
-  margin: 1.75rem 0 0.65rem;
+  position: relative;
+  margin: 1.85rem 0 0.65rem;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: #FFFFFF;
-  padding: 0.5rem;
-  box-shadow: 0 1px 3px rgba(24, 25, 28, 0.04);
+  padding: 0.55rem;
+  box-shadow: var(--card-shadow);
+  transition: border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.md-prose .md-figure:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .dark .md-prose .md-figure {
-  border-color: var(--border-strong);
-  background: #F6F5F1;
-  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.75);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #F7F7F5;
 }
 
 .md-prose .md-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 /* Centered subtle captions directly following figures or tables */
 .md-prose .md-caption {
-  margin-top: 0.45rem;
-  margin-bottom: 1.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.85rem;
   text-align: center;
   font-size: 0.82rem;
   line-height: 1.55;
@@ -308,11 +363,12 @@ html[lang="en"] .md-prose {
 
 /* Responsive GFM tables */
 .md-prose .md-table-wrap {
-  margin: 1.5rem 0 0.75rem;
+  margin: 1.6rem 0 0.75rem;
   overflow-x: auto;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--card);
+  box-shadow: var(--card-shadow);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -320,7 +376,7 @@ html[lang="en"] .md-prose {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .md-prose thead {
@@ -329,7 +385,7 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose th {
-  padding: 0.68rem 0.9rem;
+  padding: 0.72rem 0.95rem;
   text-align: left;
   font-weight: 600;
   color: var(--foreground);
@@ -337,47 +393,47 @@ html[lang="en"] .md-prose {
 }
 
 .md-prose td {
-  padding: 0.68rem 0.9rem;
+  padding: 0.72rem 0.95rem;
   border-top: 1px solid var(--border);
   color: var(--prose-body);
   vertical-align: top;
 }
 
-/* Highlight.js calm editorial code syntax colors */
+/* Highlight.js refined dark syntax palette */
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-built_in {
-  color: #E38467;
+  color: #E6896B;
 }
 
 .hljs-string,
 .hljs-attr,
 .hljs-template-tag {
-  color: #63C09E;
+  color: #66C4A2;
 }
 
 .hljs-title,
 .hljs-section,
 .hljs-function {
-  color: #F2F0EA;
+  color: #F4F4F6;
   font-weight: 600;
 }
 
 .hljs-number,
 .hljs-literal,
 .hljs-type {
-  color: #DFB16B;
+  color: #E2B570;
 }
 
 .hljs-comment,
 .hljs-quote {
-  color: #7E8290;
+  color: #7D808F;
   font-style: italic;
 }
 
 .hljs-meta,
 .hljs-symbol {
-  color: #DE6642;
+  color: #E26541;
 }
 
 /* Subtle scrollbar */
@@ -391,12 +447,12 @@ html[lang="en"] .md-prose {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(24, 25, 28, 0.16);
+  background: rgba(17, 17, 19, 0.16);
   border-radius: 3px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(234, 232, 226, 0.16);
+  background: rgba(244, 244, 246, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {

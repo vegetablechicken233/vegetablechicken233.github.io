@@ -8,6 +8,7 @@ import {
 
 export type PostCategory = 'all' | 'systems' | 'methodology' | 'notes'
 export type ConcretePostCategory = Exclude<PostCategory, 'all'>
+export type CoverKind = 'diagram' | 'artwork'
 
 export interface MarkdownHeading {
   id: string
@@ -32,11 +33,40 @@ export interface BlogPost {
   tags: string[]
   readingTime: string
   featured: boolean
+  coverImage: string
+  coverKind: CoverKind
   repoUrl: string
   externalLinks: ExternalReference[]
   body: string
   headings: MarkdownHeading[]
   sourcePath: string
+}
+
+const DEFAULT_COVERS: Record<string, { src: string; kind: CoverKind }> = {
+  'ai-native-sdlc': {
+    src: '/images/ai-native-sdlc/fig-05-product-architecture.jpg',
+    kind: 'diagram',
+  },
+  'durable-agentic-runtime': {
+    src: '/images/covers/durable-agentic-runtime.jpg',
+    kind: 'artwork',
+  },
+  'near-lossless-context-compaction': {
+    src: '/images/covers/near-lossless-context-compaction.jpg',
+    kind: 'artwork',
+  },
+  'postmortem-risk-flywheel': {
+    src: '/images/covers/postmortem-risk-flywheel.jpg',
+    kind: 'artwork',
+  },
+  'harness-workflow-loop-multiagent': {
+    src: '/images/covers/harness-workflow-loop-multiagent.jpg',
+    kind: 'artwork',
+  },
+  'personal-ai-engineering-os': {
+    src: '/images/covers/personal-ai-engineering-os.jpg',
+    kind: 'artwork',
+  },
 }
 
 export function slugifyHeading(text: string): string {
@@ -116,6 +146,13 @@ function buildPostStore(): Map<string, Partial<Record<Locale, BlogPost>>> {
     const slug = asString(data.slug, baseSlug)
     const date = asString(data.date, asString(data.updatedAt, '2026-12-30'))
     const year = date.slice(0, 4) || '2026'
+    const defaultCover = DEFAULT_COVERS[slug]
+    const explicitCover = asString(data.coverImage, '')
+    const coverImage = explicitCover || defaultCover?.src || ''
+    const coverKind: CoverKind =
+      asString(data.coverKind, '') === 'diagram'
+        ? 'diagram'
+        : defaultCover?.kind ?? 'artwork'
 
     const post: BlogPost = {
       slug,
@@ -129,6 +166,8 @@ function buildPostStore(): Map<string, Partial<Record<Locale, BlogPost>>> {
       tags: asStringArray(data.tags),
       readingTime: asString(data.readingTime, '10 min'),
       featured: asBoolean(data.featured, false),
+      coverImage,
+      coverKind,
       repoUrl: asString(data.repoUrl, ''),
       externalLinks: parseExternalLinks(data.externalLinks),
       body,

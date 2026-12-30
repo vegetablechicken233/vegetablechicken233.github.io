@@ -24,6 +24,7 @@ category: systems          # 可选值：systems（系统实践）| methodology�
 tags: [Durable Runtime, Agent Harness]
 readingTime: 10 min
 featured: false
+coverImage: "/images/covers/my-new-post.jpg"  # 可选：卡片封面图路径
 repoUrl: ""                # 可选：对应公开代码仓库链接
 externalLinks:             # 可选：延伸链接，格式为 "显示标题 | https://..."
   - "公开仓库：xxx | https://github.com/..."

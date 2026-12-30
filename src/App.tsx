@@ -31,13 +31,21 @@ function BlogShell() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
+      <div className="relative flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
+        {/* Subtle top ambient radial sheen */}
+        <div
+          aria-hidden="true"
+          className="ambient-top-wash pointer-events-none fixed inset-x-0 top-0 -z-10 h-[380px]"
+        />
+
         <ScrollToTop />
         <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
         <main className="flex-1">
           <Switch>
-            <Route path="/" component={HomePage} />
+            <Route path="/">
+              {() => <HomePage onOpenCommand={() => setCommandOpen(true)} />}
+            </Route>
             <Route path="/posts/:slug" component={PostPage} />
             <Route path="/archive" component={ArchivePage} />
             <Route path="/about" component={AboutPage} />
